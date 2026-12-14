@@ -3057,10 +3057,10 @@ button {
     grid-template-columns: 1fr;
   }
 
-  /* Mobile Triangular Triad Adaptation — Balanced, centered, zero overflow */
+  /* Mobile Triangular Triad — Keep the exact same single-row interlocking geometry as desktop */
   .triad-stage-wrap {
     width: 100%;
-    max-width: 420px;
+    max-width: 100%;
     height: auto;
     min-height: 0;
     margin-inline: auto;
@@ -3069,8 +3069,8 @@ button {
 
   .triad-canvas-box {
     width: 100%;
-    aspect-ratio: 1 / 1.08;
-    max-height: 430px;
+    aspect-ratio: 1.48 / 1;
+    min-height: 220px;
   }
 
   .triad-stage {
@@ -3078,73 +3078,14 @@ button {
   }
 
   .triad-reticle__apex {
-    top: 1.4%;
-    width: 14px;
-    height: 14px;
+    top: 1.8%;
+    width: 12px;
+    height: 12px;
   }
 
-  .dev-tri[data-slot="active"] {
-    clip-path: polygon(50% 2%, 96% 62%, 4% 62%);
-  }
-
-  .dev-tri[data-slot="active"] .dev-tri__media {
-    left: 4%;
-    width: 92%;
-    top: 0;
-    bottom: 38%;
-  }
-
-  .dev-tri[data-slot="active"] .dev-tri__photo {
-    left: 50%;
-    top: 20%;
-    height: 80%;
-    max-width: 72%;
-    transform: translateX(-50%);
-    object-position: bottom center;
-  }
-
-  .dev-tri[data-slot="left"],
-  .dev-tri[data-slot="left"]:hover,
-  .dev-tri[data-slot="left"].is-wheel-hover {
-    clip-path: polygon(48.5% 65%, 26.25% 98%, 4% 65%);
-  }
-
-  .dev-tri[data-slot="left"] .dev-tri__media {
-    left: 4%;
-    width: 44.5%;
-    top: 65%;
-    bottom: 0;
-  }
-
-  .dev-tri[data-slot="left"] .dev-tri__photo {
-    left: 50%;
-    top: 6%;
-    height: 74%;
-    max-width: 82%;
-    transform: translateX(-50%);
-    object-position: top center;
-  }
-
-  .dev-tri[data-slot="right"],
-  .dev-tri[data-slot="right"]:hover,
-  .dev-tri[data-slot="right"].is-wheel-hover {
-    clip-path: polygon(96% 65%, 73.75% 98%, 51.5% 65%);
-  }
-
-  .dev-tri[data-slot="right"] .dev-tri__media {
-    left: 51.5%;
-    width: 44.5%;
-    top: 65%;
-    bottom: 0;
-  }
-
-  .dev-tri[data-slot="right"] .dev-tri__photo {
-    left: 50%;
-    top: 6%;
-    height: 74%;
-    max-width: 82%;
-    transform: translateX(-50%);
-    object-position: top center;
+  .triad-arrow-btn {
+    width: 40px;
+    height: 40px;
   }
 
   .switch-wheel {
