@@ -59,26 +59,60 @@ window.FIS_NEWS = [
   },
   {
     slug: 'kdv-arithmetic-verification-and-sql-views',
-    date: { en: 'November 26, 2026', tr: '26 Kasım 2026' },
-    image: 'assets/news/kdv-ledger.svg',
+    date: { en: 'September 12, 2026', tr: '12 Eylül 2026' },
+    image: 'assets/news/the-start.jpg',
     title: {
-      en: 'KDV Arithmetic Verification & Zero-Duplicate Receipt Persistence',
-      tr: 'KDV Aritmetik Doğrulaması ve Mükerrer Fiş Engelleme'
+      en: 'The start',
+      tr: 'Başlangıç'
     },
     excerpt: {
-      en: 'Ensuring every stored receipt reconciles line-item subtotals and KDV rates cleanly before feeding category and tax views.',
-      tr: 'Her fişin kategori ve vergi görünümlerine aktarılmadan önce kalem toplamları ve KDV oranlarıyla tutarlılığının denetlenmesi.'
+      en: 'How a group of university students set out to reshape the financial industry worldwide: exploring the ideas, vision, and motivation behind FişAnalytics.',
+      tr: 'Bir grup üniversite öğrencisinin finans dünyasını küresel ölçekte yeniden şekillendirmek için nasıl yola çıktığı: FişAnalytics’in arkasındaki fikirler, vizyon ve motivasyon.'
     },
     body: {
       en: [
-        'Financial analytics are only useful when the underlying numbers can be trusted. Before invoking inference on any uploaded file, the FastAPI gateway computes a SHA-256 hash and checks it against the unique file_hash constraint in PostgreSQL 16—blocking accidental duplicate uploads immediately.',
-        'After field extraction, our deterministic verification layer checks whether pre-tax line-item subtotals plus tiered KDV amounts (1%, 10%, 20%) equal the extracted grand total. Any discrepancy or field prediction scoring below the 0.85 confidence threshold is flagged as NEEDS_REVIEW for rapid manual confirmation.',
-        'Verified records feed two pre-aggregated SQL views—v_category_spending and v_vat_summary—enabling fast dashboard filtering and structured .csv or .json export for both organizations and individuals.'
+        'Well, it is not a secret anymore—the world is messed up. People are struggling to save money, and our purchasing power keeps shrinking. Inflation and geopolitical instability play a big role, yes. But modern life itself is just as much to blame. We are always busy, and we constantly make small, impulsive spending decisions we are not even aware of. Before you know it, it becomes nearly impossible to track where your money actually went.',
+        'For companies, the problem is even worse. Hundreds of dollars quietly leak out every month simply because businesses lack clear visibility into their day-to-day expenses. Later down the road, those blind spots force tough decisions that hurt the company’s structure and future.',
+        'So, who is going to fix this? Definitely not Big Tech, which is currently stuck in the AI mud trying to figure out what to build next. And probably not traditional financial institutions either—because sadly, no institution really cares about that.',
+        'So who, then? Truthfully, we do not have all the answers yet, but we are determined to change the equation.',
+        'We are the FişAnalytics team. What started as a university project is growing rapidly every single day. Every day, we discuss, plan, and architect a system designed to help you take control of your daily financial life.',
+        'This is not just another spreadsheet tool. FişAnalytics is an AI-powered platform that scans your payment receipts, breaks down your spending habits, and delivers actionable insights using a specialized, fine-tuned AI model. The best part? The AI runs locally inside your organization or personal environment. Whatever you have is yours. Your financial data stays strictly private and encrypted using post-quantum algorithms—not even the FişAnalytics team can see it. You get full clarity on what is draining your budget without sacrificing your privacy.',
+        'We are starting with small baby steps, and we are confident we will reach our goal.'
       ],
       tr: [
-        'Finansal analizler ancak arkasındaki rakamlara güvenilebildiğinde değer üretir. FastAPI ağ geçidi yüklenen her dosya için çıkarım başlatmadan önce SHA-256 özeti hesaplar ve PostgreSQL 16 üzerindeki benzersiz file_hash kısıtıyla karşılaştırarak mükerrer yüklemeleri anında engeller.',
-        'Alan çıkarımının ardından deterministik doğrulama katmanı, vergi öncesi kalem ara toplamları ile KDV tutarlarının (%1, %10, %20) genel toplama eşit olup olmadığını denetler. Herhangi bir tutarsızlık veya 0.85 güven eşiğinin altındaki alanlar hızlı manuel inceleme için NEEDS_REVIEW olarak işaretlenir.',
-        'Doğrulanmış kayıtlar v_category_spending ve v_vat_summary adlı iki analitik SQL görünümünü besleyerek hem kurumlar hem bireyler için hızlı filtreleme ve .csv/.json dışa aktarım olanağı sunar.'
+        'Artık bir sır değil—dünya gerçekten zor bir dönemden geçiyor. İnsanlar para biriktirmekte zorlanıyor ve alım gücümüz her geçen gün eriyor. Enflasyon ve jeopolitik belirsizlikler büyük rol oynuyor, evet. Ama modern yaşamın kendisi de en az o kadar pay sahibi. Sürekli koşturuyoruz ve farkında bile olmadan küçük, anlık harcama kararları veriyoruz. Bir bakıyorsunuz, paranızın gerçekte nereye gittiğini takip etmek neredeyse imkânsız hâle gelmiş.',
+        'Şirketler için durum daha da ağır. İşletmeler günlük harcamalarını net göremediği için her ay binlerce lira sessizce eriyip gidiyor. İlerleyen süreçte bu kör noktalar, şirketin yapısına ve geleceğine zarar veren zor kararları beraberinde getiriyor.',
+        'Peki bunu kim düzeltecek? Şu anda bir sonraki adımında ne inşa edeceğini bulmaya çalışırken yapay zekâ çamuruna saplanmış Büyük Teknoloji şirketleri kesinlikle değil. Muhtemelen geleneksel finans kurumları da değil—çünkü ne yazık ki hiçbir kurum bununla gerçekten ilgilenmiyor.',
+        'Öyleyse kim? Açıkçası henüz tüm cevaplara sahip değiliz, ancak denklemi değiştirmeye kararlıyız.',
+        'Biz FişAnalytics ekibiyiz. Bir üniversite projesi olarak başlayan yolculuğumuz her geçen gün hızla büyüyor. Her gün tartışıyor, planlıyor ve günlük finansal hayatınızın kontrolünü geri almanıza yardımcı olacak bir sistem tasarlıyoruz.',
+        'Bu sıradan bir tablo aracı değil. FişAnalytics; ödeme fişlerinizi tarayan, harcama alışkanlıklarınızı çözümleyen ve özel olarak ince ayar yapılmış bir yapay zekâ modeliyle uygulanabilir içgörüler sunan yapay zekâ destekli bir platformdur. En iyi yanı mı? Yapay zekâ, kurumunuzun veya kişisel ortamınızın içinde tamamen yerel olarak çalışır. Sahip olduğunuz her şey size aittir. Finansal verileriniz kuantum sonrası şifreleme algoritmalarıyla korunur ve kesinlikle gizli kalır—FişAnalytics ekibi bile verilerinizi göremez. Gizliliğinizden ödün vermeden bütçenizi neyin tükettiğini net biçimde görürsünüz.',
+        'Küçük adımlarla başlıyoruz ve hedefimize ulaşacağımıza yürekten inanıyoruz.'
+      ]
+    },
+    cta: {
+      en: [
+        {
+          label: 'I want to support this project',
+          href: 'mailto:mohamedgabdoucontact@gmail.com?subject=Supporting%20Fi%C5%9FAnalytics',
+          primary: true
+        },
+        {
+          label: 'I want to talk to you more about this',
+          href: 'mailto:mohamedgabdoucontact@gmail.com?subject=Talking%20about%20Fi%C5%9FAnalytics',
+          primary: false
+        }
+      ],
+      tr: [
+        {
+          label: 'Bu projeyi desteklemek istiyorum',
+          href: 'mailto:mohamedgabdoucontact@gmail.com?subject=Fi%C5%9FAnalytics%20Deste%C4%9Fi',
+          primary: true
+        },
+        {
+          label: 'Bu konuda sizinle daha fazla konuşmak istiyorum',
+          href: 'mailto:mohamedgabdoucontact@gmail.com?subject=Fi%C5%9FAnalytics%20Hakk%C4%B1nda',
+          primary: false
+        }
       ]
     }
   }
