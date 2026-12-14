@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 112" fill="none" role="img" aria-label="FişAnalytics">
+  <defs>
+    <linearGradient id="receiptFoldGrad" x1="10" y1="16" x2="54" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7F5FF"/>
+      <stop offset="65%" stop-color="#B9E1FA"/>
+      <stop offset="100%" stop-color="#76BEEF"/>
+    </linearGradient>
+    <linearGradient id="receiptFrontGrad" x1="58" y1="36" x2="112" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="82%" stop-color="#F4FAFF"/>
+      <stop offset="100%" stop-color="#DDF0FC"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Back curled receipt sheet -->
+  <path
+    d="M12 12 L20 20 L28 12 L36 20 L44 12 L52 20 L60 12 L68 20 L76 12 L84 20 L92 12 L92 42 L48 42 C40 42 36 47 36 55 L36 86 L24 86 C16.5 86 12 81.5 12 74 Z"
+    fill="url(#receiptFoldGrad)"
+    stroke="#0C325B"
+    stroke-width="4.5"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  />
+  <!-- Back sheet fold shadow strip -->
+  <path
+    d="M36 46 C36 39 42 36 48 36 L58 36 L58 86 L36 86 Z"
+    fill="#8BC9F2"
+    opacity="0.7"
+  />
+  <!-- Back sheet vertical inner crease -->
+  <line x1="36" y1="20" x2="36" y2="85" stroke="#0C325B" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Back sheet top lines -->
+  <line x1="46" y1="26" x2="82" y2="26" stroke="#0C325B" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1.5 4.5"/>
+  <line x1="46" y1="33" x2="82" y2="33" stroke="#0C325B" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Front receipt sheet curling over -->
+  <path
+    d="M36 50 C36 40 43 36 51 36 L102 36 C109.5 36 114 41 114 49 L114 100 L105 92 L96 100 L87 92 L78 100 L69 92 L60 100 L51 92 L51 51 C51 45 47 41 42 41"
+    fill="url(#receiptFrontGrad)"
+    stroke="#0C325B"
+    stroke-width="4.5"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  />
+  <!-- Bottom curl join on left -->
+  <path
+    d="M12 74 C12 82 17 86 24 86 L51 86"
+    fill="none"
+    stroke="#0C325B"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Front sheet header rules -->
+  <line x1="60" y1="47" x2="72" y2="47" stroke="#0C325B" stroke-width="3" stroke-linecap="round"/>
+  <line x1="60" y1="53" x2="68" y2="53" stroke="#0C325B" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Four ascending emerald green analytics bars -->
+  <rect x="60" y="65" width="8.5" height="6.5" rx="1" fill="#189B49"/>
+  <rect x="72" y="59" width="8.5" height="12.5" rx="1" fill="#189B49"/>
+  <rect x="84" y="53" width="8.5" height="18.5" rx="1" fill="#189B49"/>
+  <rect x="96" y="45" width="8.5" height="26.5" rx="1" fill="#189B49"/>
+
+  <!-- Dotted receipt divider & total rule -->
+  <line x1="60" y1="76.5" x2="104" y2="76.5" stroke="#0C325B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1.5 4.2"/>
+  <line x1="90" y1="81.5" x2="104" y2="81.5" stroke="#0C325B" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Barcode -->
+  <g fill="#0C325B">
+    <rect x="61" y="84.5" width="2.2" height="7"/>
+    <rect x="65" y="84.5" width="1.2" height="7"/>
+    <rect x="68" y="84.5" width="3" height="7"/>
+    <rect x="73" y="84.5" width="1.4" height="7"/>
+    <rect x="76.5" y="84.5" width="2.4" height="7"/>
+    <rect x="81" y="84.5" width="1.4" height="7"/>
+    <rect x="84" y="84.5" width="3" height="7"/>
+    <rect x="89" y="84.5" width="1.4" height="7"/>
+    <rect x="92.5" y="84.5" width="2.2" height="7"/>
+    <rect x="96.5" y="84.5" width="1.4" height="7"/>
+    <rect x="99.5" y="84.5" width="2.8" height="7"/>
+  </g>
+
+  <!-- Wordmark: Analytics with signature green angled dot on "i" -->
+  <g fill="#0C325B" font-family="'IBM Plex Sans', 'Segoe UI', Arial, sans-serif" font-weight="700" font-size="45" letter-spacing="-1">
+    <text x="268" y="70" text-anchor="end">Analyt</text>
+    <!-- Custom stemless i + green slanted tittle -->
+    <rect x="272" y="42.5" width="6.8" height="27.5" rx="0.8"/>
+    <polygon points="273,38 278.4,38 283,30.5 277.3,30.5" fill="#189B49"/>
+    <text x="283" y="70" text-anchor="start">cs</text>
+  </g>
+</svg>

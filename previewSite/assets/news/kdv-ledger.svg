@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" fill="#EDF3EE"/>
+  <rect x="64" y="56" width="832" height="428" rx="4" fill="#FFFFFF" stroke="#C5D5CA" stroke-width="2"/>
+
+  <!-- Left: Analytical KDV Bars -->
+  <text x="108" y="112" fill="#106C33" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600">POSTGRESQL 16 // v_vat_summary</text>
+  <text x="108" y="144" fill="#0C2340" font-family="'IBM Plex Sans', sans-serif" font-size="24" font-weight="700">Verified KDV &amp; Spending Ledger</text>
+
+  <line x1="108" y1="398" x2="480" y2="398" stroke="#0C2340" stroke-width="2"/>
+  <!-- 4 Ascending Emerald Bars echoing the FişAnalytics logo -->
+  <rect x="132" y="328" width="56" height="70" rx="2" fill="#168A43" opacity="0.55"/>
+  <rect x="218" y="280" width="56" height="118" rx="2" fill="#168A43" opacity="0.72"/>
+  <rect x="304" y="232" width="56" height="166" rx="2" fill="#168A43" opacity="0.88"/>
+  <rect x="390" y="182" width="56" height="216" rx="2" fill="#168A43"/>
+
+  <g fill="#627588" font-family="'IBM Plex Mono', monospace" font-size="12" text-anchor="middle">
+    <text x="160" y="422">%1 KDV</text>
+    <text x="246" y="422">%10 KDV</text>
+    <text x="332" y="422">%20 KDV</text>
+    <text x="418" y="422">TOTAL</text>
+  </g>
+
+  <!-- Right: Verification Contract Panel -->
+  <rect x="536" y="112" width="316" height="320" rx="3" fill="#F6F8F5" stroke="#B6C8BC" stroke-width="1.5"/>
+  <rect x="536" y="112" width="316" height="5" fill="#168A43"/>
+
+  <text x="562" y="150" fill="#0C2340" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600">CONSISTENCY GATES</text>
+
+  <rect x="562" y="172" width="264" height="62" rx="2" fill="#FFFFFF" stroke="#D4DFD7"/>
+  <text x="578" y="198" fill="#106C33" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600">SHA-256 DEDUPLICATION</text>
+  <text x="578" y="220" fill="#3B4F64" font-family="'IBM Plex Mono', monospace" font-size="11.5">UNIQUE CHAR(64) CHECK ✓</text>
+
+  <rect x="562" y="250" width="264" height="62" rx="2" fill="#FFFFFF" stroke="#D4DFD7"/>
+  <text x="578" y="276" fill="#106C33" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600">ARITHMETIC VERIFIER</text>
+  <text x="578" y="298" fill="#3B4F64" font-family="'IBM Plex Mono', monospace" font-size="11.5">SUBTOTAL + KDV == TOTAL ✓</text>
+
+  <rect x="562" y="328" width="264" height="62" rx="2" fill="#E3F4E8" stroke="#C1E6CC"/>
+  <text x="578" y="354" fill="#106C33" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600">CONFIDENCE ROUTING</text>
+  <text x="578" y="376" fill="#0C2340" font-family="'IBM Plex Mono', monospace" font-size="11.5">SCORE &lt; 0.85 → NEEDS_REVIEW</text>
+</svg>

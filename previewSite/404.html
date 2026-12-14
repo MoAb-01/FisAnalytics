@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Endpoint Not Found | FişAnalytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var prefix = window.location.protocol === 'file:'
+        ? ''
+        : (/^\/FisAnalytics(\/|$)/i.test(window.location.pathname) ? '/FisAnalytics/' : '/');
+      var icon = document.createElement('link');
+      icon.rel = 'icon';
+      icon.type = 'image/svg+xml';
+      icon.href = prefix + 'assets/favicon.svg';
+      document.head.appendChild(icon);
+
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = prefix + 'css/style.css';
+      document.head.appendChild(css);
+    })();
+  </script>
+  <noscript>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="css/style.css">
+  </noscript>
+</head>
+<body class="error-page">
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand-link" data-home-link aria-label="FişAnalytics Home">
+        <img src="assets/logo.svg" alt="FişAnalytics" class="brand-logo" id="errLogo" width="130" height="40">
+      </a>
+      <a href="index.html" class="btn btn--secondary btn--sm" data-home-link>Return Home</a>
+    </div>
+  </header>
+
+  <main class="error-main">
+    <section class="error-receipt" aria-labelledby="errTitle">
+      <div class="error-receipt__code">HTTP STATUS // FR-1.6 REDIRECT</div>
+      <h1 class="error-receipt__num">404</h1>
+      <h2 class="error-receipt__title" id="errTitle">Requested endpoint could not be resolved.</h2>
+      <p class="error-receipt__text">
+        The URL you entered does not match any route in the FişAnalytics project preview. Check the address or return to the main showcase.
+      </p>
+      <div class="error-receipt__meta" id="errPath">PATH: /unknown</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="index.html" class="btn btn--primary" data-home-link>Back to FişAnalytics</a>
+        <a href="index.html#developers" class="btn btn--secondary" data-dev-link>About the Developers</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var isFile = window.location.protocol === 'file:';
+      var el = document.getElementById('errPath');
+      if (el) {
+        el.textContent = 'REQUESTED PATH: ' + window.location.pathname;
+      }
+      if (!isFile) {
+        var prefix = /^\/FisAnalytics(\/|$)/i.test(window.location.pathname) ? '/FisAnalytics/' : '/';
+        var logo = document.getElementById('errLogo');
+        if (logo) logo.src = prefix + 'assets/logo.svg';
+        document.querySelectorAll('[data-home-link]').forEach(function (a) { a.href = prefix; });
+        document.querySelectorAll('[data-dev-link]').forEach(function (a) { a.href = prefix + '#developers'; });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+FişAnalytics — Docker Build, Startup & Phase 3 Verification Log Summary
+Date: 2026-12-13
+Workspace: E:\FisAnalytics
+
+========================================================================
+1. Stack Teardown (docker compose down -v)
+========================================================================
+- Removed container: fis_postgres (5.6s)
+- Removed container: fis_minio (5.0s)
+- Removed volume: minio_data (0.1s)
+- Removed volume: pg_data (0.2s)
+- Removed network: fis_internal (0.5s)
+
+========================================================================
+2. Core Stack Build & Startup (postgres, minio, api)
+========================================================================
+First attempt (`docker compose up -d --build --wait postgres minio api`):
+- Image `fisanalytics-api:latest` built in 422.3s (apt-get: 185.4s, pip install: 196.9s, export: 18.4s).
+- `fis_minio`: Healthy (19.1s).
+- `fis_api`: Failed on port binding (`Bind for 0.0.0.0:8000 failed: port is already allocated`).
+
+Second attempt (after resolving port 8000 / non-root appuser Dockerfile update):
+- Image `fisanalytics-api:latest` built in 446.2s (apt-get + appuser: 211.5s, pip install: 160.8s, export: 40.6s).
+- `fis_minio`: Healthy (28.1s).
+- `fis_postgres`: Healthy (28.1s).
+- `fis_api`: Healthy (80.0s).
+
+Health endpoint check (`Invoke-RestMethod http://localhost:8000/health`):
+- HTTP 200: {"status": "ok", "services": {"postgres": "healthy", "minio": "healthy", "ai_engine": "initializing"}}
+
+========================================================================
+3. Phase 3 Auth & API Verification Script Runs
+========================================================================
+Script: C:\Users\UHD\.gemini\antigravity\brain\1d9e1d4e-586a-4da8-b4fd-96ab48904084\scratch\verify_phase3_auth_and_api.py
+
+Run 1:
+- 1. HEALTH: 200 {"status": "ok", "services": {"postgres": "healthy", "minio": "healthy", "ai_engine": "initializing"}}
+- Failed at line 72 (`api_call`): `json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)` on empty/non-JSON response body.
+
+Run 2 (after updating `api_call` to handle non-JSON responses):
+- 1. HEALTH: 200 {"status": "ok", "services": {"postgres": "healthy", "minio": "healthy", "ai_engine": "initializing"}}
+- 2. STRICT CORS & SECURITY HEADERS: PASSED
+- 3. UNAUTHENTICATED GUARD: PASSED (401)
+- Failed at Register (HTTP 422): `admin_183159ec@fisanalytics.test` rejected by email validator because `.test` is a special-use/reserved domain name.
+
+Run 3:
+- Updated script to replace `@fisanalytics.test` with `@fisanalytics.org`; execution was interrupted (`^C`) before re-running.
+
+========================================================================
+4. AI Engine Build & First-Run Initialization (`ai-engine`)
+========================================================================
+Command: `docker compose up -d --build --wait ai-engine`
+- Image `fisanalytics-ai-engine:latest` built in 2678.3s (~44.6 min):
+  - System packages (`apt-get` OpenCV/GL/curl libs): 382.0s
+  - Python deps layer 1 (FastAPI, uvicorn, etc.): 100.8s
+  - Python deps layer 2 (paddlepaddle==2.6.2, paddleocr==2.9.1, opencv-python==4.10.0.84): 1330.1s
+  - Python deps layer 3 (torch==2.5.1+cpu, transformers, onnx, onnxruntime): 333.4s
+  - Image export & unpacking: 494.8s
+- Volume `ai_models` created (1.8s).
+- Container `fis_ai_engine` entered `Waiting` state (observed at 107.3s and 522.2s while running first-start model download/ONNX INT8 preparation).
+- Container logs (`docker logs -f fis_ai_engine`):
+  - `[prepare_model] INFO Downloading Hugging Face checkpoint: nielsr/layoutlmv3-finetuned-cord`
+  - Expected tokenizer class notice (`RobertaTokenizer` vs `LayoutLMv3TokenizerFast`).
+
+========================================================================
+5. AI Engine ONNX INT8 Quantization & Smoke Test Result
+========================================================================
+- Resolved WSL2/Docker VM memory pressure (3.61 GB VM limit) by stopping unrelated stack (`sentra`).
+- Container `fis_ai_engine` completed ONNX FP32 export, dynamic INT8 quantization, and dynamic-seq_len smoke tests:
+  - `[prepare_model] INFO Running ONNX Runtime INT8 dynamic-seq_len smoke tests...`
+  - `[prepare_model] INFO ONNX INT8 model ready! Size=236.17 MB, labels=61, smoke_shape=[1, 64, 61]`
+- Screenshot saved: `docs/ai_engine_onnx_int8_ready.jpg`
+
+========================================================================
+6. AI Engine Full Startup & Live Health Verification
+========================================================================
+- 16:47:11: Verified cached ONNX INT8 model reuse on restart (`Cached ONNX INT8 model already ready at /models/layoutlmv3_int8.onnx`).
+- 16:43:26 - 16:48:53: Downloaded PaddleOCR PP-OCRv3 models into `/models/.paddleocr`:
+  - `en_PP-OCRv3_det_infer.tar` (3.9 MB, 41s)
+  - `latin_PP-OCRv3_rec_infer.tar` (9.9 MB, 64s on retry after transient `IncompleteRead`)
+  - `ch_ppocr_mobile_v2.0_cls_infer.tar` (2.1 MB, 19s)
+- 16:48:56: `Application startup complete.` / `Uvicorn running on http://0.0.0.0:8001`
+- 16:48:57+: Continuous `GET /health HTTP/1.1 200 OK` responses to both container healthcheck (`127.0.0.1`) and `fis_api` (`172.19.0.4`).
+
+========================================================================
+7. Full Stack End-to-End Launcher Verification (`start-fisanalytics.cmd`)
+========================================================================
+- `docker compose up -d`: All 4 containers running/healthy (`fis_ai_engine`, `fis_api`, `fis_postgres`, `fis_minio`).
+- `GET http://127.0.0.1:8000/health`:
+  `{"status":"ok","services":{"postgres":"healthy","minio":"healthy","ai_engine":"healthy"}}`
+- Layer 1 Frontend live at `http://localhost:8080` (`127.0.0.1:8080`).
