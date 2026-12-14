@@ -3537,6 +3537,38 @@ button {
   font-weight: 600;
 }
 
+.about-proof__answer--spaced {
+  margin-top: 16px;
+}
+
+.about-proof__cite {
+  color: var(--green-700);
+  text-decoration: underline;
+  text-decoration-color: rgba(22, 138, 67, 0.35);
+  text-underline-offset: 3px;
+  font-weight: 500;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.about-proof__cite:hover {
+  color: var(--ink-primary);
+  text-decoration-color: var(--ink-primary);
+}
+
+.about-proof__outro {
+  margin: 24px auto 0;
+  padding-top: 20px;
+  max-width: 780px;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 1.38vw, 1.22rem);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
 @media (max-width: 1119px) and (min-width: 861px) {
   .proof-stat__desc {
     min-height: 6.4em;
