@@ -124,6 +124,16 @@
 
       <div class="article-body">
         ${post.body[currentLang].map((para) => `<p>${para}</p>`).join('')}
+        ${
+          post.cta && post.cta[currentLang]
+            ? `<div class="article-cta">${post.cta[currentLang]
+                .map(
+                  (item) =>
+                    `<a class="btn ${item.primary ? 'btn--primary' : 'btn--secondary'}" href="${item.href}">${item.label}</a>`
+                )
+                .join('')}</div>`
+            : ''
+        }
       </div>
 
       <nav class="article-nav" aria-label="Post navigation">
