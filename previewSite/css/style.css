@@ -61,6 +61,7 @@ html {
   scroll-padding-top: calc(var(--header-h) + 20px);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 body {
@@ -70,7 +71,7 @@ body {
   line-height: 1.62;
   color: var(--ink-primary);
   background-color: var(--bg-canvas);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img,
@@ -2919,12 +2920,21 @@ button {
   }
 
   .dev-shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .triad-stage-wrap {
+    width: 100%;
+    max-width: 620px;
+    margin-inline: auto;
     height: 480px;
     min-height: 480px;
+    min-width: 0;
+  }
+
+  .dev-dossier {
+    width: 100%;
+    min-width: 0;
   }
 }
 
@@ -3047,68 +3057,94 @@ button {
     grid-template-columns: 1fr;
   }
 
-  /* Mobile Triangular Triad Adaptation — Preserves interlocking triangle visual cleanly */
+  /* Mobile Triangular Triad Adaptation — Balanced, centered, zero overflow */
   .triad-stage-wrap {
-    height: 448px;
-    min-height: 448px;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    min-height: 0;
+    margin-inline: auto;
+    gap: 12px;
+  }
+
+  .triad-canvas-box {
+    width: 100%;
+    aspect-ratio: 1 / 1.08;
+    max-height: 430px;
   }
 
   .triad-stage {
     min-height: 0;
   }
 
+  .triad-reticle__apex {
+    top: 1.4%;
+    width: 14px;
+    height: 14px;
+  }
+
   .dev-tri[data-slot="active"] {
-    clip-path: polygon(50% 2%, 97% 64%, 3% 64%);
+    clip-path: polygon(50% 2%, 96% 62%, 4% 62%);
   }
 
   .dev-tri[data-slot="active"] .dev-tri__media {
-    left: 3%;
-    width: 94%;
+    left: 4%;
+    width: 92%;
     top: 0;
-    bottom: 34%;
+    bottom: 38%;
   }
 
-  .dev-tri[data-slot="active"] .dev-tri__caption {
-    bottom: 38%;
-    width: 84%;
+  .dev-tri[data-slot="active"] .dev-tri__photo {
+    left: 50%;
+    top: 20%;
+    height: 80%;
+    max-width: 72%;
+    transform: translateX(-50%);
+    object-position: bottom center;
   }
 
   .dev-tri[data-slot="left"],
   .dev-tri[data-slot="left"]:hover,
   .dev-tri[data-slot="left"].is-wheel-hover {
-    clip-path: polygon(48.5% 67%, 26% 98%, 3% 67%);
+    clip-path: polygon(48.5% 65%, 26.25% 98%, 4% 65%);
   }
 
   .dev-tri[data-slot="left"] .dev-tri__media {
-    left: 3%;
-    width: 45.5%;
-    top: 66%;
+    left: 4%;
+    width: 44.5%;
+    top: 65%;
     bottom: 0;
   }
 
-  .dev-tri[data-slot="left"] .dev-tri__caption {
-    left: 6%;
-    top: 69%;
-    width: 40%;
+  .dev-tri[data-slot="left"] .dev-tri__photo {
+    left: 50%;
+    top: 6%;
+    height: 74%;
+    max-width: 82%;
+    transform: translateX(-50%);
+    object-position: top center;
   }
 
   .dev-tri[data-slot="right"],
   .dev-tri[data-slot="right"]:hover,
   .dev-tri[data-slot="right"].is-wheel-hover {
-    clip-path: polygon(97% 67%, 74% 98%, 51.5% 67%);
+    clip-path: polygon(96% 65%, 73.75% 98%, 51.5% 65%);
   }
 
   .dev-tri[data-slot="right"] .dev-tri__media {
     left: 51.5%;
-    width: 45.5%;
-    top: 66%;
+    width: 44.5%;
+    top: 65%;
     bottom: 0;
   }
 
-  .dev-tri[data-slot="right"] .dev-tri__caption {
-    right: 6%;
-    top: 69%;
-    width: 40%;
+  .dev-tri[data-slot="right"] .dev-tri__photo {
+    left: 50%;
+    top: 6%;
+    height: 74%;
+    max-width: 82%;
+    transform: translateX(-50%);
+    object-position: top center;
   }
 
   .switch-wheel {
