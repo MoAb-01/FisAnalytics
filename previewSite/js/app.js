@@ -1699,28 +1699,6 @@
     }
 
     // Initialize modules
-    const heroVideo = document.getElementById('heroVideo');
-    const vidToggle = document.getElementById('heroVideoToggle');
-    const pauseIcon = document.getElementById('heroPauseIcon');
-    const playIcon = document.getElementById('heroPlayIcon');
-    if (heroVideo && vidToggle) {
-      vidToggle.addEventListener('click', () => {
-        if (heroVideo.paused) {
-          heroVideo.play().catch(() => {});
-          pauseIcon.style.display = '';
-          playIcon.style.display = 'none';
-          vidToggle.setAttribute('aria-pressed', 'false');
-          vidToggle.setAttribute('aria-label', 'Pause background video');
-        } else {
-          heroVideo.pause();
-          pauseIcon.style.display = 'none';
-          playIcon.style.display = '';
-          vidToggle.setAttribute('aria-pressed', 'true');
-          vidToggle.setAttribute('aria-label', 'Play background video');
-        }
-      });
-    }
-
     renderAudienceSplit(false);
     renderNewsCards();
     initStrataLayers();
