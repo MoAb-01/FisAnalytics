@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" fill="#EDF3EE"/>
+  <rect x="64" y="56" width="832" height="428" rx="4" fill="#FFFFFF" stroke="#C5D5CA" stroke-width="2"/>
+
+  <!-- Left: Skewed Raw Receipt -->
+  <text x="128" y="108" fill="#627588" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600">01 // RAW CAPTURE</text>
+  <g transform="translate(132 136) rotate(-6)">
+    <rect width="208" height="290" fill="#F6F8F5" stroke="#B45309" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="34" y="32" width="140" height="12" fill="#0C2340" opacity="0.5"/>
+    <rect x="24" y="64" width="160" height="8" fill="#627588" opacity="0.4"/>
+    <rect x="24" y="96" width="120" height="8" fill="#627588" opacity="0.35"/>
+    <rect x="24" y="120" width="144" height="8" fill="#627588" opacity="0.35"/>
+    <rect x="24" y="144" width="112" height="8" fill="#627588" opacity="0.35"/>
+    <rect x="24" y="192" width="160" height="10" fill="#0C2340" opacity="0.45"/>
+    <rect x="24" y="218" width="160" height="12" fill="#168A43" opacity="0.5"/>
+  </g>
+
+  <!-- Arrow -->
+  <line x1="392" y1="274" x2="462" y2="274" stroke="#168A43" stroke-width="3"/>
+  <polygon points="462,265 478,274 462,283" fill="#168A43"/>
+  <text x="434" y="254" text-anchor="middle" fill="#106C33" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600">OPENCV</text>
+
+  <!-- Right: Deskewed Receipt with Normalized 2D Bounding Boxes -->
+  <text x="518" y="108" fill="#106C33" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600">02 // DESKEWED + [0, 1000] BOXES</text>
+  <rect x="518" y="130" width="320" height="312" fill="#F9FBF9" stroke="#0C2340" stroke-width="2"/>
+
+  <!-- Bounding box: MERCHANT -->
+  <rect x="544" y="156" width="268" height="38" fill="#E6F2FA" stroke="#20639B" stroke-width="2"/>
+  <text x="556" y="180" fill="#0C2340" font-family="'IBM Plex Mono', monospace" font-size="14" font-weight="600">ANADOLU MARKET A.Ş.</text>
+  <rect x="742" y="143" width="70" height="16" fill="#20639B"/>
+  <text x="777" y="155" text-anchor="middle" fill="#FFFFFF" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="600">MERCHANT</text>
+
+  <!-- Bounding box: ITEMS -->
+  <rect x="544" y="214" width="268" height="92" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="556" y="242" fill="#3B4F64" font-family="'IBM Plex Mono', monospace" font-size="12.5">EKMEK %1             42.50</text>
+  <text x="556" y="266" fill="#3B4F64" font-family="'IBM Plex Mono', monospace" font-size="12.5">YOĞURT 1KG %1       118.00</text>
+  <text x="556" y="290" fill="#3B4F64" font-family="'IBM Plex Mono', monospace" font-size="12.5">ZEYTİNYAĞI %10      310.00</text>
+  <rect x="738" y="201" width="74" height="16" fill="#4F46E5"/>
+  <text x="775" y="213" text-anchor="middle" fill="#FFFFFF" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="600">LINE_ITEMS</text>
+
+  <!-- Bounding box: KDV -->
+  <rect x="544" y="324" width="268" height="34" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="556" y="346" fill="#0C2340" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600">TOPKDV               29.96</text>
+  <rect x="770" y="311" width="42" height="16" fill="#B45309"/>
+  <text x="791" y="323" text-anchor="middle" fill="#FFFFFF" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="600">KDV</text>
+
+  <!-- Bounding box: TOTAL -->
+  <rect x="544" y="376" width="268" height="42" fill="#E3F4E8" stroke="#168A43" stroke-width="2.2"/>
+  <text x="556" y="402" fill="#0C2340" font-family="'IBM Plex Mono', monospace" font-size="14.5" font-weight="700">GENEL TOPLAM    470.50 TRY</text>
+  <rect x="758" y="363" width="54" height="16" fill="#168A43"/>
+  <text x="785" y="375" text-anchor="middle" fill="#FFFFFF" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="600">TOTAL</text>
+</svg>

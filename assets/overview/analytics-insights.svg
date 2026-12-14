@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" fill="none" role="img" aria-label="PostgreSQL Analytical Insights">
+  <defs>
+    <linearGradient id="baseDisc" x1="56" y1="0" x2="304" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2D42"/>
+      <stop offset="50%" stop-color="#132033"/>
+      <stop offset="100%" stop-color="#273952"/>
+    </linearGradient>
+    <linearGradient id="barFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#26C262"/>
+      <stop offset="100%" stop-color="#147A3C"/>
+    </linearGradient>
+    <linearGradient id="barSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#178F46"/>
+      <stop offset="100%" stop-color="#0D552A"/>
+    </linearGradient>
+    <linearGradient id="glassShell" x1="180" y1="30" x2="180" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#D7E5DD" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Floor shadow -->
+  <ellipse cx="180" cy="252" rx="134" ry="33" fill="#0C2340" opacity="0.09"/>
+
+  <!-- Translucent cylinder enclosure -->
+  <path d="M40 58 V238 C40 258 103 274 180 274 C257 274 320 258 320 238 V58" fill="url(#glassShell)"/>
+
+  <!-- PostgreSQL Base Platter -->
+  <g transform="translate(0, 108)">
+    <path d="M58 96 V122 C58 138 112 152 180 152 C248 152 302 138 302 122 V96 Z" fill="url(#baseDisc)"/>
+    <ellipse cx="180" cy="96" rx="122" ry="31" fill="#1C2C43"/>
+    <ellipse cx="180" cy="96" rx="92" ry="22" stroke="#364F70" stroke-width="1" opacity="0.6"/>
+    <path d="M58 111 C58 127 112 141 180 141 C248 141 302 127 302 111" stroke="#1EA452" stroke-width="3" fill="none"/>
+  </g>
+
+  <!-- Four Rising Isometric Emerald Analytical Columns (echoing the FişAnalytics brand mark) -->
+  <!-- Column 1 -->
+  <g>
+    <polygon points="94,166 112,174 112,210 94,202" fill="#1A2C44"/>
+    <polygon points="130,166 112,174 112,210 130,202" fill="#122033"/>
+    <polygon points="112,158 130,166 112,174 94,166" fill="#2AD16C"/>
+  </g>
+
+  <!-- Column 2 -->
+  <g>
+    <polygon points="138,142 156,150 156,214 138,206" fill="#1A2C44"/>
+    <polygon points="174,142 156,150 156,214 174,206" fill="#122033"/>
+    <polygon points="156,134 174,142 156,150 138,142" fill="#2AD16C"/>
+    <line x1="138" y1="150" x2="156" y2="158" stroke="#1EA452" stroke-width="2"/>
+  </g>
+
+  <!-- Column 3 -->
+  <g>
+    <polygon points="182,114 200,122 200,214 182,206" fill="#1A2C44"/>
+    <polygon points="218,114 200,122 200,214 218,206" fill="#122033"/>
+    <polygon points="200,106 218,114 200,122 182,114" fill="#2AD16C"/>
+    <line x1="182" y1="122" x2="200" y2="130" stroke="#1EA452" stroke-width="2"/>
+  </g>
+
+  <!-- Column 4 (Hero Emerald Insight Column) -->
+  <g>
+    <polygon points="226,82 244,90 244,206 226,198" fill="url(#barFront)"/>
+    <polygon points="262,82 244,90 244,206 262,198" fill="url(#barSide)"/>
+    <polygon points="244,74 262,82 244,90 226,82" fill="#5CE896"/>
+  </g>
+
+  <!-- Ascending Trend Connector -->
+  <polyline points="112,146 156,122 200,94 244,62" stroke="#1EA452" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+  <circle cx="244" cy="62" r="4" fill="#2AD16C"/>
+
+  <!-- Outer Cylinder Wireframe -->
+  <ellipse cx="180" cy="58" rx="140" ry="35" stroke="#9BB0C2" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <path d="M40 58 V238 C40 258 103 274 180 274 C257 274 320 258 320 238 V58" stroke="#9BB0C2" stroke-width="1.4" fill="none"/>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" fill="none" role="img" aria-label="Spatial Multimodal Document Extraction">
+  <defs>
+    <linearGradient id="plateGrad" x1="60" y1="150" x2="300" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2E44"/>
+      <stop offset="100%" stop-color="#111D2E"/>
+    </linearGradient>
+    <linearGradient id="scanPlane" x1="80" y1="115" x2="280" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1EA452" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#2AD16C" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Floor shadow -->
+  <ellipse cx="180" cy="254" rx="126" ry="28" fill="#0C2340" opacity="0.09"/>
+
+  <!-- Bottom Dark-Navy Isometric ONNX Compute Plate -->
+  <g transform="translate(0, 14)">
+    <polygon points="180,174 304,212 180,250 56,212" fill="#0E1929"/>
+    <polygon points="56,196 180,234 180,250 56,212" fill="#18273C"/>
+    <polygon points="304,196 180,234 180,250 304,212" fill="#233650"/>
+    <polygon points="180,158 304,196 180,234 56,196" fill="url(#plateGrad)" stroke="#334C6B" stroke-width="1.2"/>
+    <!-- Emerald edge highlight -->
+    <polyline points="56,204 180,242 304,204" stroke="#1EA452" stroke-width="2.6" fill="none"/>
+    <!-- Normalized 2D coordinate grid dots on plate -->
+    <g fill="#2AD16C" opacity="0.65">
+      <circle cx="180" cy="182" r="2.2"/>
+      <circle cx="144" cy="193" r="2.2"/>
+      <circle cx="216" cy="193" r="2.2"/>
+      <circle cx="180" cy="204" r="2.2"/>
+      <circle cx="112" cy="203" r="2"/>
+      <circle cx="248" cy="203" r="2"/>
+      <circle cx="144" cy="214" r="2"/>
+      <circle cx="216" cy="214" r="2"/>
+    </g>
+  </g>
+
+  <!-- Middle Emerald Optical Scan Plane -->
+  <polygon points="180,104 294,140 180,176 66,140" fill="url(#scanPlane)" stroke="#1EA452" stroke-width="1.6" stroke-dasharray="5 4"/>
+
+  <!-- Vertical coordinate projection rays -->
+  <g stroke="#1EA452" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.55">
+    <line x1="126" y1="84" x2="126" y2="196"/>
+    <line x1="234" y1="84" x2="234" y2="196"/>
+    <line x1="180" y1="112" x2="180" y2="218"/>
+  </g>
+
+  <!-- Top Isometric Document Sheet with Detected 2D Bounding Boxes -->
+  <g>
+    <polygon points="180,38 276,68 180,104 84,74" fill="#FFFFFF" stroke="#16273E" stroke-width="2"/>
+    <!-- Merchant bounding box -->
+    <polygon points="180,50 226,64 196,75 150,61" fill="#E3F4E8" stroke="#168A43" stroke-width="1.8"/>
+    <!-- Line-item bounding box -->
+    <polygon points="142,66 218,90 202,96 126,72" fill="#E6F2FA" stroke="#20639B" stroke-width="1.5"/>
+    <!-- Corner registration brackets -->
+    <polyline points="84,84 84,74 96,70" stroke="#1EA452" stroke-width="2.2" fill="none"/>
+    <polyline points="276,78 276,68 264,64" stroke="#1EA452" stroke-width="2.2" fill="none"/>
+  </g>
+
+  <!-- Subtle outer isometric bounding cube wireframe -->
+  <path d="M50 72 L180 28 L310 72 M50 72 V218 M310 72 V218" stroke="#9BB0C2" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>
+</svg>
