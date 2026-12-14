@@ -3801,6 +3801,13 @@ button {
   color: var(--ink-primary);
 }
 
+.article-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
+}
+
 .article-nav {
   padding-top: 28px;
   display: flex;
