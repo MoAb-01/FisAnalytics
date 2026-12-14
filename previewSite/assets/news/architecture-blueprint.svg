@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" fill="#EDF3EE"/>
+  <rect x="64" y="64" width="832" height="412" rx="4" fill="#FFFFFF" stroke="#C5D5CA" stroke-width="2"/>
+
+  <!-- Top architectural header bar -->
+  <rect x="64" y="64" width="832" height="52" rx="4" fill="#0C2340"/>
+  <rect x="64" y="112" width="832" height="4" fill="#168A43"/>
+  <text x="96" y="96" fill="#FFFFFF" font-family="'IBM Plex Mono', monospace" font-size="16" font-weight="600" letter-spacing="1.5">FISANALYTICS // FOUR-LAYER SYSTEM TOPOLOGY</text>
+
+  <!-- Four Layer Columns -->
+  <g font-family="'IBM Plex Sans', sans-serif">
+    <!-- Layer 1 -->
+    <rect x="98" y="160" width="168" height="270" rx="3" fill="#F6F8F5" stroke="#B6C8BC" stroke-width="1.5"/>
+    <rect x="98" y="160" width="168" height="6" fill="#168A43"/>
+    <text x="116" y="196" fill="#168A43" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600">LAYER 01</text>
+    <text x="116" y="226" fill="#0C2340" font-size="18" font-weight="700">Presentation</text>
+    <rect x="116" y="252" width="132" height="32" rx="2" fill="#FFFFFF" stroke="#D4DFD7"/>
+    <text x="130" y="273" fill="#3B4F64" font-family="'IBM Plex Mono', monospace" font-size="12">Netlify CDN</text>
+    <rect x="116" y="296" width="132" height="32" rx="2" fill="#FFFFFF" stroke="#D4DFD7"/>
+    <text x="130" y="317" fill="#3B4F64" font-family="'IBM Plex Mono', monospace" font-size="12">2D BBox UI</text>
+    <rect x="116" y="340" width="132" height="32" rx="2" fill="#E3F4E8" stroke="#C1E6CC"/>
+    <text x="130" y="361" fill="#106C33" font-family="'IBM Plex Mono', monospace" font-size="12">KDV Charts</text>
+
+    <!-- Connector 1 -> 2 -->
+    <line x1="266" y1="295" x2="296" y2="295" stroke="#168A43" stroke-width="2.5"/>
+    <polygon points="296,289 306,295 296,301" fill="#168A43"/>
+
+    <!-- Layer 2 -->
+    <rect x="306" y="160" width="168" height="270" rx="3" fill="#F6F8F5" stroke="#B6C8BC" stroke-width="1.5"/>
+    <rect x="306" y="160" width="168" height="6" fill="#0C2340"/>
+    <text x="324" y="196" fill="#168A43" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600">LAYER 02</text>
+    <text x="324" y="226" fill="#0C2340" font-size="18" font-weight="700">API Gateway</text>
+    <rect x="324" y="252" width="132" height="32" rx="2" fill="#FFFFFF" stroke="#D4DFD7"/>
+    <text x="338" y="273" fill="#3B4F64" font-family="'IBM Plex Mono', monospace" font-size="12">FastAPI HTTPS</text>
+    <rect x="324" y="296" width="132" height="32" rx="2" fill="#FFFFFF" stroke="#D4DFD7"/>
+    <text x="338" y="317" fill="#3B4F64" font-family="'IBM Plex Mono', monospace" font-size="12">SHA-256 Hash</text>
+    <rect x="324" y="340" width="132" height="32" rx="2" fill="#E3F4E8" stroke="#C1E6CC"/>
+    <text x="338" y="361" fill="#106C33" font-family="'IBM Plex Mono', monospace" font-size="12">Math Verifier</text>
+
+    <!-- Connector 2 -> 3 -->
+    <line x1="474" y1="295" x2="504" y2="295" stroke="#168A43" stroke-width="2.5"/>
+    <polygon points="504,289 514,295 504,301" fill="#168A43"/>
+
+    <!-- Layer 3 -->
+    <rect x="514" y="160" width="168" height="270" rx="3" fill="#F6F8F5" stroke="#B6C8BC" stroke-width="1.5"/>
+    <rect x="514" y="160" width="168" height="6" fill="#168A43"/>
+    <text x="532" y="196" fill="#168A43" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600">LAYER 03</text>
+    <text x="532" y="226" fill="#0C2340" font-size="18" font-weight="700">AI Engine</text>
+    <rect x="532" y="252" width="132" height="32" rx="2" fill="#FFFFFF" stroke="#D4DFD7"/>
+    <text x="546" y="273" fill="#3B4F64" font-family="'IBM Plex Mono', monospace" font-size="12">OpenCV Warp</text>
+    <rect x="532" y="296" width="132" height="32" rx="2" fill="#FFFFFF" stroke="#D4DFD7"/>
+    <text x="546" y="317" fill="#3B4F64" font-family="'IBM Plex Mono', monospace" font-size="12">PaddleOCR</text>
+    <rect x="532" y="340" width="132" height="32" rx="2" fill="#E3F4E8" stroke="#C1E6CC"/>
+    <text x="546" y="361" fill="#106C33" font-family="'IBM Plex Mono', monospace" font-size="12">ONNX INT8</text>
+
+    <!-- Connector 3 -> 4 -->
+    <line x1="682" y1="295" x2="712" y2="295" stroke="#168A43" stroke-width="2.5"/>
+    <polygon points="712,289 722,295 712,301" fill="#168A43"/>
+
+    <!-- Layer 4 -->
+    <rect x="722" y="160" width="144" height="270" rx="3" fill="#F6F8F5" stroke="#B6C8BC" stroke-width="1.5"/>
+    <rect x="722" y="160" width="144" height="6" fill="#0C2340"/>
+    <text x="738" y="196" fill="#168A43" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600">LAYER 04</text>
+    <text x="738" y="226" fill="#0C2340" font-size="18" font-weight="700">Storage</text>
+    <rect x="738" y="252" width="112" height="32" rx="2" fill="#FFFFFF" stroke="#D4DFD7"/>
+    <text x="748" y="273" fill="#3B4F64" font-family="'IBM Plex Mono', monospace" font-size="12">PostgreSQL 16</text>
+    <rect x="738" y="296" width="112" height="32" rx="2" fill="#FFFFFF" stroke="#D4DFD7"/>
+    <text x="748" y="317" fill="#3B4F64" font-family="'IBM Plex Mono', monospace" font-size="12">MinIO (S3)</text>
+    <rect x="738" y="340" width="112" height="32" rx="2" fill="#E3F4E8" stroke="#C1E6CC"/>
+    <text x="748" y="361" fill="#106C33" font-family="'IBM Plex Mono', monospace" font-size="12">SQL Views</text>
+  </g>
+</svg>

@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FişAnalytics</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css?v=20261213i" />
+  <noscript>
+    <style>
+      body.is-loading { overflow: auto; }
+      .page-loader { display: none !important; }
+    </style>
+  </noscript>
+</head>
+<body class="is-loading">
+  <!-- Full-Page Preview-Style Synchronization Loader (Circular Elastic Ring + Inline Emblem, 0ms first paint) -->
+  <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Loading FişAnalytics">
+    <div class="page-loader__medallion" aria-hidden="true">
+      <svg class="page-loader__ring" viewBox="0 0 96 96" width="96" height="96" fill="none" focusable="false">
+        <circle class="page-loader__track" cx="48" cy="48" r="45"></circle>
+        <circle class="page-loader__arc" cx="48" cy="48" r="45"></circle>
+      </svg>
+
+      <svg class="page-loader__emblem" viewBox="8 8 110 96" width="44" height="38" fill="none" focusable="false">
+        <defs>
+          <linearGradient id="loaderFoldGrad" x1="10" y1="16" x2="54" y2="88" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E7F5FF"/>
+            <stop offset="65%" stop-color="#B9E1FA"/>
+            <stop offset="100%" stop-color="#76BEEF"/>
+          </linearGradient>
+          <linearGradient id="loaderFrontGrad" x1="58" y1="36" x2="112" y2="104" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="82%" stop-color="#F4FAFF"/>
+            <stop offset="100%" stop-color="#DDF0FC"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 12 L20 20 L28 12 L36 20 L44 12 L52 20 L60 12 L68 20 L76 12 L84 20 L92 12 L92 42 L48 42 C40 42 36 47 36 55 L36 86 L24 86 C16.5 86 12 81.5 12 74 Z" fill="url(#loaderFoldGrad)" stroke="#0C325B" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M36 46 C36 39 42 36 48 36 L58 36 L58 86 L36 86 Z" fill="#8BC9F2" opacity="0.7"/>
+        <line x1="36" y1="20" x2="36" y2="85" stroke="#0C325B" stroke-width="4" stroke-linecap="round"/>
+        <line x1="46" y1="26" x2="82" y2="26" stroke="#0C325B" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1.5 4.5"/>
+        <line x1="46" y1="33" x2="82" y2="33" stroke="#0C325B" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M36 50 C36 40 43 36 51 36 L102 36 C109.5 36 114 41 114 49 L114 100 L105 92 L96 100 L87 92 L78 100 L69 92 L60 100 L51 92 L51 51 C51 45 47 41 42 41" fill="url(#loaderFrontGrad)" stroke="#0C325B" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M12 74 C12 82 17 86 24 86 L51 86" fill="none" stroke="#0C325B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="60" y1="47" x2="72" y2="47" stroke="#0C325B" stroke-width="3" stroke-linecap="round"/>
+        <line x1="60" y1="53" x2="68" y2="53" stroke="#0C325B" stroke-width="3" stroke-linecap="round"/>
+        <rect x="60" y="65" width="8.5" height="6.5" rx="1" fill="#189B49"/>
+        <rect x="72" y="59" width="8.5" height="12.5" rx="1" fill="#189B49"/>
+        <rect x="84" y="53" width="8.5" height="18.5" rx="1" fill="#189B49"/>
+        <rect x="96" y="45" width="8.5" height="26.5" rx="1" fill="#189B49"/>
+        <line x1="60" y1="76.5" x2="104" y2="76.5" stroke="#0C325B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1.5 4.2"/>
+        <line x1="90" y1="81.5" x2="104" y2="81.5" stroke="#0C325B" stroke-width="2.6" stroke-linecap="round"/>
+        <g fill="#0C325B">
+          <rect x="61" y="84.5" width="2.2" height="7"/>
+          <rect x="65" y="84.5" width="1.2" height="7"/>
+          <rect x="68" y="84.5" width="3" height="7"/>
+          <rect x="73" y="84.5" width="1.4" height="7"/>
+          <rect x="76.5" y="84.5" width="2.4" height="7"/>
+          <rect x="81" y="84.5" width="1.4" height="7"/>
+          <rect x="84" y="84.5" width="3" height="7"/>
+          <rect x="89" y="84.5" width="1.4" height="7"/>
+          <rect x="92.5" y="84.5" width="2.2" height="7"/>
+          <rect x="96.5" y="84.5" width="1.4" height="7"/>
+          <rect x="99.5" y="84.5" width="2.8" height="7"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- First-Time Registration "Extended Receipt Logo" 60fps GPU Transition (0ms inline SVG, CSP-safe) -->
+  <div id="regReceiptOverlay" class="reg-receipt-overlay" role="status" aria-live="polite" hidden>
+    <div class="reg-receipt-stage" aria-hidden="true">
+      <svg class="reg-receipt-head" viewBox="8 8 110 46" width="132" height="55" fill="none" focusable="false">
+        <defs>
+          <linearGradient id="regFoldGrad" x1="10" y1="16" x2="54" y2="88" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E7F5FF"/>
+            <stop offset="65%" stop-color="#B9E1FA"/>
+            <stop offset="100%" stop-color="#76BEEF"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 12 L20 20 L28 12 L36 20 L44 12 L52 20 L60 12 L68 20 L76 12 L84 20 L92 12 L92 42 L48 42 C40 42 36 47 36 52 L12 52 Z"
+              fill="url(#regFoldGrad)" stroke="#0C325B" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <line x1="36" y1="20" x2="36" y2="52" stroke="#0C325B" stroke-width="4" stroke-linecap="round"/>
+        <line x1="46" y1="26" x2="82" y2="26" stroke="#0C325B" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1.5 4.5"/>
+        <line x1="46" y1="33" x2="82" y2="33" stroke="#0C325B" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+
+      <div class="reg-receipt-slot">
+        <svg class="reg-receipt-strip" viewBox="8 34 110 198" width="132" height="238" fill="none" focusable="false">
+          <defs>
+            <linearGradient id="regFrontGrad" x1="58" y1="36" x2="112" y2="224" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="78%" stop-color="#F4FAFF"/>
+              <stop offset="100%" stop-color="#DDF0FC"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 34 L12 74 C12 82 17 86 24 86 L51 86 L51 42 L36 42 L36 86"
+                fill="#B9E1FA" stroke="#0C325B" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M36 50 C36 40 43 36 51 36 L102 36 C109.5 36 114 41 114 49 L114 224 L105 216 L96 224 L87 216 L78 224 L69 216 L60 224 L51 216 L51 51 C51 45 47 41 42 41"
+                fill="url(#regFrontGrad)" stroke="#0C325B" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="60" y1="47" x2="74" y2="47" stroke="#0C325B" stroke-width="3" stroke-linecap="round"/>
+          <line x1="60" y1="53" x2="68" y2="53" stroke="#0C325B" stroke-width="3" stroke-linecap="round"/>
+          <rect class="reg-bar reg-bar-1" x="60" y="65" width="8.5" height="6.5" rx="1" fill="#189B49"/>
+          <rect class="reg-bar reg-bar-2" x="72" y="59" width="8.5" height="12.5" rx="1" fill="#189B49"/>
+          <rect class="reg-bar reg-bar-3" x="84" y="53" width="8.5" height="18.5" rx="1" fill="#189B49"/>
+          <rect class="reg-bar reg-bar-4" x="96" y="45" width="8.5" height="26.5" rx="1" fill="#189B49"/>
+          <line x1="60" y1="78" x2="104" y2="78" stroke="#0C325B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1.5 4.2"/>
+          <g fill="#0C325B" opacity="0.22">
+            <rect x="60" y="88" width="26" height="3.2" rx="1.5"/>
+            <rect x="92" y="88" width="12" height="3.2" rx="1.5"/>
+            <rect x="60" y="97" width="20" height="3.2" rx="1.5"/>
+            <rect x="89" y="97" width="15" height="3.2" rx="1.5"/>
+            <rect x="60" y="106" width="24" height="3.2" rx="1.5"/>
+            <rect x="91" y="106" width="13" height="3.2" rx="1.5"/>
+          </g>
+          <g class="reg-check-seal">
+            <circle cx="82" cy="138" r="15" fill="#E3F4E8" stroke="#189B49" stroke-width="3"/>
+            <path d="M75.5 138.5 L80 143 L89 133.5" fill="none" stroke="#189B49" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <line x1="60" y1="166" x2="104" y2="166" stroke="#0C325B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1.5 4.2"/>
+          <line x1="60" y1="176" x2="80" y2="176" stroke="#0C325B" stroke-width="3" stroke-linecap="round"/>
+          <line x1="88" y1="176" x2="104" y2="176" stroke="#189B49" stroke-width="3.2" stroke-linecap="round"/>
+          <g fill="#0C325B">
+            <rect x="61" y="187" width="2.2" height="16"/>
+            <rect x="65" y="187" width="1.2" height="16"/>
+            <rect x="68" y="187" width="3" height="16"/>
+            <rect x="73" y="187" width="1.4" height="16"/>
+            <rect x="76.5" y="187" width="2.4" height="16"/>
+            <rect x="81" y="187" width="1.4" height="16"/>
+            <rect x="84" y="187" width="3" height="16"/>
+            <rect x="89" y="187" width="1.4" height="16"/>
+            <rect x="92.5" y="187" width="2.2" height="16"/>
+            <rect x="96.5" y="187" width="1.4" height="16"/>
+            <rect x="99.5" y="187" width="2.8" height="16"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <p id="regReceiptLabel" class="reg-receipt-label" data-i18n="auth_reg_printed">Account created — preparing Sign In…</p>
+  </div>
+
+  <!-- Dual-Token Authentication Gate (Split-Card FişAnalytics Showcase) -->
+  <section id="authGate" class="auth-gate" hidden>
+    <div class="auth-panel auth-split-card">
+      <!-- Left Dark Maritime Showcase Pane (Organization Photo) -->
+      <aside class="auth-showcase" aria-hidden="true">
+        <img
+          src="assets/for-organizations.jpg"
+          alt=""
+          class="auth-showcase-photo"
+          loading="eager"
+          decoding="async"
+        />
+        <div class="auth-showcase-scrim"></div>
+
+        <div class="auth-showcase-hero">
+          <span class="auth-hero-line" data-i18n="auth_hero_line1">Save Time</span>
+          <span class="auth-hero-line" data-i18n="auth_hero_line2">For Important Work</span>
+        </div>
+      </aside>
+
+      <!-- Right Clean White Form Pane -->
+      <div class="auth-form-pane">
+        <header class="auth-pane-header">
+          <img src="assets/logo.svg" alt="FişAnalytics" class="auth-logo" width="160" height="48" />
+          <div class="auth-mode-switch" role="tablist">
+            <button type="button" id="tabSignin" class="auth-tab auth-switch-btn is-active">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                <polyline points="10 17 15 12 10 7"></polyline>
+                <line x1="15" y1="12" x2="3" y2="12"></line>
+              </svg>
+              <span data-i18n="auth_switch_signin">Sign In</span>
+            </button>
+            <button type="button" id="tabRegister" class="auth-tab auth-switch-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="8.5" cy="7" r="4"></circle>
+                <line x1="20" y1="8" x2="20" y2="14"></line>
+                <line x1="23" y1="11" x2="17" y2="11"></line>
+              </svg>
+              <span data-i18n="auth_switch_signup">Sign Up</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="auth-pane-body">
+          <h1 id="authHeading" class="auth-heading" data-i18n="auth_tab_signin">Sign In</h1>
+
+          <div id="authAlert" class="inline-alert auth-inline-alert" hidden></div>
+
+          <form id="authForm" class="auth-form" autocomplete="on">
+            <div id="fullNameGroup" class="auth-pill-field" hidden>
+              <label for="authFullName" class="sr-only" data-i18n="auth_fullname">Full Name</label>
+              <input id="authFullName" type="text" autocomplete="name" data-i18n-placeholder="auth_ph_fullname" placeholder="Full Name" />
+            </div>
+
+            <div class="auth-pill-field">
+              <label for="authEmail" class="sr-only" data-i18n="auth_email">Email Address</label>
+              <input id="authEmail" type="email" autocomplete="email" required data-i18n-placeholder="auth_ph_email" placeholder="Email Address" />
+            </div>
+
+            <div class="auth-pill-field">
+              <label for="authPassword" class="sr-only" data-i18n="auth_password">Password</label>
+              <div class="password-input-wrap">
+                <input id="authPassword" type="password" autocomplete="current-password" minlength="8" required data-i18n-placeholder="auth_ph_password" placeholder="Password" />
+                <button type="button" id="togglePasswordBtn" class="pw-toggle-btn" aria-label="Show password">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="forgotPwWrap" class="auth-forgot-wrap">
+              <button type="button" id="forgotPwBtn" class="auth-forgot-link" aria-expanded="false" aria-controls="forgotPwInfo" data-i18n="auth_forgot_pw">
+                I don't remember my password
+              </button>
+              <div id="forgotPwInfo" class="auth-forgot-info" role="note" hidden>
+                <span data-i18n="auth_forgot_pw_body_before">Please contact your administrator at </span><a href="mailto:admin@fisanalytics.com?subject=Password%20Reset%20-%20%5BCompany%20Name%5D%20-%20%5BFull%20Name%5D%20-%20%5BID%5D" class="auth-forgot-mail">admin@fisanalytics.com</a><span data-i18n="auth_forgot_pw_body_after"> to assist you. Make sure you mention your company details, full name, and ID in the subject line of your email, or your message will be classified as spam.</span>
+              </div>
+            </div>
+
+            <button type="submit" id="authSubmitBtn" class="auth-cta-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                <polyline points="10 17 15 12 10 7"></polyline>
+                <line x1="15" y1="12" x2="3" y2="12"></line>
+              </svg>
+              <span id="authSubmitLabel" data-i18n="auth_signin_btn">Sign In</span>
+            </button>
+          </form>
+        </div>
+
+        <footer class="auth-pane-footer">
+          <div class="auth-footer-right">
+            <div class="lang-switch auth-lang-switch" role="group" aria-label="Language">
+              <button type="button" class="lang-btn is-active" data-lang-btn="en">EN</button>
+              <button type="button" class="lang-btn" data-lang-btn="tr">TR</button>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authenticated Application Shell -->
+  <div id="appShell" class="app-shell" hidden>
+    <!-- Proactive 2-Minute Inactivity Warning Banner (hidden during normal use) -->
+    <div id="sessionWarningBanner" class="session-warning-bar" role="alert" hidden>
+      <span id="sessionCountdownText" class="mono"></span>
+      <button type="button" id="staySignedInBtn" class="btn btn-sm btn-primary" data-i18n="session_stay_signed_in">Stay Signed In</button>
+    </div>
+
+    <header class="top-header">
+      <div class="header-inner">
+        <a href="#workspace" class="brand-link" data-nav-view="workspace" aria-label="FişAnalytics Workspace">
+          <img src="assets/logo.svg" alt="FişAnalytics" class="brand-logo" width="116" height="36" />
+        </a>
+
+        <nav class="primary-nav" aria-label="Main Navigation">
+          <button type="button" class="nav-btn is-active" data-nav-view="workspace" data-i18n="nav_workspace">Workspace</button>
+          <button type="button" class="nav-btn" data-nav-view="analytics" data-i18n="nav_analytics">Analytics</button>
+          <button type="button" class="nav-btn" data-nav-view="privacy" data-i18n="nav_privacy">Privacy &amp; Legal</button>
+          <button type="button" class="nav-btn" data-nav-view="about" data-i18n="nav_about">Team</button>
+        </nav>
+
+        <div class="header-actions">
+          <!-- Live Background Synchronization Medallion (fades in smoothly during active API sync) -->
+          <div id="headerSyncMedallion" class="sync-medallion-mini" role="status" aria-label="Synchronizing">
+            <svg class="page-loader__ring" viewBox="0 0 96 96" width="30" height="30" fill="none" aria-hidden="true">
+              <circle class="page-loader__track" cx="48" cy="48" r="44"></circle>
+              <circle class="page-loader__arc" cx="48" cy="48" r="44"></circle>
+            </svg>
+            <img src="assets/favicon.svg" alt="" class="sync-medallion-mark" width="14" height="14" />
+          </div>
+
+          <button type="button" id="headerOrgChip" class="org-header-chip" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21h18"></path>
+              <path d="M5 21V7l8-4v18"></path>
+              <path d="M19 21V11l-6-4"></path>
+            </svg>
+            <span id="headerOrgChipText"></span>
+          </button>
+          <span id="headerUserName" class="user-label"></span>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang-btn="en">EN</button>
+            <button type="button" class="lang-btn" data-lang-btn="tr">TR</button>
+          </div>
+          <button type="button" id="signOutBtn" class="btn btn-sm btn-outline btn-signout" data-i18n="sign_out">Sign Out</button>
+        </div>
+      </div>
+      <div id="syncHairlineBar" class="sync-hairline" aria-hidden="true"></div>
+    </header>
+
+    <main class="main-content">
+      <!-- PANEL 1: WORKSPACE (FR-1.1 Upload + FR-1.2 2D Bounding-Box Inspector) -->
+      <section data-view-panel="workspace" class="view-panel">
+        <!-- Admin Organization Reminder Bar (shown only if admin skipped onboarding) -->
+        <div id="orgReminderBar" class="inline-alert alert-warning" hidden>
+          <span data-i18n="org_banner_prompt">Complete your organization profile to label KDV exports and reports.</span>
+          <button type="button" id="orgReminderActionBtn" class="btn btn-sm btn-primary" data-i18n="org_banner_action">Set Up Organization</button>
+        </div>
+
+        <!-- Upload Bar (multi-file queue + Ctrl+V paste + auto-compact when receipts exist) -->
+        <div class="upload-bar">
+          <div id="uploadDropzone" class="upload-dropzone" role="button" tabindex="0" aria-label="Upload receipt file">
+            <input id="receiptFileInput" type="file" multiple accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" hidden />
+            <div id="uploadIdle" class="upload-idle">
+              <div class="upload-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <div class="upload-copy">
+                <strong data-i18n="upload_title">Upload Receipt or Invoice</strong>
+                <span data-i18n="upload_hint">Drop .jpg, .png, or .pdf here (max 15 MB), browse, or paste (Ctrl+V)</span>
+              </div>
+            </div>
+
+            <div id="uploadBusy" class="upload-busy" hidden>
+              <div class="page-loader__medallion medallion-sm" aria-hidden="true">
+                <svg class="page-loader__ring" viewBox="0 0 96 96" width="44" height="44" fill="none">
+                  <circle class="page-loader__track" cx="48" cy="48" r="44"></circle>
+                  <circle class="page-loader__arc" cx="48" cy="48" r="44"></circle>
+                </svg>
+                <img src="assets/favicon.svg" alt="" class="medallion-sm-mark" width="20" height="20" />
+              </div>
+              <span id="uploadBusyText" data-i18n="upload_processing">
+                Processing… please wait
+              </span>
+            </div>
+          </div>
+          <div id="uploadFeedback" class="inline-alert" hidden></div>
+        </div>
+
+        <!-- Split Workspace: Receipt Queue + Visual Inspector -->
+        <div class="workspace-grid">
+          <!-- Left Sidebar: Receipt Triage Queue -->
+          <aside class="receipt-sidebar">
+            <div class="sidebar-head">
+              <h2 data-i18n="list_title">Receipts</h2>
+            </div>
+
+            <div id="statusFilterTabs" class="status-filter-tabs" role="tablist">
+              <button type="button" class="status-tab-btn is-active" data-status-tab="">All (0)</button>
+              <button type="button" class="status-tab-btn" data-status-tab="NEEDS_REVIEW">Review (0)</button>
+              <button type="button" class="status-tab-btn" data-status-tab="VERIFIED">Verified (0)</button>
+            </div>
+
+            <div class="search-wrap">
+              <input
+                id="receiptSearch"
+                type="search"
+                class="search-input"
+                data-i18n-placeholder="list_search_ph"
+                placeholder="Search merchant…"
+              />
+              <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Clear search" hidden>&times;</button>
+            </div>
+
+            <div id="activeCategoryChipWrap" class="active-filter-chip" hidden>
+              <span id="activeCategoryChipLabel"></span>
+              <button type="button" id="clearCategoryChipBtn" class="chip-clear-btn" aria-label="Clear category filter">&times;</button>
+            </div>
+
+            <div id="receiptList" class="receipt-list"></div>
+          </aside>
+
+          <!-- Right Pane: 2D Spatial Inspector + Editable Form -->
+          <div class="inspector-pane">
+            <div id="inspectorEmpty" class="inspector-empty">
+              <h3 data-i18n="inspector_empty_title">Select a file to inspect</h3>
+              <p data-i18n="inspector_empty_desc">
+                Click any file on the left to inspect its content or edit items
+              </p>
+            </div>
+
+            <div id="inspectorActive" class="inspector-active" hidden>
+              <div class="inspector-toolbar">
+                <div class="inspector-toolbar-left">
+                  <span id="inspectorStatusPill" class="status-pill"></span>
+                </div>
+                <div class="inspector-toolbar-right">
+                  <span class="legend-item"><i class="swatch swatch-ok"></i><span data-i18n="inspector_legend_ok">≥ 0.85 Verified</span></span>
+                  <span class="legend-item"><i class="swatch swatch-low"></i><span data-i18n="inspector_legend_low">&lt; 0.85 Review</span></span>
+                  <button type="button" id="toggleBoxesBtn" class="btn btn-sm btn-outline btn-fixed-tool is-active" data-i18n="inspector_toggle_boxes">2D Boxes</button>
+                  <button type="button" id="toggleLabelsBtn" class="btn btn-sm btn-outline btn-fixed-tool" data-i18n="inspector_toggle_labels">Labels</button>
+                  <button type="button" id="downloadRawBtn" class="btn btn-sm btn-outline btn-fixed-tool" data-i18n="inspector_raw_file">Raw File</button>
+                </div>
+              </div>
+
+              <div class="inspector-split">
+                <!-- Sticky Zoomable 2D Image + Natural-Aspect [0, 1000] SVG Stage -->
+                <div class="viewer-column">
+                  <div id="viewerZoomBar" class="viewer-zoom-bar" role="group" aria-label="Zoom controls">
+                    <button type="button" class="zoom-btn is-active" data-zoom="0" data-i18n="inspector_zoom_fit">Fit</button>
+                    <button type="button" class="zoom-btn mono" data-zoom="100">100%</button>
+                    <button type="button" class="zoom-btn mono" data-zoom="150">150%</button>
+                    <button type="button" class="zoom-btn mono" data-zoom="200">200%</button>
+                  </div>
+
+                  <div id="viewerScrollStage" class="viewer-scroll-stage">
+                    <div id="inspectorImgSkeleton" class="viewer-skeleton" hidden>
+                      <div class="page-loader__medallion medallion-md" aria-hidden="true">
+                        <svg class="page-loader__ring" viewBox="0 0 96 96" width="68" height="68" fill="none">
+                          <circle class="page-loader__track" cx="48" cy="48" r="45"></circle>
+                          <circle class="page-loader__arc" cx="48" cy="48" r="45"></circle>
+                        </svg>
+                        <img src="assets/favicon.svg" alt="" class="medallion-md-mark" width="30" height="30" />
+                      </div>
+                    </div>
+
+                    <div id="receiptStageWrap" class="receipt-stage">
+                      <img id="inspectorImage" decoding="async" alt="Processed receipt preview" />
+                      <svg
+                        id="bboxOverlaySvg"
+                        class="bbox-svg"
+                        viewBox="0 0 1000 1000"
+                        aria-label="2D normalized bounding box overlay"
+                      ></svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Structured Receipt Review & Verification Form -->
+                <div class="editor-column">
+                  <ul id="verificationReasons" class="reasons-list" hidden></ul>
+
+                  <div id="liveMathBar" class="math-indicator">
+                    <span id="liveMathText"></span>
+                    <div id="liveMathHelpers" class="math-helpers"></div>
+                  </div>
+
+                  <div id="inspectorFeedback" class="inline-alert" hidden></div>
+
+                  <form id="receiptEditForm" class="edit-form">
+                    <div class="form-grid-2">
+                      <div class="field-group">
+                        <label for="editMerchant" data-i18n="form_merchant">Merchant Name</label>
+                        <input id="editMerchant" type="text" required />
+                      </div>
+                      <div class="field-group">
+                        <label for="editCategory" data-i18n="form_category">Category</label>
+                        <select id="editCategory"></select>
+                      </div>
+                    </div>
+
+                    <div class="field-group">
+                      <label for="editDate" data-i18n="form_date">Receipt Date &amp; Time</label>
+                      <input id="editDate" type="datetime-local" />
+                    </div>
+
+                    <div class="form-grid-3">
+                      <div class="field-group">
+                        <label for="editSubtotal" data-i18n="form_subtotal">Subtotal (TRY)</label>
+                        <input id="editSubtotal" type="number" step="0.01" min="0" class="mono" />
+                      </div>
+                      <div class="field-group">
+                        <label for="editVat" data-i18n="form_vat">KDV / VAT (TRY)</label>
+                        <input id="editVat" type="number" step="0.01" min="0" class="mono" />
+                      </div>
+                      <div class="field-group">
+                        <label for="editTotal" data-i18n="form_total">Grand Total (TRY)</label>
+                        <input id="editTotal" type="number" step="0.01" min="0" class="mono" required />
+                      </div>
+                    </div>
+
+                    <div class="items-section">
+                      <div class="items-head">
+                        <h3 data-i18n="form_items_title">Line Items</h3>
+                        <button type="button" id="addItemRowBtn" class="btn btn-sm btn-outline" data-i18n="form_add_item">+ Add Item</button>
+                      </div>
+                      <div class="table-scroll">
+                        <table class="items-table">
+                          <thead>
+                            <tr>
+                              <th data-i18n="form_col_desc">Description</th>
+                              <th class="col-num" data-i18n="form_col_qty">Qty</th>
+                              <th class="col-vat" data-i18n="form_col_vat">KDV %</th>
+                              <th class="col-num" data-i18n="form_col_total">Total</th>
+                              <th class="col-act"></th>
+                            </tr>
+                          </thead>
+                          <tbody id="editItemsBody"></tbody>
+                          <tfoot>
+                            <tr class="items-sum-row">
+                              <td colspan="3">
+                                <strong data-i18n="form_items_sum">Items Sum</strong>
+                                <span id="itemsDeltaBadge" class="items-delta-badge mono" hidden></span>
+                              </td>
+                              <td id="itemsSumCell" class="col-num mono"><strong>—</strong></td>
+                              <td></td>
+                            </tr>
+                          </tfoot>
+                        </table>
+                      </div>
+                    </div>
+
+                    <div class="form-actions">
+                      <div class="form-actions-left">
+                        <button type="submit" id="saveVerifyBtn" class="btn btn-primary" data-i18n="form_save_verify">Save &amp; Mark Verified</button>
+                        <button type="button" id="saveNextReviewBtn" class="btn btn-outline" data-i18n="form_save_next" hidden>Save &amp; Next Review</button>
+                        <span id="unsavedBadge" class="unsaved-badge" data-i18n="form_unsaved" hidden>Unsaved edits</span>
+                      </div>
+                      <button type="button" id="deleteReceiptBtn" class="btn btn-danger-outline" data-i18n="form_delete">Delete</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: SPENDING & KDV ANALYTICS (FR-1.3 & FR-4.3) -->
+      <section data-view-panel="analytics" class="view-panel" hidden>
+        <div class="section-header-row">
+          <h1 data-i18n="analytics_title">Spending &amp; KDV Analytics</h1>
+          <div class="export-group">
+            <button type="button" id="exportCsvBtn" class="btn btn-outline btn-export" data-i18n="export_csv">Export CSV</button>
+            <button type="button" id="exportJsonBtn" class="btn btn-primary btn-export" data-i18n="export_json">Export JSON</button>
+          </div>
+        </div>
+
+        <div id="analyticsErrorBox" class="inline-alert alert-error" hidden></div>
+
+        <div class="filter-bar">
+          <div id="analyticsPresets" class="preset-chips" role="group" aria-label="Date range presets">
+            <button type="button" class="preset-btn" data-preset="this_month" data-i18n="preset_this_month">This Month</button>
+            <button type="button" class="preset-btn" data-preset="last_month" data-i18n="preset_last_month">Last Month</button>
+            <button type="button" class="preset-btn" data-preset="90_days" data-i18n="preset_90_days">Last 90 Days</button>
+            <button type="button" class="preset-btn is-active" data-preset="all" data-i18n="preset_all">All</button>
+          </div>
+
+          <div class="filter-controls-row">
+            <div class="filter-field">
+              <label for="analyticsFrom" data-i18n="filter_from">From</label>
+              <input id="analyticsFrom" type="date" />
+            </div>
+            <div class="filter-field">
+              <label for="analyticsTo" data-i18n="filter_to">To</label>
+              <input id="analyticsTo" type="date" />
+            </div>
+            <div class="filter-field">
+              <label for="analyticsCategory" data-i18n="filter_category">Category</label>
+              <select id="analyticsCategory">
+                <option value="" data-i18n="filter_all_categories">All Categories</option>
+              </select>
+            </div>
+            <div class="filter-actions">
+              <button type="button" id="analyticsApplyBtn" class="btn btn-primary btn-sm" data-i18n="filter_apply">Apply</button>
+              <button type="button" id="analyticsResetBtn" class="btn btn-outline btn-sm" data-i18n="filter_reset">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <span class="kpi-label" data-i18n="kpi_total_spent">Total Spending</span>
+            <strong id="kpiTotalSpent" class="kpi-value mono">—</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label" data-i18n="kpi_total_vat">Total KDV / VAT</span>
+            <strong id="kpiTotalVat" class="kpi-value mono">—</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label" data-i18n="kpi_receipts">Processed Receipts</span>
+            <strong id="kpiReceiptCount" class="kpi-value mono">0</strong>
+            <span id="kpiReceiptSub" class="kpi-sub"></span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label" data-i18n="kpi_avg_receipt">Average Receipt</span>
+            <strong id="kpiAvgReceipt" class="kpi-value mono">—</strong>
+          </div>
+        </div>
+
+        <div class="analytics-two-col">
+          <div class="panel-box">
+            <h2 data-i18n="chart_category_title">Spending by Category</h2>
+            <div id="categoryBarsContainer" class="cat-bars-list"></div>
+          </div>
+
+          <div class="panel-box">
+            <h2 data-i18n="chart_vat_title">Tiered KDV Breakdown (1% · 10% · 20%)</h2>
+            <div id="vatBreakdownContainer" class="vat-tiers-list"></div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h2 data-i18n="table_monthly_title">Monthly Category Breakdown</h2>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="col_month">Month</th>
+                  <th data-i18n="col_category">Category</th>
+                  <th class="col-num" data-i18n="col_receipts">Receipts</th>
+                  <th class="col-num" data-i18n="col_subtotal">Subtotal</th>
+                  <th class="col-num" data-i18n="col_vat">KDV / VAT</th>
+                  <th class="col-num" data-i18n="col_total">Grand Total</th>
+                </tr>
+              </thead>
+              <tbody id="monthlyTableBody"></tbody>
+              <tfoot id="monthlyTableFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: ORGANIZATION PROFILE (Admin Editable / User Read-Only) -->
+      <section data-view-panel="organization" class="view-panel" hidden>
+        <div class="org-profile-wrap">
+          <div id="orgSummaryCard" class="legal-document">
+            <div class="org-card-head">
+              <h1 data-i18n="org_page_title">Organization Profile</h1>
+              <button type="button" id="orgEditTriggerBtn" class="btn btn-outline btn-sm" data-i18n="org_btn_edit">Edit Details</button>
+            </div>
+            <p id="orgReadonlyNote" class="org-readonly-note" data-i18n="org_readonly_note" hidden>
+              Managed by your workspace administrator.
+            </p>
+            <dl class="org-summary-grid">
+              <div class="org-summary-item">
+                <dt data-i18n="org_field_name">Organization Name</dt>
+                <dd id="sumOrgName">—</dd>
+              </div>
+              <div class="org-summary-item">
+                <dt data-i18n="org_field_industry">Industry / Sector</dt>
+                <dd id="sumOrgIndustry">—</dd>
+              </div>
+              <div class="org-summary-item">
+                <dt data-i18n="org_field_team_size">Team Size</dt>
+                <dd id="sumOrgTeamSize" class="mono">—</dd>
+              </div>
+              <div class="org-summary-item">
+                <dt data-i18n="org_field_vkn">Tax ID / VKN</dt>
+                <dd id="sumOrgVkn" class="mono">—</dd>
+              </div>
+              <div class="org-summary-item org-summary-full">
+                <dt data-i18n="org_field_desc">Short Description</dt>
+                <dd id="sumOrgDesc">—</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div id="orgEditCard" class="legal-document" hidden>
+            <h1 data-i18n="org_page_title">Organization Profile</h1>
+            <div id="orgProfileAlert" class="inline-alert" hidden></div>
+
+            <form id="orgProfileForm" class="org-form">
+              <div class="field-group">
+                <label for="profileOrgName" data-i18n="org_field_name">Organization Name</label>
+                <input id="profileOrgName" type="text" required minlength="2" maxlength="120" data-i18n-placeholder="org_ph_name" placeholder="e.g., Anadolu Lojistik A.Ş." />
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="profileOrgIndustry" data-i18n="org_field_industry">Industry / Sector</label>
+                  <select id="profileOrgIndustry" required></select>
+                </div>
+                <div class="field-group">
+                  <label for="profileOrgVkn">
+                    <span data-i18n="org_field_vkn">Tax ID / VKN</span>
+                    <span class="label-opt">(<span data-i18n="org_optional">Optional</span>)</span>
+                  </label>
+                  <input id="profileOrgVkn" type="text" inputmode="numeric" maxlength="11" class="mono" placeholder="1234567890" />
+                  <small class="field-hint" data-i18n="org_vkn_hint">10-digit corporate VKN or 11-digit sole proprietor ID.</small>
+                </div>
+              </div>
+
+              <div id="profileOrgOtherGroup" class="field-group" hidden>
+                <label for="profileOrgOther" data-i18n="org_field_industry_other">Specify Industry</label>
+                <input id="profileOrgOther" type="text" maxlength="120" data-i18n-placeholder="org_ph_industry_other" placeholder="e.g., Renewable Energy" />
+              </div>
+
+              <div class="field-group">
+                <label data-i18n="org_field_team_size">Team Size</label>
+                <div id="profileOrgSizeGroup" class="segmented-size" role="group">
+                  <button type="button" class="size-btn mono is-active" data-team-size="1-5" aria-pressed="true">1–5</button>
+                  <button type="button" class="size-btn mono" data-team-size="6-20" aria-pressed="false">6–20</button>
+                  <button type="button" class="size-btn mono" data-team-size="21-50" aria-pressed="false">21–50</button>
+                  <button type="button" class="size-btn mono" data-team-size="51-200" aria-pressed="false">51–200</button>
+                  <button type="button" class="size-btn mono" data-team-size="200+" aria-pressed="false">200+</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="label-row">
+                  <label for="profileOrgDesc">
+                    <span data-i18n="org_field_desc">Short Description</span>
+                    <span class="label-opt">(<span data-i18n="org_optional">Optional</span>)</span>
+                  </label>
+                  <span id="profileOrgDescCount" class="char-counter mono">0 / 280</span>
+                </div>
+                <textarea id="profileOrgDesc" rows="2" maxlength="280" data-i18n-placeholder="org_ph_desc" placeholder="Briefly describe your operations or expense workflow…"></textarea>
+              </div>
+
+              <div class="org-form-actions">
+                <button type="button" id="orgProfileCancelBtn" class="btn btn-outline" data-i18n="org_btn_cancel">Cancel</button>
+                <button type="submit" class="btn btn-primary" data-i18n="org_btn_save">Save Changes</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: PRIVACY, COOKIES & DATA USAGE (FR-1.7) -->
+      <section data-view-panel="privacy" class="view-panel" hidden>
+        <div class="legal-document">
+          <h1 data-i18n="privacy_title">Privacy, Cookies &amp; Data Usage</h1>
+
+          <h2 data-i18n="privacy_h1">1. Session Cookies &amp; Dual-Token Security</h2>
+          <p data-i18n="privacy_p1">
+            FişAnalytics uses a single strictly necessary HttpOnly cookie (fis_refresh_token, scoped to /api/v1/auth) with CSRF origin validation. Short-lived access tokens stay strictly in memory, rotate on every refresh, detect replay attacks, and expire automatically after 15 minutes of inactivity.
+          </p>
+
+          <h2 data-i18n="privacy_h2">2. Receipt Archival &amp; Deduplication</h2>
+          <p data-i18n="privacy_p2">
+            Uploaded .jpg, .png, and .pdf files are fingerprinted with SHA-256 prior to AI inference to prevent duplicate records. Raw originals are archived privately in MinIO over an internal Docker bridge network; structured records and [0, 1000] boxes are stored in PostgreSQL 16 scoped strictly to your account.
+          </p>
+
+          <h2 data-i18n="privacy_h3">3. Zero Third-Party Tracking &amp; Session Revocation</h2>
+          <p data-i18n="privacy_p3">
+            No advertising trackers or third-party behavioral scripts are loaded. You can permanently delete any uploaded receipt or immediately revoke all active devices below.
+          </p>
+
+          <div class="legal-actions">
+            <button type="button" id="revokeAllBtn" class="btn btn-danger-outline" data-i18n="revoke_all">Revoke All Devices</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 5: ABOUT THE ENGINEERING TEAM (FR-1.8) -->
+      <section data-view-panel="about" class="view-panel" hidden>
+        <div class="team-document">
+          <h1 data-i18n="about_title">About the Engineering Team</h1>
+          <p class="team-intro" data-i18n="about_intro">
+            FişAnalytics is a four-layer document analysis platform combining OpenCV perspective deskewing, PaddleOCR normalized spatial tokenization, quantized ONNX INT8 LayoutLMv3 entity extraction, deterministic KDV arithmetic verification, and PostgreSQL 16 analytical views.
+          </p>
+
+          <div class="team-grid">
+            <article class="team-member lazy-reveal">
+              <h3>Mohamed G.E.A.E Abdou</h3>
+              <p class="team-role" data-i18n="team_role_1">Systems Architecture, AI Pipeline &amp; Interfacing</p>
+              <p class="team-bio" data-i18n="team_bio_1">
+                Led the team, engineered the four-layer system architecture, AI engine orchestration, and end-to-end API/frontend interfacing.
+              </p>
+              <div class="team-links">
+                <a href="https://github.com/MoAb-01" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/contact-mohamed-abdou/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:mohamedgabdoucontact@gmail.com" data-i18n="footer_contact">Contact Us</a>
+              </div>
+            </article>
+
+            <article class="team-member lazy-reveal">
+              <h3>Özgür Umut Pirinç</h3>
+              <p class="team-role" data-i18n="team_role_2">Vision Preprocessing &amp; OCR Engineering</p>
+              <p class="team-bio" data-i18n="team_bio_2">
+                Focused on Turkish receipt computer vision preprocessing, perspective deskewing, and spatial OCR coordinate alignment.
+              </p>
+            </article>
+
+            <article class="team-member lazy-reveal">
+              <h3>Metahan Orhan</h3>
+              <p class="team-role" data-i18n="team_role_3">Backend Verification &amp; Data Engineering</p>
+              <p class="team-bio" data-i18n="team_bio_3">
+                Focused on KDV verification logic, PostgreSQL analytical views, and containerized storage persistence.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Post-Sign-In Admin Organization Onboarding Modal (Standalone Intro -> Language -> Org Form) -->
+  <div id="orgOnboardingModal" class="modal-backdrop org-onboarding-backdrop" role="dialog" aria-modal="true" aria-labelledby="orgIntroTitle" hidden>
+    <!-- Beat 1: Standalone Centered Intro -->
+    <div id="orgStepIntro" class="org-standalone-intro">
+      <img src="assets/favicon.svg" alt="" class="org-intro-mark" width="52" height="52" />
+      <h2 id="orgIntroTitle" class="org-intro-title" data-i18n="org_welcome_title">Few things before we start…</h2>
+    </div>
+
+    <!-- Beats 2 & 3: Modal Card -->
+    <div id="orgModalCard" class="modal-card modal-org" hidden>
+      <!-- Beat 2: Language Selection -->
+      <div id="orgStepWelcome" class="org-step org-step-welcome">
+        <div class="org-welcome-body">
+          <h2 id="orgWelcomeTitle" class="org-welcome-title" data-i18n="org_welcome_lang_label">Language</h2>
+          <p class="modal-subtitle org-welcome-sub" data-i18n="org_welcome_subtitle">
+            Choose your preferred workspace language. You can change it anytime in settings.
+          </p>
+
+          <div class="org-lang-picker" role="group" aria-label="Language">
+            <button type="button" class="org-lang-card is-active" data-lang-btn="en">
+              <span class="org-lang-code mono">EN</span>
+              <span class="org-lang-name">English</span>
+            </button>
+            <button type="button" class="org-lang-card" data-lang-btn="tr">
+              <span class="org-lang-code mono">TR</span>
+              <span class="org-lang-name">Türkçe</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-footer-row modal-footer-end">
+          <button type="button" id="orgStepContinueBtn" class="btn btn-primary">
+            <span data-i18n="org_welcome_continue">Continue</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Organization Details (No Skip, No Inline Language Toggle) -->
+      <div id="orgStepForm" class="org-step" hidden>
+        <div class="modal-head">
+          <div>
+            <h2 id="orgModalTitle" data-i18n="org_modal_title">Set Up Your Organization</h2>
+            <p class="modal-subtitle" data-i18n="org_modal_subtitle">
+              Add your organization details to label KDV reports, exports, and workspace records.
+            </p>
+          </div>
+        </div>
+
+        <div id="orgModalAlert" class="inline-alert" hidden></div>
+
+        <form id="orgModalForm" class="org-form">
+          <div class="field-group">
+            <label for="modalOrgName" data-i18n="org_field_name">Organization Name</label>
+            <input id="modalOrgName" type="text" required minlength="2" maxlength="120" data-i18n-placeholder="org_ph_name" placeholder="e.g., Anadolu Lojistik A.Ş." />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="modalOrgIndustry" data-i18n="org_field_industry">Industry / Sector</label>
+              <select id="modalOrgIndustry" required></select>
+            </div>
+            <div class="field-group">
+              <label for="modalOrgVkn">
+                <span data-i18n="org_field_vkn">Tax ID / VKN</span>
+                <span class="label-opt">(<span data-i18n="org_optional">Optional</span>)</span>
+              </label>
+              <input id="modalOrgVkn" type="text" inputmode="numeric" maxlength="11" class="mono" placeholder="1234567890" />
+              <small class="field-hint" data-i18n="org_vkn_hint">10-digit corporate VKN or 11-digit sole proprietor ID.</small>
+            </div>
+          </div>
+
+          <div id="modalOrgOtherGroup" class="field-group" hidden>
+            <label for="modalOrgOther" data-i18n="org_field_industry_other">Specify Industry</label>
+            <input id="modalOrgOther" type="text" maxlength="120" data-i18n-placeholder="org_ph_industry_other" placeholder="e.g., Renewable Energy" />
+          </div>
+
+          <div class="field-group">
+            <label data-i18n="org_field_team_size">Team Size</label>
+            <div id="modalOrgSizeGroup" class="segmented-size" role="group">
+              <button type="button" class="size-btn mono is-active" data-team-size="1-5" aria-pressed="true">1–5</button>
+              <button type="button" class="size-btn mono" data-team-size="6-20" aria-pressed="false">6–20</button>
+              <button type="button" class="size-btn mono" data-team-size="21-50" aria-pressed="false">21–50</button>
+              <button type="button" class="size-btn mono" data-team-size="51-200" aria-pressed="false">51–200</button>
+              <button type="button" class="size-btn mono" data-team-size="200+" aria-pressed="false">200+</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <label for="modalOrgDesc">
+                <span data-i18n="org_field_desc">Short Description</span>
+                <span class="label-opt">(<span data-i18n="org_optional">Optional</span>)</span>
+              </label>
+              <span id="modalOrgDescCount" class="char-counter mono">0 / 280</span>
+            </div>
+            <textarea id="modalOrgDesc" rows="2" maxlength="280" data-i18n-placeholder="org_ph_desc" placeholder="Briefly describe your operations or expense workflow…"></textarea>
+          </div>
+
+          <div class="modal-footer-row modal-footer-end">
+            <button type="submit" class="btn btn-primary" data-i18n="org_btn_save_enter">Save &amp; Enter Workspace</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Institutional Confirmation Modal (Replaces native window.confirm) -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" hidden>
+    <div class="modal-card modal-confirm">
+      <h2 id="confirmModalTitle"></h2>
+      <p id="confirmModalMessage" class="modal-subtitle"></p>
+      <div class="modal-footer-row modal-footer-end">
+        <button type="button" id="confirmModalCancel" class="btn btn-outline">Cancel</button>
+        <button type="button" id="confirmModalOk" class="btn btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <script type="module" src="js/main.js?v=20261214c"></script>
+</body>
+</html>

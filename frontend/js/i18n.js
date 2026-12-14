@@ -1,0 +1,551 @@
+/**
+ * FişAnalytics — Complete Bilingual Dictionary (EN / TR)
+ * Parallel concise phrasing engineered for zero layout shift across toggles.
+ */
+
+export const TRANSLATIONS = {
+  en: {
+    nav_workspace: "Workspace",
+    nav_analytics: "Analytics",
+    nav_privacy: "Privacy & Legal",
+    nav_about: "Team",
+    sign_out: "Sign Out",
+    revoke_all: "Revoke All Devices",
+    session_expiring_prefix: "Session expires in",
+    session_expiring_suffix: "due to inactivity.",
+    session_stay_signed_in: "Stay Signed In",
+
+    auth_subtitle: "Four-layer Turkish receipt intelligence — automated OCR & KDV verification.",
+    auth_hero_line1: "Save Time",
+    auth_hero_line2: "For Important Work",
+    auth_mockup_week: "Week 10–16 Dec",
+    auth_mockup_kdv: "KDV Verified",
+    auth_mockup_cat_label: "Category",
+    auth_mockup_cat1: "Grocery",
+    auth_mockup_cat2: "Dining",
+    auth_mockup_cat3: "Fuel",
+    auth_switch_signup: "Sign Up",
+    auth_switch_signin: "Sign In",
+    auth_ph_email: "Email Address",
+    auth_ph_password: "Password",
+    auth_forgot_pw: "I don't remember my password",
+    auth_forgot_pw_body_before: "Please contact your administrator at ",
+    auth_forgot_pw_body_after:
+      " to assist you. Make sure you mention your company details, full name, and ID in the subject line of your email, or your message will be classified as spam.",
+    auth_guard_short: "Dual-Token JWT · 15m inactivity protection",
+    auth_tab_signin: "Sign In",
+    auth_tab_register: "Create Account",
+    auth_fullname: "Full Name",
+    auth_ph_fullname: "Full name",
+    auth_email: "Email Address",
+    auth_password: "Password",
+    auth_signin_btn: "Sign In",
+    auth_signin_busy: "Signing in…",
+    auth_register_btn: "Create Account",
+    auth_register_busy: "Creating account…",
+    auth_show_pw: "Show password",
+    auth_hide_pw: "Hide password",
+    auth_security_note:
+      "Dual-Token protection: short-lived access tokens stay in memory only, and sessions automatically expire after 15 minutes of inactivity.",
+    auth_signed_out: "Signed out securely.",
+    auth_revoked_all: "All sessions and tokens have been revoked.",
+    auth_timeout_msg: "Session timed out after 15 minutes of inactivity. Please sign in again.",
+    auth_reg_printed: "Account created — preparing Sign In…",
+    auth_registered_signin: "Account created successfully. Please sign in to continue.",
+
+    // Admin Organization Onboarding & Profile
+    org_welcome_title: "Few things before we start…",
+    org_welcome_subtitle: "Choose your preferred workspace language. You can change it anytime in settings.",
+    org_welcome_lang_label: "Language",
+    org_welcome_continue: "Continue",
+    org_modal_title: "Set Up Your Organization",
+    org_modal_subtitle: "Add your organization details to label KDV reports, exports, and workspace records.",
+    org_page_title: "Organization Profile",
+    org_header_setup: "Set Up Org",
+    org_banner_prompt: "Complete your organization profile to label KDV exports and reports.",
+    org_banner_action: "Set Up Organization",
+    org_field_name: "Organization Name",
+    org_ph_name: "e.g., Anadolu Lojistik A.Ş.",
+    org_field_industry: "Industry / Sector",
+    org_ph_industry: "Select industry…",
+    org_field_industry_other: "Specify Industry",
+    org_ph_industry_other: "e.g., Renewable Energy",
+    org_field_team_size: "Team Size",
+    org_field_desc: "Short Description",
+    org_ph_desc: "Briefly describe your operations or expense workflow…",
+    org_field_vkn: "Tax ID / VKN",
+    org_optional: "Optional",
+    org_vkn_hint: "10-digit corporate VKN or 11-digit sole proprietor ID.",
+    org_vkn_invalid: "Enter a valid 10-digit VKN or 11-digit TCKN (digits only).",
+    org_btn_save_enter: "Save & Enter Workspace",
+    org_btn_skip: "Skip for now",
+    org_btn_edit: "Edit Details",
+    org_btn_save: "Save Changes",
+    org_btn_cancel: "Cancel",
+    org_saved_toast: "Organization profile saved.",
+    org_empty_value: "Not provided",
+    org_readonly_note: "Managed by your workspace administrator.",
+    org_ind_accounting: "Accounting & Financial Advisory",
+    org_ind_retail: "Retail & E-Commerce",
+    org_ind_food: "Food, Beverage & Hospitality",
+    org_ind_logistics: "Logistics & Transportation",
+    org_ind_manufacturing: "Manufacturing & Industrial",
+    org_ind_tech: "Technology & Software",
+    org_ind_healthcare: "Healthcare & Pharmacy",
+    org_ind_construction: "Construction & Real Estate",
+    org_ind_services: "Consulting & Legal Services",
+    org_ind_other: "Other",
+
+    // Upload
+    upload_title: "Upload Receipt or Invoice",
+    upload_hint: "Drop .jpg, .png, or .pdf here (max 15 MB), browse, or paste (Ctrl+V)",
+    upload_processing: "Processing… please wait",
+    upload_duplicate_action: "Open Existing Receipt",
+    upload_err_format: "Unsupported file format. Please select .jpg, .png, or .pdf files.",
+    upload_err_size: "File exceeds the 15 MB upload limit.",
+    upload_toast_verified: "Extracted and verified",
+    upload_toast_review: "Extracted — flagged for review",
+    upload_toast_duplicate: "Duplicate receipt detected (SHA-256 match).",
+
+    // Receipt Queue
+    list_title: "Receipts",
+    list_search_ph: "Search merchant…",
+    list_all_short: "All",
+    list_status_verified: "Verified",
+    list_status_review: "Needs Review",
+    status_confidence_suffix: "AI confidence",
+    list_review_short: "Review",
+    list_empty: "No receipts uploaded yet. Drop a receipt above to begin.",
+    list_load_more: "Load more receipts",
+    list_untitled: "Untitled Receipt",
+
+    // Inspector
+    inspector_empty_title: "Select a file to inspect",
+    inspector_empty_desc:
+      "Click any file on the left to inspect its content or edit items",
+    inspector_toggle_boxes: "2D Boxes",
+    inspector_toggle_labels: "Labels",
+    inspector_raw_file: "Raw File",
+    inspector_legend_ok: "≥ 0.85 Verified",
+    inspector_legend_low: "< 0.85 Review",
+    inspector_zoom_fit: "Fit",
+
+    field_merchant_name: "Merchant",
+    field_receipt_date: "Date",
+    field_subtotal: "Subtotal",
+    field_vat_total: "KDV",
+    field_grand_total: "Total",
+    field_item_prefix: "Item",
+
+    form_merchant: "Merchant Name",
+    form_category: "Category",
+    form_date: "Receipt Date & Time",
+    form_subtotal: "Subtotal (TRY)",
+    form_vat: "KDV / VAT (TRY)",
+    form_total: "Grand Total (TRY)",
+    form_items_title: "Line Items",
+    form_add_item: "+ Add Item",
+    form_col_desc: "Description",
+    form_col_qty: "Qty",
+    form_col_vat: "KDV %",
+    form_col_total: "Total",
+    form_items_empty: "No line items — click + Add Item",
+    form_items_sum: "Items Sum",
+    form_save_verify: "Save & Mark Verified",
+    form_save_next: "Save & Next Review",
+    form_saving: "Saving…",
+    form_unsaved: "Unsaved edits",
+    form_delete: "Delete",
+    math_ok: "KDV Math Verified",
+    math_fail: "KDV Math Mismatch",
+    math_fix_sub: "Fix Subtotal",
+    math_fix_vat: "Fix KDV",
+    math_sync_items: "Sync from Items",
+    toast_saved_verified: "Receipt saved and marked VERIFIED.",
+    toast_saved_review: "Saved, but KDV arithmetic still needs reconciliation.",
+    toast_deleted: "Receipt permanently deleted.",
+    confirm_delete_title: "Delete Receipt",
+    confirm_delete_body: "Permanently remove this receipt from PostgreSQL and MinIO storage?",
+    confirm_revoke_title: "Revoke All Active Sessions",
+    confirm_revoke_body: "Sign out every device and invalidate all active tokens immediately?",
+    confirm_unsaved_title: "Discard Unsaved Changes?",
+    confirm_unsaved_body: "You have unsaved edits on this receipt. Switch without saving?",
+    btn_cancel: "Cancel",
+    btn_confirm: "Confirm",
+
+    // Categories (canonical value -> localized display label)
+    cat_Grocery: "Grocery",
+    cat_Dining: "Dining",
+    cat_Fuel: "Fuel",
+    cat_Retail: "Retail",
+    cat_Transport: "Transport",
+    cat_Pharmacy: "Pharmacy",
+    cat_Other: "Other",
+    cat_Uncategorized: "Uncategorized",
+
+    // Analytics
+    analytics_title: "Spending & KDV Analytics",
+    preset_this_month: "This Month",
+    preset_last_month: "Last Month",
+    preset_90_days: "Last 90 Days",
+    preset_all: "All",
+    filter_from: "From",
+    filter_to: "To",
+    filter_category: "Category",
+    filter_all_categories: "All Categories",
+    filter_apply: "Apply",
+    filter_reset: "Reset",
+    filter_retry: "Retry",
+    export_csv: "Export CSV",
+    export_json: "Export JSON",
+    exporting: "Exporting…",
+    kpi_total_spent: "Total Spending",
+    kpi_total_vat: "Total KDV / VAT",
+    kpi_receipts: "Processed Receipts",
+    kpi_avg_receipt: "Average Receipt",
+    chart_category_title: "Spending by Category",
+    chart_vat_title: "Tiered KDV Breakdown (1% · 10% · 20%)",
+    table_monthly_title: "Monthly Category Breakdown",
+    no_analytics_data: "No matching receipts for the selected date range.",
+    col_month: "Month",
+    col_category: "Category",
+    col_receipts: "Receipts",
+    col_subtotal: "Subtotal",
+    col_vat: "KDV / VAT",
+    col_total: "Grand Total",
+    col_totals_label: "Total",
+    lbl_verified_short: "verified",
+    lbl_review_short: "review",
+    lbl_entries: "entries",
+    lbl_gross: "Gross",
+    lbl_vat_unspecified: "Header / Unspecified",
+
+    // Privacy, Team & Footer
+    privacy_title: "Privacy, Cookies & Data Usage",
+    privacy_h1: "1. Session Cookies & Dual-Token Security",
+    privacy_p1:
+      "FişAnalytics uses a single strictly necessary HttpOnly cookie (fis_refresh_token, scoped to /api/v1/auth) with CSRF origin validation. Short-lived access tokens stay strictly in memory, rotate on every refresh, detect replay attacks, and expire automatically after 15 minutes of inactivity.",
+    privacy_h2: "2. Receipt Archival & Deduplication",
+    privacy_p2:
+      "Uploaded .jpg, .png, and .pdf files are fingerprinted with SHA-256 prior to AI inference to prevent duplicate records. Raw originals are archived privately in MinIO over an internal Docker bridge network; structured records and [0, 1000] boxes are stored in PostgreSQL 16 scoped strictly to your account.",
+    privacy_h3: "3. Zero Third-Party Tracking & Session Revocation",
+    privacy_p3:
+      "No advertising trackers or third-party behavioral scripts are loaded. You can permanently delete any uploaded receipt or immediately revoke all active devices below.",
+
+    about_title: "About the Engineering Team",
+    about_intro:
+      "FişAnalytics is a four-layer document analysis platform combining OpenCV perspective deskewing, PaddleOCR normalized spatial tokenization, quantized ONNX INT8 LayoutLMv3 entity extraction, deterministic KDV arithmetic verification, and PostgreSQL 16 analytical views.",
+    team_role_1: "Systems Architecture, AI Pipeline & Interfacing",
+    team_bio_1:
+      "Led the team, engineered the four-layer system architecture, AI engine orchestration, and end-to-end API/frontend interfacing.",
+    team_role_2: "Vision Preprocessing & OCR Engineering",
+    team_bio_2:
+      "Focused on Turkish receipt computer vision preprocessing, perspective deskewing, and spatial OCR coordinate alignment.",
+    team_role_3: "Backend Verification & Data Engineering",
+    team_bio_3:
+      "Focused on KDV verification logic, PostgreSQL analytical views, and containerized storage persistence.",
+    footer_tagline: "Four-layer Turkish receipt intelligence & KDV verification.",
+    footer_privacy: "Privacy & Cookies",
+    footer_team: "Engineering Team",
+    footer_contact: "Contact Us",
+  },
+  tr: {
+    nav_workspace: "Çalışma Alanı",
+    nav_analytics: "Analitik",
+    nav_privacy: "Gizlilik & Yasal",
+    nav_about: "Ekip",
+    sign_out: "Çıkış",
+    revoke_all: "Tüm Oturumları Kapat",
+    session_expiring_prefix: "Hareketsizlik nedeniyle oturum",
+    session_expiring_suffix: "içinde sona erecek.",
+    session_stay_signed_in: "Oturumu Uzat",
+
+    auth_subtitle: "Dört katmanlı Türkçe fiş analizi — otomatik OCR ve KDV doğrulama.",
+    auth_hero_line1: "Önemli İşler İçin",
+    auth_hero_line2: "Zaman Kazanın",
+    auth_mockup_week: "10–16 Ara Haftası",
+    auth_mockup_kdv: "KDV Doğrulandı",
+    auth_mockup_cat_label: "Kategori",
+    auth_mockup_cat1: "Market",
+    auth_mockup_cat2: "Yemek",
+    auth_mockup_cat3: "Akaryakıt",
+    auth_switch_signup: "Kayıt Ol",
+    auth_switch_signin: "Giriş Yap",
+    auth_ph_email: "E-posta Adresi",
+    auth_ph_password: "Şifre",
+    auth_forgot_pw: "Şifremi hatırlamıyorum",
+    auth_forgot_pw_body_before: "Yardım için lütfen ",
+    auth_forgot_pw_body_after:
+      " adresinden yöneticinizle iletişime geçin. E-postanızın konu başlığında şirket bilgilerinizi, adınızı soyadınızı ve kimlik numaranızı (ID) mutlaka belirtin; aksi takdirde iletiniz spam olarak sınıflandırılacaktır.",
+    auth_guard_short: "Çift Anahtarlı JWT · 15 dk hareketsizlik koruması",
+    auth_tab_signin: "Giriş Yap",
+    auth_tab_register: "Hesap Oluştur",
+    auth_fullname: "Ad Soyad",
+    auth_ph_fullname: "Ad Soyad",
+    auth_email: "E-posta Adresi",
+    auth_password: "Şifre",
+    auth_signin_btn: "Giriş Yap",
+    auth_signin_busy: "Giriş yapılıyor…",
+    auth_register_btn: "Hesap Oluştur",
+    auth_register_busy: "Hesap oluşturuluyor…",
+    auth_show_pw: "Şifreyi göster",
+    auth_hide_pw: "Şifreyi gizle",
+    auth_security_note:
+      "Çift Anahtarlı koruma: kısa ömürlü erişim anahtarı yalnızca bellekte tutulur; 15 dakika işlem yapılmazsa oturum otomatik sonlanır.",
+    auth_signed_out: "Güvenli çıkış yapıldı.",
+    auth_revoked_all: "Tüm cihaz oturumları iptal edildi.",
+    auth_timeout_msg: "15 dakika hareketsizlik nedeniyle oturumunuz sona erdi. Lütfen tekrar giriş yapın.",
+    auth_reg_printed: "Hesap oluşturuldu — giriş ekranına geçiliyor…",
+    auth_registered_signin: "Hesabınız oluşturuldu. Devam etmek için giriş yapın.",
+
+    // Admin Organization Onboarding & Profile
+    org_welcome_title: "Başlamadan önce birkaç adım…",
+    org_welcome_subtitle: "Tercih ettiğiniz çalışma alanı dilini seçin. İstediğiniz zaman ayarlardan değiştirebilirsiniz.",
+    org_welcome_lang_label: "Dil",
+    org_welcome_continue: "Devam Et",
+    org_modal_title: "Kurum Bilgilerinizi Tamamlayın",
+    org_modal_subtitle: "KDV raporlarını, dışa aktarımları ve kayıtları etiketlemek için kurum bilgilerinizi girin.",
+    org_page_title: "Kurum Profili",
+    org_header_setup: "Kurum Ekle",
+    org_banner_prompt: "KDV raporları ve dışa aktarımlar için kurum profilinizi tamamlayın.",
+    org_banner_action: "Kurumu Tamamla",
+    org_field_name: "Kurum / Şirket Adı",
+    org_ph_name: "örn. Anadolu Lojistik A.Ş.",
+    org_field_industry: "Faaliyet Alanı / Sektör",
+    org_ph_industry: "Sektör seçin…",
+    org_field_industry_other: "Sektörü Belirtin",
+    org_ph_industry_other: "örn. Yenilenebilir Enerji",
+    org_field_team_size: "Ekip Büyüklüğü",
+    org_field_desc: "Kısa Açıklama",
+    org_ph_desc: "Faaliyet alanınızı veya gider süreçlerinizi kısaca özetleyin…",
+    org_field_vkn: "Vergi Kimlik No (VKN)",
+    org_optional: "İsteğe bağlı",
+    org_vkn_hint: "10 haneli kurum VKN veya 11 haneli şahıs TCKN.",
+    org_vkn_invalid: "Geçerli bir 10 haneli VKN veya 11 haneli TCKN girin.",
+    org_btn_save_enter: "Kaydet ve Başla",
+    org_btn_skip: "Şimdilik Atla",
+    org_btn_edit: "Bilgileri Düzenle",
+    org_btn_save: "Değişiklikleri Kaydet",
+    org_btn_cancel: "Vazgeç",
+    org_saved_toast: "Kurum profili kaydedildi.",
+    org_empty_value: "Belirtilmedi",
+    org_readonly_note: "Çalışma alanı yöneticisi tarafından yönetilir.",
+    org_ind_accounting: "Muhasebe ve Mali Müşavirlik",
+    org_ind_retail: "Perakende ve E-Ticaret",
+    org_ind_food: "Gıda, Restoran ve Konaklama",
+    org_ind_logistics: "Lojistik ve Taşımacılık",
+    org_ind_manufacturing: "Üretim ve Sanayi",
+    org_ind_tech: "Teknoloji ve Yazılım",
+    org_ind_healthcare: "Sağlık ve Eczacılık",
+    org_ind_construction: "İnşaat ve Gayrimenkul",
+    org_ind_services: "Danışmanlık ve Hukuk",
+    org_ind_other: "Diğer",
+
+    // Upload
+    upload_title: "Fiş veya Fatura Yükle",
+    upload_hint: ".jpg, .png veya .pdf bırakın (maks. 15 MB), seçin ya da yapıştırın (Ctrl+V)",
+    upload_processing: "İşleniyor… lütfen bekleyin",
+    upload_duplicate_action: "Mevcut Fişi Aç",
+    upload_err_format: "Desteklenmeyen dosya biçimi. Lütfen .jpg, .png veya .pdf seçin.",
+    upload_err_size: "Dosya 15 MB yükleme sınırını aşıyor.",
+    upload_toast_verified: "Çıkarıldı ve doğrulandı",
+    upload_toast_review: "Çıkarıldı — inceleme gerekli",
+    upload_toast_duplicate: "Mükerrer fiş tespit edildi (SHA-256 eşleşmesi).",
+
+    // Receipt Queue
+    list_title: "Fişler",
+    list_search_ph: "İşyeri ara…",
+    list_all_short: "Tümü",
+    list_status_verified: "Doğrulandı",
+    list_status_review: "İnceleme Gerekli",
+    status_confidence_suffix: "AI güveni",
+    list_review_short: "İnceleme",
+    list_empty: "Henüz fiş yüklenmedi. Başlamak için yukarıdan bir belge yükleyin.",
+    list_load_more: "Daha fazla fiş yükle",
+    list_untitled: "Adsız Fiş",
+
+    // Inspector
+    inspector_empty_title: "İncelemek için bir dosya seçin",
+    inspector_empty_desc:
+      "İçeriğini incelemek veya kalemleri düzenlemek için soldan bir dosyaya tıklayın",
+    inspector_toggle_boxes: "2D Kutular",
+    inspector_toggle_labels: "Etiketler",
+    inspector_raw_file: "Ham Dosya",
+    inspector_legend_ok: "≥ 0.85 Doğrulandı",
+    inspector_legend_low: "< 0.85 İnceleme",
+    inspector_zoom_fit: "Sığdır",
+
+    field_merchant_name: "İşyeri",
+    field_receipt_date: "Tarih",
+    field_subtotal: "Ara Toplam",
+    field_vat_total: "KDV",
+    field_grand_total: "Toplam",
+    field_item_prefix: "Ürün",
+
+    form_merchant: "İşyeri Adı",
+    form_category: "Kategori",
+    form_date: "Fiş Tarih ve Saati",
+    form_subtotal: "Ara Toplam (TL)",
+    form_vat: "KDV Toplamı (TL)",
+    form_total: "Genel Toplam (TL)",
+    form_items_title: "Ürün Satırları",
+    form_add_item: "+ Satır Ekle",
+    form_col_desc: "Açıklama",
+    form_col_qty: "Adet",
+    form_col_vat: "KDV %",
+    form_col_total: "Tutar",
+    form_items_empty: "Ürün satırı yok — + Satır Ekle'ye tıklayın",
+    form_items_sum: "Satır Toplamı",
+    form_save_verify: "Kaydet ve Doğrula",
+    form_save_next: "Kaydet ve Sonraki",
+    form_saving: "Kaydediliyor…",
+    form_unsaved: "Kaydedilmemiş değişiklik",
+    form_delete: "Sil",
+    math_ok: "KDV Matematiği Doğrulandı",
+    math_fail: "KDV Toplam Uyuşmazlığı",
+    math_fix_sub: "Ara Toplamı Düzelt",
+    math_fix_vat: "KDV'yi Düzelt",
+    math_sync_items: "Satırlardan Hesapla",
+    toast_saved_verified: "Fiş kaydedildi ve DOĞRULANDI.",
+    toast_saved_review: "Kaydedildi, ancak KDV toplamı hâlâ uyuşmuyor.",
+    toast_deleted: "Fiş kalıcı olarak silindi.",
+    confirm_delete_title: "Fişi Sil",
+    confirm_delete_body: "Bu fiş PostgreSQL ve MinIO depolamasından kalıcı olarak silinsin mi?",
+    confirm_revoke_title: "Tüm Oturumları Kapat",
+    confirm_revoke_body: "Tüm cihazlardan çıkış yapılsın ve tüm anahtarlar anında iptal edilsin mi?",
+    confirm_unsaved_title: "Değişikliklerden Vazgeçilsin mi?",
+    confirm_unsaved_body: "Bu fişte kaydedilmemiş düzenlemeler var. Kaydetmeden geçilsin mi?",
+    btn_cancel: "Vazgeç",
+    btn_confirm: "Onayla",
+
+    // Categories
+    cat_Grocery: "Market",
+    cat_Dining: "Yeme-İçme",
+    cat_Fuel: "Akaryakıt",
+    cat_Retail: "Perakende",
+    cat_Transport: "Ulaşım",
+    cat_Pharmacy: "Eczane",
+    cat_Other: "Diğer",
+    cat_Uncategorized: "Kategorisiz",
+
+    // Analytics
+    analytics_title: "Harcama ve KDV Analitiği",
+    preset_this_month: "Bu Ay",
+    preset_last_month: "Geçen Ay",
+    preset_90_days: "Son 90 Gün",
+    preset_all: "Tümü",
+    filter_from: "Başlangıç",
+    filter_to: "Bitiş",
+    filter_category: "Kategori",
+    filter_all_categories: "Tüm Kategoriler",
+    filter_apply: "Uygula",
+    filter_reset: "Sıfırla",
+    filter_retry: "Tekrar Dene",
+    export_csv: "CSV İndir",
+    export_json: "JSON İndir",
+    exporting: "İndiriliyor…",
+    kpi_total_spent: "Toplam Harcama",
+    kpi_total_vat: "Toplam KDV",
+    kpi_receipts: "İşlenen Fiş",
+    kpi_avg_receipt: "Ortalama Fiş",
+    chart_category_title: "Kategoriye Göre Harcama",
+    chart_vat_title: "KDV Oranlarına Göre Dağılım (%1 · %10 · %20)",
+    table_monthly_title: "Aylık Kategori Özeti",
+    no_analytics_data: "Seçili tarih aralığında eşleşen fiş bulunamadı.",
+    col_month: "Ay",
+    col_category: "Kategori",
+    col_receipts: "Fiş Adedi",
+    col_subtotal: "Ara Toplam",
+    col_vat: "KDV",
+    col_total: "Genel Toplam",
+    col_totals_label: "Toplam",
+    lbl_verified_short: "doğrulandı",
+    lbl_review_short: "inceleme",
+    lbl_entries: "kayıt",
+    lbl_gross: "Brüt",
+    lbl_vat_unspecified: "Üst Bilgi / Belirtilmemiş",
+
+    // Privacy, Team & Footer
+    privacy_title: "Gizlilik, Çerezler ve Veri Kullanımı",
+    privacy_h1: "1. Oturum Çerezleri ve Çift Anahtarlı Güvenlik",
+    privacy_p1:
+      "FişAnalytics, CSRF kaynak doğrulamasıyla birlikte yalnızca zorunlu bir HttpOnly çerez (fis_refresh_token, /api/v1/auth kapsamında) kullanır. Kısa ömürlü erişim anahtarları yalnızca bellekte tutulur, her yenilemede döndürülür ve 15 dakika hareketsizlik sonrası otomatik sonlanır.",
+    privacy_h2: "2. Fiş Arşivleme ve Mükerrer Kontrolü",
+    privacy_p2:
+      "Yüklenen .jpg, .png ve .pdf dosyaları yapay zeka işleminden önce SHA-256 ile özetlenerek mükerrer kayıtlar engellenir. Ham belgeler dahili Docker ağındaki MinIO deposunda saklanır; yapısal alanlar ve [0, 1000] kutuları yalnızca hesabınıza özel olarak PostgreSQL 16'da tutulur.",
+    privacy_h3: "3. Üçüncü Taraf İzleme Yoktur ve Anında İptal",
+    privacy_p3:
+      "Reklam izleyicisi veya üçüncü taraf davranışsal çerez kullanılmaz. Yüklediğiniz herhangi bir fişi kalıcı olarak silebilir veya aşağıdan tüm aktif oturumlarınızı anında kapatabilirsiniz.",
+
+    about_title: "Geliştirici Ekip",
+    about_intro:
+      "FişAnalytics; OpenCV perspektif düzeltme, PaddleOCR [0, 1000] uzamsal metin çıkarımı, nicelemeli ONNX INT8 LayoutLMv3 varlık sınıflandırma, deterministik KDV doğrulaması ve PostgreSQL 16 analitik görünümlerini birleştiren dört katmanlı belge analiz platformudur.",
+    team_role_1: "Sistem Mimarisi, Yapay Zeka Hattı ve Arayüz",
+    team_bio_1:
+      "Ekip liderliği, dört katmanlı sistem mimarisi, yapay zeka motoru orkestrasyonu ve uçtan uca API/arayüz entegrasyonu.",
+    team_role_2: "Görüntü Ön İşleme ve OCR Mühendisliği",
+    team_bio_2:
+      "Türkçe fiş bilgisayarlı görü ön işleme, perspektif düzeltme ve uzamsal OCR koordinat hizalama.",
+    team_role_3: "Arka Uç Doğrulama ve Veri Mühendisliği",
+    team_bio_3:
+      "KDV doğrulama mantığı, PostgreSQL analitik görünümleri ve konteynerleştirilmiş veri kalıcılığı.",
+    footer_tagline: "Dört katmanlı Türkçe fiş analizi ve KDV doğrulama.",
+    footer_privacy: "Gizlilik ve Çerezler",
+    footer_team: "Geliştirici Ekip",
+    footer_contact: "İletişim",
+  },
+};
+
+let currentLang = "en";
+
+export function getLang() {
+  return currentLang;
+}
+
+export function setLang(lang) {
+  currentLang = lang === "tr" ? "tr" : "en";
+  document.documentElement.lang = currentLang;
+  applyStaticTranslations();
+}
+
+export function t(key) {
+  return TRANSLATIONS[currentLang]?.[key] ?? TRANSLATIONS.en[key] ?? key;
+}
+
+export function translateCategory(category) {
+  if (!category) return t("cat_Other");
+  const key = `cat_${category}`;
+  return TRANSLATIONS[currentLang]?.[key] ?? category;
+}
+
+export function applyStaticTranslations() {
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (key) el.textContent = t(key);
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (key) el.setAttribute("placeholder", t(key));
+  });
+}
+
+// Singleton Intl.NumberFormat cache eliminates per-row formatter instantiation under load (P0-2)
+const TRY_FORMATTERS = {
+  en: new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "TRY",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }),
+  tr: new Intl.NumberFormat("tr-TR", {
+    style: "currency",
+    currency: "TRY",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }),
+};
+
+export function formatTRY(val) {
+  if (val === null || val === undefined || Number.isNaN(Number(val))) return "—";
+  return (TRY_FORMATTERS[currentLang] || TRY_FORMATTERS.en).format(Number(val));
+}

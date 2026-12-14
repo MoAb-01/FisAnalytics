@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FişAnalytics</title>
+  <meta name="description" content="FişAnalytics transforms raw retail receipts into verified relational ledgers, KDV (VAT) breakdowns, and structured spending insights across a four-layer architecture.">
+  <meta property="og:title" content="FişAnalytics">
+  <meta property="og:description" content="Gather all your data about payments from receipts and gain valuable insights from them.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" as="image" href="assets/hero-poster.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <noscript>
+    <style>
+      body.is-loading { overflow: auto; }
+      .page-loader { display: none !important; }
+    </style>
+  </noscript>
+</head>
+<body class="is-loading">
+
+  <!-- Full-Page Preloader (displays full page cleanly once all assets & video are ready) -->
+  <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Loading FişAnalytics">
+    <div class="page-loader__medallion" aria-hidden="true">
+      <svg class="page-loader__ring" viewBox="0 0 96 96" width="96" height="96" fill="none" focusable="false">
+        <circle class="page-loader__track" cx="48" cy="48" r="45"></circle>
+        <circle class="page-loader__arc" cx="48" cy="48" r="45"></circle>
+      </svg>
+
+      <!-- Flagship receipt+bars emblem cropped cleanly from assets/logo.svg (0ms first paint) -->
+      <svg class="page-loader__emblem" viewBox="8 8 110 96" width="44" height="38" fill="none" focusable="false">
+        <defs>
+          <linearGradient id="loaderFoldGrad" x1="10" y1="16" x2="54" y2="88" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E7F5FF"/>
+            <stop offset="65%" stop-color="#B9E1FA"/>
+            <stop offset="100%" stop-color="#76BEEF"/>
+          </linearGradient>
+          <linearGradient id="loaderFrontGrad" x1="58" y1="36" x2="112" y2="104" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="82%" stop-color="#F4FAFF"/>
+            <stop offset="100%" stop-color="#DDF0FC"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 12 L20 20 L28 12 L36 20 L44 12 L52 20 L60 12 L68 20 L76 12 L84 20 L92 12 L92 42 L48 42 C40 42 36 47 36 55 L36 86 L24 86 C16.5 86 12 81.5 12 74 Z" fill="url(#loaderFoldGrad)" stroke="#0C325B" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M36 46 C36 39 42 36 48 36 L58 36 L58 86 L36 86 Z" fill="#8BC9F2" opacity="0.7"/>
+        <line x1="36" y1="20" x2="36" y2="85" stroke="#0C325B" stroke-width="4" stroke-linecap="round"/>
+        <line x1="46" y1="26" x2="82" y2="26" stroke="#0C325B" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1.5 4.5"/>
+        <line x1="46" y1="33" x2="82" y2="33" stroke="#0C325B" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M36 50 C36 40 43 36 51 36 L102 36 C109.5 36 114 41 114 49 L114 100 L105 92 L96 100 L87 92 L78 100 L69 92 L60 100 L51 92 L51 51 C51 45 47 41 42 41" fill="url(#loaderFrontGrad)" stroke="#0C325B" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M12 74 C12 82 17 86 24 86 L51 86" fill="none" stroke="#0C325B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="60" y1="47" x2="72" y2="47" stroke="#0C325B" stroke-width="3" stroke-linecap="round"/>
+        <line x1="60" y1="53" x2="68" y2="53" stroke="#0C325B" stroke-width="3" stroke-linecap="round"/>
+        <rect x="60" y="65" width="8.5" height="6.5" rx="1" fill="#189B49"/>
+        <rect x="72" y="59" width="8.5" height="12.5" rx="1" fill="#189B49"/>
+        <rect x="84" y="53" width="8.5" height="18.5" rx="1" fill="#189B49"/>
+        <rect x="96" y="45" width="8.5" height="26.5" rx="1" fill="#189B49"/>
+        <line x1="60" y1="76.5" x2="104" y2="76.5" stroke="#0C325B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1.5 4.2"/>
+        <line x1="90" y1="81.5" x2="104" y2="81.5" stroke="#0C325B" stroke-width="2.6" stroke-linecap="round"/>
+        <g fill="#0C325B">
+          <rect x="61" y="84.5" width="2.2" height="7"/>
+          <rect x="65" y="84.5" width="1.2" height="7"/>
+          <rect x="68" y="84.5" width="3" height="7"/>
+          <rect x="73" y="84.5" width="1.4" height="7"/>
+          <rect x="76.5" y="84.5" width="2.4" height="7"/>
+          <rect x="81" y="84.5" width="1.4" height="7"/>
+          <rect x="84" y="84.5" width="3" height="7"/>
+          <rect x="89" y="84.5" width="1.4" height="7"/>
+          <rect x="92.5" y="84.5" width="2.2" height="7"/>
+          <rect x="96.5" y="84.5" width="1.4" height="7"/>
+          <rect x="99.5" y="84.5" width="2.8" height="7"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Navigation Header
+       ==================================================================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand-link" aria-label="FişAnalytics Home">
+        <img src="assets/logo.svg" alt="FişAnalytics" class="brand-logo" width="168" height="52">
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary Navigation">
+        <a href="#about" class="site-nav__link" data-i18n="nav_about">About</a>
+        <a href="#overview" class="site-nav__link" data-i18n="nav_overview">Overview</a>
+        <a href="#architecture" class="site-nav__link" data-i18n="nav_architecture">Architecture</a>
+        <a href="#news" class="site-nav__link" data-i18n="nav_news">News</a>
+        <a href="#developers" class="site-nav__link" data-i18n="nav_team">Developers</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-toggle__btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-toggle__btn" data-lang="tr">TR</button>
+        </div>
+
+        <a href="mailto:mohamedgabdoucontact@gmail.com" class="btn btn--primary btn--sm" data-i18n="nav_contact">Contact Us</a>
+
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ====================================================================
+         01. HERO — Full-Screen Flagship Video Header
+         ==================================================================== -->
+    <section class="hero hero--fullscreen">
+      <div class="hero-bg" aria-hidden="true">
+        <video
+          class="hero-bg__video"
+          id="heroVideo"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="assets/hero-poster.jpg"
+          width="852"
+          height="448"
+        >
+          <source src="assets/hero-video.webm" type="video/webm">
+          <source src="assets/hero-video.mp4" type="video/mp4">
+        </video>
+        <div class="hero-bg__scrim"></div>
+      </div>
+
+      <div class="container hero-fs__content">
+        <div class="hero-fs__copy">
+          <h1 class="hero-fs__title">
+            <span data-i18n="hero_title_1">From documents to data.</span><br>
+            <span class="hero-fs__accent" data-i18n="hero_title_2">Instantly.</span>
+          </h1>
+
+          <p class="hero-fs__lead" data-i18n="hero_lead">
+            Gather all your data about payments from receipts and gain valuable insights from them.
+          </p>
+        </div>
+
+        <div class="hero-fs__bar">
+          <button type="button" class="hero-vid-toggle" id="heroVideoToggle" aria-label="Pause background video" aria-pressed="false">
+            <svg id="heroPauseIcon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+              <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+            </svg>
+            <svg id="heroPlayIcon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" style="display:none;">
+              <polygon points="6,4 20,12 6,20"></polygon>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ABOUT — Project Description & For: Organizations / Individuals Split
+         ==================================================================== -->
+    <section class="section section--white" id="about">
+      <div class="container">
+        <div class="about-wrap" data-reveal>
+          <p class="about-thesis" data-i18n="about_thesis">
+            FişAnalytics is a four-layer document analysis system that transforms payment documents into structured, actionable financial insights.
+          </p>
+
+          <!-- Expanding Dual-Panel Editorial Photo Showcase -->
+          <div class="audience-panels" id="audiencePanels">
+            <button
+              type="button"
+              class="audience-panel is-active"
+              id="panelOrg"
+              data-mode="org"
+              aria-expanded="true"
+            >
+              <img
+                src="assets/for-organizations.jpg"
+                alt="Organizations reviewing financial analytics"
+                class="audience-panel__img audience-panel__img--org"
+              >
+              <div class="audience-panel__scrim" aria-hidden="true"></div>
+              <div class="audience-panel__content">
+                <span class="audience-panel__for" data-i18n="for_prefix">For</span>
+                <h3 class="audience-panel__title" data-i18n="tab_org">Organizations</h3>
+                <p class="audience-panel__text" data-i18n="org_text">
+                  Save your spendings and analytical details that can benefit you.
+                </p>
+              </div>
+              <span class="audience-panel__cue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="audience-panel"
+              id="panelInd"
+              data-mode="ind"
+              aria-expanded="false"
+            >
+              <img
+                src="assets/for-individuals.jpg"
+                alt="Individual checking monthly spending on phone"
+                class="audience-panel__img audience-panel__img--ind"
+              >
+              <div class="audience-panel__scrim" aria-hidden="true"></div>
+              <div class="audience-panel__content">
+                <span class="audience-panel__for" data-i18n="for_prefix">For</span>
+                <h3 class="audience-panel__title" data-i18n="tab_ind">Individuals</h3>
+                <p class="audience-panel__text" data-i18n="ind_text">
+                  Look for your monthly spendings and gain analytical insights to improve your wastes.
+                </p>
+              </div>
+              <span class="audience-panel__cue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- Synchronized Research Reality Check (switches with Organizations / Individuals above) -->
+          <div class="about-proof" id="aboutProof" aria-live="polite">
+            <div class="about-proof__head">
+              <h3 class="about-proof__question" id="proofQuestion">Why don't employees simply enter the data on their own?</h3>
+              <p class="about-proof__kicker" id="proofKicker">Well… because:</p>
+            </div>
+
+            <div class="about-proof__grid" id="proofGrid"></div>
+            <p class="about-proof__sources" id="proofSources"></p>
+            <p class="about-proof__takeaway" id="proofTakeaway"></p>
+          </div>
+
+          <!-- Follow-up Technical Counter-Question (Why Encoder-Only LayoutLMv3 vs Autoregressive LLMs) -->
+          <div class="about-proof__followup">
+            <div class="about-proof__head">
+              <h3 class="about-proof__question" data-i18n="ai_q_title">Alright then… Why can't I simply use AI tools to enter the data for me?</h3>
+            </div>
+            <div class="about-proof__reply">
+              <p class="about-proof__answer" data-i18n="ai_q_answer">
+                Standard multimodal LLMs generate text token by token, causing attention to collapse onto earlier low-information text tokens instead of the image, which triggers possible hallucinations (Huang et al., 2023).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PROJECT OVERVIEW — Why FişAnalytics Exists
+         ==================================================================== -->
+    <section class="section section--tint" id="overview">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <h2 class="section-title" data-i18n="ov_title">From a paper into records</h2>
+          </div>
+        </div>
+
+        <div class="feature-rows">
+          <!-- Row 1: Illustration Left | Text Right -->
+          <article class="feature-row feature-row--wide-visual" data-reveal>
+            <div class="feature-row__visual">
+              <picture>
+                <source srcset="assets/overview/spatial-extraction.webp" type="image/webp">
+                <img src="assets/overview/spatial-extraction.png" alt="OpenCV, 2D normalized grid, field classification, and structured analytics pipeline" class="feature-row__photo feature-row__photo--wide" width="960" height="355" loading="lazy">
+              </picture>
+            </div>
+            <div class="feature-row__copy">
+              <h3 class="feature-row__title" data-i18n="pillar_2_title">Spatial Multimodal Extraction</h3>
+              <p class="feature-row__desc" data-i18n="pillar_2_desc">
+                OpenCV captures PDF and images of financial data to extract tokens on a normalized 2D coordinate grid while Quantized ONNX INT8 classifies every field.
+              </p>
+              <ul class="feature-points">
+                <li>
+                  <strong data-i18n="p2_b1_k">OpenCV &amp; PaddleOCR:</strong>
+                  <span data-i18n="p2_b1_v">Corrects perspective skew and maps extracted text tokens onto a [0, 1000] 2D grid.</span>
+                </li>
+                <li>
+                  <strong data-i18n="p2_b2_k">ONNX INT8 LayoutLMv3:</strong>
+                  <span data-i18n="p2_b2_v">Classifies merchants, dates, line items, KDV, and totals independently of UI schemas.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Row 2: Text Left | Illustration Right -->
+          <article class="feature-row feature-row--reverse" data-reveal>
+            <div class="feature-row__visual">
+              <picture>
+                <source srcset="assets/overview/gain-insights.webp" type="image/webp">
+                <img src="assets/overview/gain-insights.png" alt="Gain analytical insights from monthly spending data" class="feature-row__photo feature-row__photo--bulb" width="561" height="680" loading="lazy">
+              </picture>
+            </div>
+            <div class="feature-row__copy">
+              <h3 class="feature-row__title" data-i18n="pillar_3_title">Gain Insights</h3>
+              <p class="feature-row__desc" data-i18n="pillar_3_desc">
+                The application takes your monthly data and routes it to PostgreSQL analytics, where over time it learns your spending behavior and provides valuable insights.
+              </p>
+              <ul class="feature-points">
+                <li>
+                  <strong data-i18n="p3_b1_k">PostgreSQL 16 Views:</strong>
+                  <span data-i18n="p3_b1_v">Pre-aggregates category spending and tiered KDV totals automatically every month.</span>
+                </li>
+                <li>
+                  <strong data-i18n="p3_b2_k">Behavioral Clarity:</strong>
+                  <span data-i18n="p3_b2_v">Tracks spending trends over time with structured .csv and .json export support.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Row 3: Illustration Left | Text Right -->
+          <article class="feature-row" data-reveal>
+            <div class="feature-row__visual">
+              <picture>
+                <source srcset="assets/overview/data-safe.webp" type="image/webp">
+                <img src="assets/overview/data-safe.png" alt="Your financial data protected with SHA-256 and secure storage" class="feature-row__photo" width="840" height="573" loading="lazy">
+              </picture>
+            </div>
+            <div class="feature-row__copy">
+              <h3 class="feature-row__title" data-i18n="pillar_1_title">Your Data is Safe</h3>
+              <p class="feature-row__desc" data-i18n="pillar_1_desc">
+                We never store your data. Whatever you have is yours. Incoming data files are all hashed prior to inference to prevent duplicate records, while raw originals persist in S3-compatible MinIO storage under unique UUID document keys.
+              </p>
+              <ul class="feature-points">
+                <li>
+                  <strong data-i18n="p1_b1_k">SHA-256 Deduplication:</strong>
+                  <span data-i18n="p1_b1_v">Computes a unique file fingerprint before inference to block duplicate uploads.</span>
+                </li>
+                <li>
+                  <strong data-i18n="p1_b2_k">MinIO Object Storage:</strong>
+                  <span data-i18n="p1_b2_v">Retains immutable raw receipt originals on an isolated internal volume.</span>
+                </li>
+              </ul>
+
+              <div class="trust-disclosure" id="trustDisclosure">
+                <button type="button" class="trust-btn" id="trustToggleBtn" aria-expanded="false" aria-controls="trustAnswer">
+                  <span class="trust-btn__badge" aria-hidden="true">
+                    <svg class="trust-btn__arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </span>
+                  <span class="trust-btn__label" data-i18n="p1_b0_k">Why trust us?</span>
+                </button>
+                <div class="trust-answer" id="trustAnswer" aria-hidden="true">
+                  <p data-i18n="p1_b0_v">Your data and any insights gained are encrypted with AES-256-GCM and unique 64-digit keys.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TECH STACK, 4-LAYER ARCHITECTURE & POSTGRESQL 16 SCHEMA
+         ==================================================================== -->
+    <section class="section section--white" id="architecture">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <h2 class="section-title section-title--with-four">
+              <picture class="arch-four-mark">
+                <source srcset="assets/four-ribbon.webp" type="image/webp">
+                <img src="assets/four-ribbon.png" alt="4" width="257" height="320">
+              </picture>
+              <span data-i18n="arch_title_rest">Layers</span>
+            </h2>
+          </div>
+        </div>
+
+        <!-- Interactive System Diagram (Left) + Description Readout (Right) -->
+        <div class="arch-diagram" id="archDiagram" data-reveal>
+          <div class="arch-canvas">
+            <!-- External Node: Web (Netlify) -->
+            <button type="button" class="arch-node is-active" data-node="0" aria-pressed="true">
+              <span class="arch-node__icon">
+                <img src="assets/icons/web.svg" alt="Netlify Web" width="38" height="38">
+              </span>
+              <span class="arch-node__name" data-i18n="node_web">Web</span>
+            </button>
+
+            <!-- Connector into Docker -->
+            <div class="arch-wire" aria-hidden="true">
+              <span class="arch-wire__line"></span>
+              <svg class="arch-wire__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 2 9 6 4 10"></polyline>
+              </svg>
+            </div>
+
+            <!-- Docker Boundary surrounding Gateway -> AI -> Database -->
+            <div class="docker-zone">
+              <div class="docker-zone__badge">
+                <img src="assets/icons/docker.svg" alt="" width="20" height="20" aria-hidden="true">
+                <span>Docker</span>
+              </div>
+
+              <div class="docker-zone__nodes">
+                <!-- Gateway (FastAPI) -->
+                <button type="button" class="arch-node" data-node="1" aria-pressed="false">
+                  <span class="arch-node__icon">
+                    <img src="assets/icons/gateway.svg" alt="FastAPI Gateway" width="38" height="38">
+                  </span>
+                  <span class="arch-node__name" data-i18n="node_gateway">Gateway</span>
+                </button>
+
+                <div class="arch-wire arch-wire--inner" aria-hidden="true">
+                  <span class="arch-wire__line"></span>
+                  <svg class="arch-wire__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="4 2 9 6 4 10"></polyline>
+                  </svg>
+                </div>
+
+                <!-- AI (OpenCV / ONNX) -->
+                <button type="button" class="arch-node" data-node="2" aria-pressed="false">
+                  <span class="arch-node__icon">
+                    <img src="assets/icons/ai.svg" alt="OpenCV AI Engine" width="38" height="38">
+                  </span>
+                  <span class="arch-node__name" data-i18n="node_ai">AI</span>
+                </button>
+
+                <div class="arch-wire arch-wire--inner" aria-hidden="true">
+                  <span class="arch-wire__line"></span>
+                  <svg class="arch-wire__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="4 2 9 6 4 10"></polyline>
+                  </svg>
+                </div>
+
+                <!-- Database (PostgreSQL) -->
+                <button type="button" class="arch-node" data-node="3" aria-pressed="false">
+                  <span class="arch-node__icon">
+                    <img src="assets/icons/database.svg" alt="PostgreSQL Database" width="38" height="38">
+                  </span>
+                  <span class="arch-node__name" data-i18n="node_db">Database</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Icon Details Readout (Right) -->
+          <div class="arch-readout" id="archReadout" aria-live="polite">
+            <h3 class="arch-readout__title" id="archTitle">Web Interface</h3>
+            <p class="arch-readout__desc" id="archDesc">
+              Serves as a user-friendly interface to upload your documents, inspect them, review them, and see insights.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         NEWS — Project Updates & Blog Posts
+         ==================================================================== -->
+    <section class="section section--tint" id="news">
+      <div class="container">
+        <div class="news-header" data-reveal>
+          <h2 class="news-header__title" data-i18n="news_title">News</h2>
+        </div>
+
+        <div class="news-grid" id="newsGrid" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ABOUT THE DEVELOPERS — GTA V Interlocking Triangle Character Switcher
+         ==================================================================== -->
+    <section class="section developers-section" id="developers">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <h2 class="section-title" data-i18n="dev_title">Meet the Team</h2>
+          </div>
+        </div>
+
+        <div class="dev-shell" data-reveal>
+          <!-- Left: Interlocking 3-Triangle Prism Stage + Bottom Arrow Controls -->
+          <div class="triad-stage-wrap" id="triadStageWrap">
+            <div class="triad-canvas-box">
+              <div class="triad-stage" id="triadStage"></div>
+            </div>
+
+            <div class="triad-controls" aria-label="Developer navigation">
+              <button type="button" class="triad-arrow-btn" id="devPrevBtn" aria-label="Previous developer">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </button>
+
+              <button type="button" class="triad-arrow-btn" id="devNextBtn" aria-label="Next developer">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Synchronized Engineering Dossier -->
+          <aside class="dev-dossier" id="devDossier" aria-live="polite">
+            <div class="dev-dossier__content">
+              <h3 class="dev-dossier__name" id="dossierName">Mohamed G.E.A.E Abdou</h3>
+              <p class="dev-dossier__role" id="dossierRole">Systems Engineer</p>
+
+              <p class="dev-dossier__bio" id="dossierBio"></p>
+              <p class="dev-dossier__contrib" id="dossierContrib" hidden></p>
+            </div>
+
+            <div class="dev-links">
+              <a class="dev-link-btn" id="dossierGithub" href="https://github.com/MoAb-01" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a class="dev-link-btn dev-link-btn--linkedin" id="dossierLinkedin" href="https://www.linkedin.com/in/contact-mohamed-abdou/" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 0 0 4.96 2.48 2.48 0 0 0 0-4.96ZM3 9h3.96v12H3V9Zm6.74 0h3.8v1.64h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.08V21h-3.96v-5.6c0-1.34-.02-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9.74V9Z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       Origami Receipt Birds Boundary Line (Static 2D Side-Profile)
+       ==================================================================== -->
+  <div class="receipt-boundary" aria-hidden="true">
+    <svg class="receipt-sprite" focusable="false" aria-hidden="true">
+      <defs>
+        <linearGradient id="birdPaperHi" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="72%" stop-color="#f7fbf8"/>
+          <stop offset="100%" stop-color="#eaf3ed"/>
+        </linearGradient>
+        <linearGradient id="birdPaperMid" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f1f7f3"/>
+          <stop offset="100%" stop-color="#dcebe2"/>
+        </linearGradient>
+        <linearGradient id="birdPaperSh" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#d5e6dc"/>
+          <stop offset="100%" stop-color="#bdd5c7"/>
+        </linearGradient>
+
+        <!-- Origami Receipt Bird 1: High Swept Upstroke (facing right) -->
+        <symbol id="bird-1" viewBox="0 0 124 72">
+          <!-- Far wing -->
+          <polygon points="56,36 65,9 79,25 70,35" fill="url(#birdPaperSh)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="65,9 79,25 67,29" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.24" stroke-width="0.8" stroke-linejoin="round"/>
+          <!-- Serrated thermal receipt tail -->
+          <polygon points="52,40 14,29 16.5,32.5 12.5,35 15.5,38.5 12,41.5 15.5,44.5 54,47" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <g stroke="#0c2340" stroke-opacity="0.68" stroke-width="1" stroke-linecap="round">
+            <line x1="19.6" y1="34.6" x2="18.2" y2="39.6"/>
+            <line x1="21.5" y1="35.2" x2="20.1" y2="40.2"/>
+            <line x1="23.2" y1="35.8" x2="21.8" y2="40.8"/>
+            <line x1="25.1" y1="36.4" x2="23.7" y2="41.4"/>
+            <line x1="26.8" y1="36.9" x2="25.4" y2="41.9"/>
+          </g>
+          <!-- Belly fold + upper body & neck -->
+          <polygon points="43,45.5 69,50 92,33 66,37" fill="url(#birdPaperSh)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="43,40 74,32 98,17 104,19 92,33 66,42" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="74,32 98,17 92,33" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.22" stroke-width="0.8" stroke-linejoin="round"/>
+          <!-- Origami head & beak facing right -->
+          <polygon points="98,17 107,18.5 102.5,24 95.5,24" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="106.5,18.5 118,22 103,24" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <!-- Near folded receipt wing -->
+          <polygon points="44,41 24,3 52,32 65,39" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="47,41 24,3 50,18 71,38" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.48" stroke-width="1.1" stroke-linejoin="round"/>
+          <!-- Thermal receipt print rows on wing -->
+          <g stroke-linecap="round">
+            <line x1="34" y1="15.5" x2="43.5" y2="19.2" stroke="#3b4f64" stroke-opacity="0.62" stroke-width="1.15"/>
+            <line x1="46.5" y1="20.4" x2="50.5" y2="22" stroke="#3b4f64" stroke-opacity="0.62" stroke-width="1.15"/>
+            <line x1="38" y1="21.5" x2="48.5" y2="25.5" stroke="#3b4f64" stroke-opacity="0.56" stroke-width="1.15"/>
+            <line x1="51.5" y1="26.8" x2="56" y2="28.5" stroke="#3b4f64" stroke-opacity="0.56" stroke-width="1.15"/>
+            <line x1="42.5" y1="27.5" x2="53" y2="31.5" stroke="#168a43" stroke-width="1.85"/>
+            <line x1="56" y1="32.7" x2="61" y2="34.7" stroke="#168a43" stroke-width="1.85"/>
+            <line x1="46" y1="33" x2="62" y2="39" stroke="#627588" stroke-opacity="0.62" stroke-width="1" stroke-dasharray="1.6 2"/>
+          </g>
+        </symbol>
+
+        <!-- Origami Receipt Bird 2: Sleek Aerodynamic Swift Glide (facing right) -->
+        <symbol id="bird-2" viewBox="0 0 124 72">
+          <!-- Far wing -->
+          <polygon points="54,34 42,10 76,28" fill="url(#birdPaperSh)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <!-- Serrated thermal receipt tail -->
+          <polygon points="52,36 10,32 13,35 9.5,37.8 13,40.5 10,43.5 52,44" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <g stroke="#0c2340" stroke-opacity="0.68" stroke-width="1" stroke-linecap="round">
+            <line x1="17" y1="35.5" x2="16.4" y2="41"/>
+            <line x1="19.8" y1="35.5" x2="19.2" y2="41"/>
+            <line x1="22.2" y1="35.5" x2="21.6" y2="41"/>
+            <line x1="25" y1="35.5" x2="24.4" y2="41"/>
+            <line x1="27.5" y1="35.5" x2="26.9" y2="41"/>
+          </g>
+          <!-- Belly fold + sleek upper body -->
+          <polygon points="42,43 72,47 96,34 68,36" fill="url(#birdPaperSh)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="42,36 76,30 102,25 96,34 68,39" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <!-- Origami head & beak facing right -->
+          <polygon points="101,25 118,28.5 97.5,32.5" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="95,26.5 103,25 99,31.5" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <!-- Near swept gliding receipt wing -->
+          <polygon points="44,39 20,9 56,36" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="20,9 47,22 76,35 56,36" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.48" stroke-width="1.1" stroke-linejoin="round"/>
+          <!-- Thermal receipt print rows on wing -->
+          <g stroke-linecap="round">
+            <line x1="34" y1="19" x2="45" y2="23.2" stroke="#3b4f64" stroke-opacity="0.62" stroke-width="1.15"/>
+            <line x1="48" y1="24.4" x2="53" y2="26.2" stroke="#3b4f64" stroke-opacity="0.62" stroke-width="1.15"/>
+            <line x1="42" y1="25.2" x2="53.5" y2="29.5" stroke="#168a43" stroke-width="1.85"/>
+            <line x1="56.5" y1="30.6" x2="62.5" y2="32.6" stroke="#168a43" stroke-width="1.85"/>
+            <line x1="49" y1="31" x2="66" y2="35.6" stroke="#627588" stroke-opacity="0.62" stroke-width="1" stroke-dasharray="1.6 2"/>
+          </g>
+        </symbol>
+
+        <!-- Origami Receipt Bird 3: Graceful Downstroke (facing right) -->
+        <symbol id="bird-3" viewBox="0 0 124 72">
+          <!-- Far wing raised above back -->
+          <polygon points="54,32 38,10 70,27" fill="url(#birdPaperSh)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <!-- Serrated thermal receipt tail -->
+          <polygon points="50,34 11,25 14,28.2 10.5,31 13.8,34 10.5,37 49,41" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <g stroke="#0c2340" stroke-opacity="0.68" stroke-width="1" stroke-linecap="round">
+            <line x1="18" y1="29.8" x2="17" y2="35.2"/>
+            <line x1="20.8" y1="29.8" x2="19.8" y2="35.2"/>
+            <line x1="23.2" y1="29.8" x2="22.2" y2="35.2"/>
+            <line x1="26" y1="29.8" x2="25" y2="35.2"/>
+            <line x1="28.4" y1="29.8" x2="27.4" y2="35.2"/>
+          </g>
+          <!-- Body + extended neck -->
+          <polygon points="41,34 78,29 100,20 92,33 66,39" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="66,39 92,33 75,41" fill="url(#birdPaperSh)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <!-- Origami head & beak facing right -->
+          <polygon points="99,20 116,24 96,28.5" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="94,22 100,20 96,28.5" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <!-- Downward swept receipt wing -->
+          <polygon points="46,35 56,34.5 44,65 37,55" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="56,34.5 78,33 44,65" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.48" stroke-width="1.1" stroke-linejoin="round"/>
+          <!-- Thermal receipt print rows on downward wing -->
+          <g stroke-linecap="round">
+            <line x1="50" y1="39.5" x2="59" y2="38.8" stroke="#3b4f64" stroke-opacity="0.62" stroke-width="1.15"/>
+            <line x1="62" y1="38.5" x2="67" y2="38.1" stroke="#3b4f64" stroke-opacity="0.62" stroke-width="1.15"/>
+            <line x1="48.5" y1="45" x2="56.5" y2="44.3" stroke="#168a43" stroke-width="1.85"/>
+            <line x1="59.5" y1="44" x2="63.5" y2="43.7" stroke="#168a43" stroke-width="1.85"/>
+            <line x1="47" y1="50.5" x2="53.5" y2="49.9" stroke="#3b4f64" stroke-opacity="0.56" stroke-width="1.15"/>
+            <line x1="56" y1="49.7" x2="59" y2="49.4" stroke="#3b4f64" stroke-opacity="0.56" stroke-width="1.15"/>
+            <line x1="46" y1="55" x2="54.5" y2="54.2" stroke="#627588" stroke-opacity="0.62" stroke-width="1" stroke-dasharray="1.6 2"/>
+          </g>
+        </symbol>
+
+        <!-- Origami Receipt Bird 4: Rising Soar (facing right) -->
+        <symbol id="bird-4" viewBox="0 0 124 72">
+          <!-- Far wing -->
+          <polygon points="52,37 59,10 76,26 67,37" fill="url(#birdPaperSh)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <!-- Serrated thermal receipt tail -->
+          <polygon points="52,41 12,43 15.5,45.8 12,48.8 15.5,51.2 12.5,54.2 54,48" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <g stroke="#0c2340" stroke-opacity="0.68" stroke-width="1" stroke-linecap="round">
+            <line x1="20" y1="45.2" x2="20.8" y2="50.6"/>
+            <line x1="22.8" y1="45.2" x2="23.6" y2="50.6"/>
+            <line x1="25.2" y1="45.2" x2="26" y2="50.6"/>
+            <line x1="28" y1="45.2" x2="28.8" y2="50.6"/>
+            <line x1="30.5" y1="45.2" x2="31.3" y2="50.6"/>
+          </g>
+          <!-- Belly fold + rising upper body & neck -->
+          <polygon points="43,47.5 72,46 92,29 66,38" fill="url(#birdPaperSh)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="43,41 72,30 96,12 92,29 66,41" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <!-- Origami head & beak facing right -->
+          <polygon points="95,12 114,14.5 94.5,20.5" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="90,15.5 96,12 94.5,20.5" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <!-- Near swept-back receipt wing -->
+          <polygon points="45,42 19,9 55,37" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="19,9 47,22 72,36 55,37" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.48" stroke-width="1.1" stroke-linejoin="round"/>
+          <!-- Thermal receipt print rows on wing -->
+          <g stroke-linecap="round">
+            <line x1="33" y1="18.5" x2="43" y2="22.8" stroke="#3b4f64" stroke-opacity="0.62" stroke-width="1.15"/>
+            <line x1="46" y1="24" x2="50.5" y2="25.8" stroke="#3b4f64" stroke-opacity="0.62" stroke-width="1.15"/>
+            <line x1="40" y1="25" x2="50.5" y2="29.2" stroke="#168a43" stroke-width="1.85"/>
+            <line x1="53.5" y1="30.4" x2="58.5" y2="32.2" stroke="#168a43" stroke-width="1.85"/>
+            <line x1="47" y1="31" x2="62" y2="36" stroke="#627588" stroke-opacity="0.62" stroke-width="1" stroke-dasharray="1.6 2"/>
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="receipt-boundary__horizon"></div>
+
+    <div class="receipt-boundary__row">
+      <span class="flying-receipt flying-receipt--1"><svg viewBox="0 0 124 72"><use href="#bird-1"/></svg></span>
+      <span class="flying-receipt flying-receipt--2"><svg viewBox="0 0 124 72"><use href="#bird-2"/></svg></span>
+      <span class="flying-receipt flying-receipt--3"><svg viewBox="0 0 124 72"><use href="#bird-3"/></svg></span>
+      <span class="flying-receipt flying-receipt--4"><svg viewBox="0 0 124 72"><use href="#bird-4"/></svg></span>
+      <span class="flying-receipt flying-receipt--1"><svg viewBox="0 0 124 72"><use href="#bird-1"/></svg></span>
+      <span class="flying-receipt flying-receipt--2"><svg viewBox="0 0 124 72"><use href="#bird-2"/></svg></span>
+      <span class="flying-receipt flying-receipt--3"><svg viewBox="0 0 124 72"><use href="#bird-3"/></svg></span>
+      <span class="flying-receipt flying-receipt--4"><svg viewBox="0 0 124 72"><use href="#bird-4"/></svg></span>
+      <span class="flying-receipt flying-receipt--1"><svg viewBox="0 0 124 72"><use href="#bird-1"/></svg></span>
+      <span class="flying-receipt flying-receipt--2"><svg viewBox="0 0 124 72"><use href="#bird-2"/></svg></span>
+      <span class="flying-receipt flying-receipt--3"><svg viewBox="0 0 124 72"><use href="#bird-3"/></svg></span>
+      <span class="flying-receipt flying-receipt--4"><svg viewBox="0 0 124 72"><use href="#bird-4"/></svg></span>
+      <span class="flying-receipt flying-receipt--1"><svg viewBox="0 0 124 72"><use href="#bird-1"/></svg></span>
+      <span class="flying-receipt flying-receipt--2"><svg viewBox="0 0 124 72"><use href="#bird-2"/></svg></span>
+      <span class="flying-receipt flying-receipt--3"><svg viewBox="0 0 124 72"><use href="#bird-3"/></svg></span>
+      <span class="flying-receipt flying-receipt--4"><svg viewBox="0 0 124 72"><use href="#bird-4"/></svg></span>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Footer
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="footer-logo-chip" aria-label="FişAnalytics">
+            <img src="assets/logo-light.svg" alt="FişAnalytics" width="154" height="48">
+          </a>
+        </div>
+
+        <div class="footer-motto" lang="la" title="We are risen from the ashes">
+          <span class="footer-motto__lead">Nos sumus</span>
+          <span class="footer-motto__main">orti in cinere</span>
+          <svg class="footer-motto__swoosh" viewBox="0 0 180 14" aria-hidden="true">
+            <path d="M 6,10 Q 74,2 172,7" fill="none" stroke="#24b45c" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M 28,12 Q 96,7 154,10" fill="none" stroke="#7ee2a3" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+          </svg>
+        </div>
+
+        <div class="footer-nav">
+          <h4 class="footer-col__title" data-i18n="footer_col_nav">Sections</h4>
+          <ul class="footer-links">
+            <li><a href="#about" data-i18n="nav_about">About</a></li>
+            <li><a href="#overview" data-i18n="nav_overview">Overview</a></li>
+            <li><a href="#architecture" data-i18n="nav_architecture">Architecture</a></li>
+            <li><a href="#news" data-i18n="nav_news">News</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer_copy">© 2026 FişAnalytics</span>
+        <a href="mailto:mohamedgabdoucontact@gmail.com" class="footer-contact-mail" data-i18n="nav_contact">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/team-data.js"></script>
+  <script src="js/news-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

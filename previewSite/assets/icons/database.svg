@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="dbBody" x1="6" y1="5" x2="18" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A82C4"/>
+      <stop offset="100%" stop-color="#0C2D57"/>
+    </linearGradient>
+    <linearGradient id="dbTop" x1="20" y1="10" x2="6" y2="2" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#48B2EE"/>
+      <stop offset="100%" stop-color="#8BD7FB"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#dbBody)" d="M18.328 7.117A7.6 7.6 0 0 0 20 6v12c0 2.21-3.582 4-8 4s-8-1.79-8-4V6c.502.45 1.084.823 1.672 1.117c1.697.848 3.936 1.33 6.328 1.33s4.63-.482 6.328-1.33"/>
+  <path fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1" d="M4.2 11.4c1.4 1.6 4.4 2.6 7.8 2.6s6.4-1 7.8-2.6M4.2 15.6c1.4 1.6 4.4 2.6 7.8 2.6s6.4-1 7.8-2.6"/>
+  <path fill="url(#dbTop)" d="M12 10c4.418 0 8-1.79 8-4s-3.582-4-8-4s-8 1.79-8 4s3.582 4 8 4"/>
+</svg>

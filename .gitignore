@@ -1,0 +1,27 @@
+# Environment secrets
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Downloaded / quantized ML models (persisted via Docker volume ai_models)
+ai-engine/models/*.onnx
+ai-engine/models/*.bin
+ai-engine/models/*.safetensors
+ai-engine/.cache/
+
+# Netlify local link state
+.netlify/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
