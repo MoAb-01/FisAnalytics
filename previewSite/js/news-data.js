@@ -9,15 +9,15 @@
 window.FIS_NEWS = [
   {
     slug: 'four-layer-architecture-finalized',
-    date: { en: 'December 12, 2026', tr: '12 Aralık 2026' },
-    image: 'assets/news/architecture-blueprint.svg',
+    date: { en: 'November 13, 2026', tr: '13 Kasım 2026' },
+    image: 'assets/news/ai-engine-under-development.jpg',
     title: {
-      en: 'FişAnalytics Four-Layer Architecture & Requirements Finalized',
-      tr: 'FişAnalytics Dört Katmanlı Mimarisi ve Gereksinimleri Tamamlandı'
+      en: 'AI Engine is under development!',
+      tr: 'Yapay Zekâ Motoru geliştirme aşamasında!'
     },
     excerpt: {
-      en: 'Our engineering team has finalized the system specification separating presentation, API validation, multimodal extraction, and relational storage.',
-      tr: 'Sunum, API doğrulama, çok modlu çıkarım ve ilişkisel depolamayı ayıran sistem spesifikasyonu ekibimiz tarafından tamamlandı.'
+      en: 'Read the latest updates regarding the AI engine and the tech stack we use.',
+      tr: 'Yapay zekâ motoru ve kullandığımız teknoloji yığınıyla ilgili en son gelişmeleri okuyun.'
     },
     body: {
       en: [
