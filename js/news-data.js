@@ -48,12 +48,28 @@ window.FIS_NEWS = [
       en: [
         'A website providing a unique user experience is being built for our project. In a world full of AI slop, we wanted to really give something real and reliable. Planned tech stack: HTML, CSS, and JavaScript.',
         'Can you vibe-code a website using AI tools? Well, if it is your personal website or a simple landing page, you can vibe-code it—yes. But when it comes to the FişAnalytics project, we cannot vibe it up: we cannot tolerate vulnerabilities or errors that may arise later due to a careless shortcut we took just to save ourselves effort.',
-        'Just as importantly, AI never really gives the same user experience as human craftsmanship. Our execution will stay 80% human and 20% AI-assisted. And that is also our message to other tech companies: for God’s sake, stop destroying the industry. AI is a supportive tool—it is not meant to be used as the main tool, and never to replace human creativity.'
+        'Just as importantly, AI never really gives the same user experience as human craftsmanship. Our execution will stay 80% human and 20% AI-assisted. And that is also our message to other tech companies: for God’s sake, stop destroying the industry. In fact, pre-written code has existed for decades—before AI we had Wix (if you still remember it), then Stack Overflow came when serious coding stepped in, and we had tons of open-source projects on GitHub. Yet nobody took a website and copied it, even though it was easy back then with some basic knowledge. Do you know why? Because raw code alone does not mean anything. Yes, it is arguably 80% of a software project, but the remaining 20% is what actually makes your project usable—meaning people rely on it daily, not open it once and close it. AI is useful and we should adapt to it, not hand over our brains and hope for the best. AI is a supportive tool—it is not meant to be used as the main tool, and never to replace human creativity.'
       ],
       tr: [
         'Projemiz için benzersiz bir kullanıcı deneyimi sunan bir web sitesi inşa ediyoruz. Yapay zekâ üretimi sıradan işlerle dolu bir dünyada insanlara gerçekten sağlam ve güvenilir bir şey sunmak istedik. Planlanan teknoloji yığını: HTML, CSS ve JavaScript.',
         'Yapay zekâ araçlarıyla “vibe-code” ederek bir web sitesi yapılabilir mi? Kişisel bir site veya basit bir tanıtım sayfasıysa evet, yapabilirsiniz. Ancak söz konusu FişAnalytics projesi olduğunda işi şansa bırakamayız: sırf kendimizi yormamak için aldığımız dikkatsiz bir kestirmenin ileride yol açacağı güvenlik açıklarını veya hataları asla tolere edemeyiz.',
-        'En az bunun kadar önemli bir nokta da şu: yapay zekâ hiçbir zaman insan elinden çıkan deneyimin yerini tutamaz. Üretim anlayışımız %80 insan emeği, %20 yapay zekâ desteği olarak kalacak. Diğer teknoloji şirketlerine de mesajımız budur: lütfen artık sektörü mahvetmeyi bırakın. Yapay zekâ yalnızca destekleyici bir araçtır; hiçbir zaman ana araç olarak kullanılmak veya insan yaratıcılığının yerini almak için tasarlanmamıştır.'
+        'En az bunun kadar önemli bir nokta da şu: yapay zekâ hiçbir zaman insan elinden çıkan deneyimin yerini tutamaz. Üretim anlayışımız %80 insan emeği, %20 yapay zekâ desteği olarak kalacak. Diğer teknoloji şirketlerine de mesajımız budur: lütfen artık sektörü mahvetmeyi bırakın. Aslında hazır kod on yıllardır var—yapay zekâdan önce Wix vardı (hâlâ hatırlayan varsa), ardından ciddi yazılım geliştirme için Stack Overflow ve GitHub’da sayısız açık kaynak proje ortaya çıktı. Ama biliyor musunuz, o zamanlar temel bir bilgiyle kopyalamak çok kolay olduğu hâlde kimse bir web sitesini alıp birebir kopyalamadı. Neden mi? Çünkü tek başına kod hiçbir şey ifade etmez. Evet, bir yazılım projesinin belki %80’ini kod oluşturur; ancak geri kalan %20, o projeyi gerçekten kullanılabilir kılan şeydir—yani bir kez açılıp kapatılan değil, kullanıcıların her gün güvenle kullandığı bir ürüne dönüştüren kısımdır. Yapay zekâ faydalıdır ve ona uyum sağlamalıyız; ancak beynimizi ona teslim edip iyi olmasını ummamalıyız. Yapay zekâ yalnızca destekleyici bir araçtır; hiçbir zaman ana araç olarak kullanılmak veya insan yaratıcılığının yerini almak için tasarlanmamıştır.'
+      ]
+    },
+    cta: {
+      en: [
+        {
+          label: 'Wow, I am inspired by your words. I want to become a supporter for this project',
+          href: 'mailto:mohamedgabdoucontact@gmail.com?subject=Supporting%20Fi%C5%9FAnalytics',
+          primary: true
+        }
+      ],
+      tr: [
+        {
+          label: 'Sözlerinizden çok etkilendim. Bu projenin destekçisi olmak istiyorum',
+          href: 'mailto:mohamedgabdoucontact@gmail.com?subject=Fi%C5%9FAnalytics%20Deste%C4%9Fi',
+          primary: true
+        }
       ]
     }
   },
