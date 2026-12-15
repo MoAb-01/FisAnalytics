@@ -41,19 +41,19 @@ window.FIS_NEWS = [
       tr: 'Web sitesi geliştirme aşamasında'
     },
     excerpt: {
-      en: 'We are actively building the FişAnalytics web platform from the ground up with clean HTML5, CSS3, and modern JavaScript.',
-      tr: 'FişAnalytics web platformunu sıfırdan temiz HTML5, CSS3 ve modern JavaScript ile aktif olarak geliştiriyoruz.'
+      en: 'Why we are building FişAnalytics with clean HTML, CSS, and JavaScript—staying 80% human-crafted and 20% AI-assisted instead of shipping AI slop.',
+      tr: 'Neden yapay zekâ çöpü yerine temiz HTML, CSS ve JavaScript ile %80 insan emeği ve %20 yapay zekâ desteğiyle gerçek ve güvenilir bir web sitesi inşa ediyoruz.'
     },
     body: {
       en: [
-        'Our website and web interface are currently under active development. We are crafting a fast, lightweight, zero-bloat experience built on pure HTML5, CSS3, and ES6 JavaScript—designed to stay responsive across desktop and mobile without heavy frontend frameworks.',
-        'Behind the scenes, we are connecting the interface to our local AI extraction and encrypted storage layers so every receipt scan, verification step, and spending breakdown feels effortless.',
-        'More updates and interactive features are on the way—stay tuned as we continue shaping FişAnalytics.'
+        'A website providing a unique user experience is being built for our project. In a world full of AI slop, we wanted to really give something real and reliable. Planned tech stack: HTML, CSS, and JavaScript.',
+        'Can you vibe-code a website using AI tools? Well, if it is your personal website or a simple landing page, you can vibe-code it—yes. But when it comes to the FişAnalytics project, we cannot vibe it up: we cannot tolerate vulnerabilities or errors that may arise later due to a careless shortcut we took just to save ourselves effort.',
+        'Just as importantly, AI never really gives the same user experience as human craftsmanship. Our execution will stay 80% human and 20% AI-assisted. And that is also our message to other tech companies: for God’s sake, stop destroying the industry. AI is a supportive tool—it is not meant to be used as the main tool, and never to replace human creativity.'
       ],
       tr: [
-        'Web sitemiz ve web arayüzümüz şu anda aktif geliştirme aşamasında. Ağır ön yüz çerçeveleri olmadan masaüstü ve mobilde hızlı ve akıcı çalışacak şekilde saf HTML5, CSS3 ve ES6 JavaScript üzerine kurulu, sade ve hafif bir deneyim hazırlıyoruz.',
-        'Arka planda arayüzü yerel yapay zekâ çıkarım ve şifreli depolama katmanlarımıza bağlıyoruz; böylece her fiş taraması, doğrulama adımı ve harcama analizi zahmetsiz çalışacak.',
-        'Yeni güncellemeler ve etkileşimli özellikler çok yakında burada olacak—FişAnalytics’i şekillendirmeye devam ederken takipte kalın.'
+        'Projemiz için benzersiz bir kullanıcı deneyimi sunan bir web sitesi inşa ediyoruz. Yapay zekâ üretimi sıradan işlerle dolu bir dünyada insanlara gerçekten sağlam ve güvenilir bir şey sunmak istedik. Planlanan teknoloji yığını: HTML, CSS ve JavaScript.',
+        'Yapay zekâ araçlarıyla “vibe-code” ederek bir web sitesi yapılabilir mi? Kişisel bir site veya basit bir tanıtım sayfasıysa evet, yapabilirsiniz. Ancak söz konusu FişAnalytics projesi olduğunda işi şansa bırakamayız: sırf kendimizi yormamak için aldığımız dikkatsiz bir kestirmenin ileride yol açacağı güvenlik açıklarını veya hataları asla tolere edemeyiz.',
+        'En az bunun kadar önemli bir nokta da şu: yapay zekâ hiçbir zaman insan elinden çıkan deneyimin yerini tutamaz. Üretim anlayışımız %80 insan emeği, %20 yapay zekâ desteği olarak kalacak. Diğer teknoloji şirketlerine de mesajımız budur: lütfen artık sektörü mahvetmeyi bırakın. Yapay zekâ yalnızca destekleyici bir araçtır; hiçbir zaman ana araç olarak kullanılmak veya insan yaratıcılığının yerini almak için tasarlanmamıştır.'
       ]
     }
   },
