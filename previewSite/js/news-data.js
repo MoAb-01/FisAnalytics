@@ -22,13 +22,11 @@ window.FIS_NEWS = [
     body: {
       en: [
         'We have officially completed the functional and deployment specification for FişAnalytics.',
-        'Our little AI here is still learning and makes some mistakes, so we are steadily tuning it—not by stealing people’s data, but strictly using publicly available datasets. Benchmarks are expected to be available in the next 3 months.',
-        'For reproducible local evaluation and deployment, layers two through four run across four isolated containers over a private Docker Compose bridge network: FastAPI (api), the OpenCV + PaddleOCR + ONNX INT8 extraction service (ai-engine), PostgreSQL 16 (postgres), and S3-compatible MinIO object storage (minio).'
+        'Our little AI here is still learning and makes some mistakes, so we are steadily tuning it—not by stealing people’s data, but strictly using publicly available datasets. Benchmarks are expected to be available in the next 3 months.'
       ],
       tr: [
         'FişAnalytics için fonksiyonel ve dağıtım spesifikasyonunu resmen tamamladık.',
-        'Küçük yapay zekâmız hâlâ öğreniyor ve zaman zaman hatalar yapıyor; bu yüzden onu kimsenin verisini çalmadan, yalnızca herkese açık veri kümeleriyle dikkatle iyileştiriyoruz. Kıyaslama sonuçlarının (benchmark) önümüzdeki 3 ay içinde hazır olmasını bekliyoruz.',
-        'Tekrarlanabilir yerel değerlendirme ve dağıtım için ikinci, üçüncü ve dördüncü katmanlar özel bir Docker Compose köprü ağı üzerinde dört izole konteyner halinde çalışır: FastAPI (api), OpenCV + PaddleOCR + ONNX INT8 çıkarım servisi (ai-engine), PostgreSQL 16 (postgres) ve S3 uyumlu MinIO nesne depolama (minio).'
+        'Küçük yapay zekâmız hâlâ öğreniyor ve zaman zaman hatalar yapıyor; bu yüzden onu kimsenin verisini çalmadan, yalnızca herkese açık veri kümeleriyle dikkatle iyileştiriyoruz. Kıyaslama sonuçlarının (benchmark) önümüzdeki 3 ay içinde hazır olmasını bekliyoruz.'
       ]
     }
   },
