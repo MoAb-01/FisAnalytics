@@ -22,13 +22,13 @@ window.FIS_NEWS = [
     body: {
       en: [
         'We have officially completed the functional and deployment specification for FişAnalytics. Rather than coupling document parsing with database or interface schemas, the platform is structured into four isolated layers: Presentation, Application API, AI Engine, and Storage & Analytics.',
-        'For reproducible local evaluation and deployment, layers two through four run across four isolated containers over a private Docker Compose bridge network: FastAPI (api), the OpenCV + PaddleOCR + ONNX INT8 extraction service (ai-engine), PostgreSQL 16 (postgres), and S3-compatible MinIO object storage (minio).',
-        'Only the FastAPI container exposes an external HTTPS endpoint governed by strict CORS rules for the Netlify-hosted frontend. Persistent named Docker volumes ensure raw receipt scans and structured ledger entries remain intact across container restarts.'
+        'Our little AI here is still learning and makes some mistakes, so we are steadily tuning it—not by stealing people’s data, but strictly using publicly available datasets. Benchmarks are expected to be available in the next 3 months.',
+        'For reproducible local evaluation and deployment, layers two through four run across four isolated containers over a private Docker Compose bridge network: FastAPI (api), the OpenCV + PaddleOCR + ONNX INT8 extraction service (ai-engine), PostgreSQL 16 (postgres), and S3-compatible MinIO object storage (minio).'
       ],
       tr: [
-        'FişAnalytics için fonksiyonel ve dağıtım spesifikasyonunu resmen tamamladık. Belge ayrıştırma sürecini veritabanı veya arayüz şemalarına bağlamak yerine platformu dört izole katmana ayırdık: Sunum, Uygulama API, Yapay Zeka Motoru ve Depolama & Analitik.',
-        'Tekrarlanabilir yerel değerlendirme ve dağıtım için ikinci, üçüncü ve dördüncü katmanlar özel bir Docker Compose köprü ağı üzerinde dört izole konteyner halinde çalışır: FastAPI (api), OpenCV + PaddleOCR + ONNX INT8 çıkarım servisi (ai-engine), PostgreSQL 16 (postgres) ve S3 uyumlu MinIO nesne depolama (minio).',
-        'Yalnızca FastAPI konteyneri, Netlify üzerinde barındırılan ön yüz için sıkı CORS kurallarıyla yapılandırılmış dış HTTPS uç noktası sunar. Adlandırılmış kalıcı Docker birimleri ham fiş görsellerinin ve yapılandırılmış kayıtların konteyner yeniden başlatmalarında korunmasını sağlar.'
+        'FişAnalytics için fonksiyonel ve dağıtım spesifikasyonunu resmen tamamladık. Belge ayrıştırma sürecini veritabanı veya arayüz şemalarına bağlamak yerine platformu dört izole katmana ayırdık: Sunum, Uygulama API, Yapay Zekâ Motoru ve Depolama & Analitik.',
+        'Küçük yapay zekâmız hâlâ öğreniyor ve zaman zaman hatalar yapıyor; bu yüzden onu kimsenin verisini çalmadan, yalnızca herkese açık veri kümeleriyle dikkatle iyileştiriyoruz. Kıyaslama sonuçlarının (benchmark) önümüzdeki 3 ay içinde hazır olmasını bekliyoruz.',
+        'Tekrarlanabilir yerel değerlendirme ve dağıtım için ikinci, üçüncü ve dördüncü katmanlar özel bir Docker Compose köprü ağı üzerinde dört izole konteyner halinde çalışır: FastAPI (api), OpenCV + PaddleOCR + ONNX INT8 çıkarım servisi (ai-engine), PostgreSQL 16 (postgres) ve S3 uyumlu MinIO nesne depolama (minio).'
       ]
     }
   },
