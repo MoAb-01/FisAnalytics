@@ -41,8 +41,8 @@ window.FIS_NEWS = [
       tr: 'Web sitesi geliştirme aşamasında'
     },
     excerpt: {
-      en: 'Why we are building FişAnalytics with clean HTML, CSS, and JavaScript—staying 80% human-crafted and 20% AI-assisted instead of shipping AI slop.',
-      tr: 'Neden yapay zekâ çöpü yerine temiz HTML, CSS ve JavaScript ile %80 insan emeği ve %20 yapay zekâ desteğiyle gerçek ve güvenilir bir web sitesi inşa ediyoruz.'
+      en: 'Read our latest update on the FişAnalytics website and our take on vibecoding.',
+      tr: 'FişAnalytics web sitesindeki son gelişmeleri ve vibe-coding hakkındaki düşüncelerimizi okuyun.'
     },
     body: {
       en: [
