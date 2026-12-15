@@ -34,26 +34,26 @@ window.FIS_NEWS = [
   },
   {
     slug: 'opencv-paddleocr-layoutlmv3-pipeline',
-    date: { en: 'December 5, 2026', tr: '5 Aralık 2026' },
-    image: 'assets/news/ocr-pipeline.svg',
+    date: { en: 'October 5, 2026', tr: '5 Ekim 2026' },
+    image: 'assets/news/website-under-development.png',
     title: {
-      en: 'Deskewing Thermal Receipts with OpenCV, PaddleOCR & ONNX INT8',
-      tr: 'OpenCV, PaddleOCR ve ONNX INT8 ile Termal Fişlerin İşlenmesi'
+      en: 'Website is under development',
+      tr: 'Web sitesi geliştirme aşamasında'
     },
     excerpt: {
-      en: 'How FişAnalytics turns crumpled, angled retail receipts into normalized [0, 1000] 2D bounding boxes and structured entities.',
-      tr: 'FişAnalytics’in eğik ve kırışık perakende fişlerini nasıl normalize [0, 1000] 2B kutulara ve yapılandırılmış varlıklara dönüştürdüğü.'
+      en: 'We are actively building the FişAnalytics web platform from the ground up with clean HTML5, CSS3, and modern JavaScript.',
+      tr: 'FişAnalytics web platformunu sıfırdan temiz HTML5, CSS3 ve modern JavaScript ile aktif olarak geliştiriyoruz.'
     },
     body: {
       en: [
-        'Real-world retail receipts are rarely flat or evenly lit. Thermal paper curls, tilts, and fades quickly—making naive text OCR unreliable for financial tracking. Every capture entering FişAnalytics first passes through an OpenCV preprocessing stage that locates document contours, applies perspective deskewing, and normalizes contrast.',
-        'Once straightened, PaddleOCR extracts text tokens together with their 2D spatial coordinates mapped onto a scale-invariant [0, 1000] grid. Those normalized coordinates are preserved in PostgreSQL JSONB columns so users can inspect color-coded bounding boxes directly on top of the original receipt image.',
-        'Finally, a quantized ONNX INT8 LayoutLMv3 model fuses text tokens, 2D bounding boxes, and visual patches to classify Merchant, Date, Line Items, KDV (VAT), and Grand Total with field-level confidence scores.'
+        'Our website and web interface are currently under active development. We are crafting a fast, lightweight, zero-bloat experience built on pure HTML5, CSS3, and ES6 JavaScript—designed to stay responsive across desktop and mobile without heavy frontend frameworks.',
+        'Behind the scenes, we are connecting the interface to our local AI extraction and encrypted storage layers so every receipt scan, verification step, and spending breakdown feels effortless.',
+        'More updates and interactive features are on the way—stay tuned as we continue shaping FişAnalytics.'
       ],
       tr: [
-        'Gerçek dünyadaki perakende fişleri nadiren düz ve dengeli ışıklıdır. Termal kâğıt hızla kıvrılır, eğilir ve solar; bu da klasik metin OCR yöntemlerini finansal takip için yetersiz kılar. FişAnalytics’e giren her görüntü önce OpenCV ön işlemesinden geçerek belge kenarlarını bulur, perspektif düzeltme uygular ve kontrastı normalize eder.',
-        'Düzeltilen görüntü üzerinde PaddleOCR, metin belirteçlerini ölçekten bağımsız [0, 1000] uzamsal koordinat ölçeğine normalize edilmiş 2B kutularla birlikte çıkarır. Bu koordinatlar PostgreSQL JSONB sütunlarında saklanarak orijinal fiş üzerinde renk kodlu inceleme yapılmasını sağlar.',
-        'Son aşamada kuantize edilmiş ONNX INT8 LayoutLMv3 modeli; metin belirteçlerini, 2B kutuları ve görsel parçaları birleştirerek Satıcı, Tarih, Kalemler, KDV ve Genel Toplam alanlarını güven skorlarıyla sınıflandırır.'
+        'Web sitemiz ve web arayüzümüz şu anda aktif geliştirme aşamasında. Ağır ön yüz çerçeveleri olmadan masaüstü ve mobilde hızlı ve akıcı çalışacak şekilde saf HTML5, CSS3 ve ES6 JavaScript üzerine kurulu, sade ve hafif bir deneyim hazırlıyoruz.',
+        'Arka planda arayüzü yerel yapay zekâ çıkarım ve şifreli depolama katmanlarımıza bağlıyoruz; böylece her fiş taraması, doğrulama adımı ve harcama analizi zahmetsiz çalışacak.',
+        'Yeni güncellemeler ve etkileşimli özellikler çok yakında burada olacak—FişAnalytics’i şekillendirmeye devam ederken takipte kalın.'
       ]
     }
   },
