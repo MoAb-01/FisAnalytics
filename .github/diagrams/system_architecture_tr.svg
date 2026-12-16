@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" width="640" height="520" fill="none" role="img" aria-label="FişAnalytics Sistem Mimarisi">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4f8ff7"/>
+    </marker>
+    <style>
+      .grp-title { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #94a3b8; letter-spacing: 0.03em; }
+      .node-title { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f8fafc; }
+      .node-sub { font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #cbd5e1; }
+      .edge-lbl { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #cbd5e1; }
+    </style>
+  </defs>
+
+  <!-- Outer background -->
+  <rect width="640" height="520" rx="12" fill="#161b22"/>
+
+  <!-- Frontend Group -->
+  <rect x="190" y="18" width="260" height="92" rx="8" fill="#1f242d" stroke="#30363d" stroke-width="1.2"/>
+  <line x1="190" y1="42" x2="450" y2="42" stroke="#30363d" stroke-width="1"/>
+  <text x="204" y="34" class="grp-title">Ön Yüz</text>
+  <rect x="214" y="52" width="212" height="46" rx="6" fill="#0d1117" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="320" y="72" text-anchor="middle" class="node-title">Frontend SPA</text>
+  <text x="320" y="89" text-anchor="middle" class="node-sub">Vanilla ES6 (:8080)</text>
+
+  <!-- Backend Group -->
+  <rect x="108" y="150" width="424" height="206" rx="8" fill="#1f242d" stroke="#30363d" stroke-width="1.2"/>
+  <line x1="108" y1="174" x2="532" y2="174" stroke="#30363d" stroke-width="1"/>
+  <text x="122" y="166" class="grp-title">Arka Uç</text>
+
+  <!-- API Gateway -->
+  <rect x="214" y="188" width="212" height="48" rx="6" fill="#0d1117" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="320" y="209" text-anchor="middle" class="node-title">API Ağ Geçidi</text>
+  <text x="320" y="226" text-anchor="middle" class="node-sub">FastAPI (:8000)</text>
+
+  <!-- HERO AI Engine -->
+  <rect x="190" y="290" width="260" height="48" rx="6" fill="#0d1117" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="320" y="311" text-anchor="middle" class="node-title">HERO AI Motoru</text>
+  <text x="320" y="328" text-anchor="middle" class="node-sub">RapidOCR + LayoutLMv3 (:8001)</text>
+
+  <!-- Data Group -->
+  <rect x="164" y="394" width="312" height="108" rx="8" fill="#1f242d" stroke="#30363d" stroke-width="1.2"/>
+  <line x1="164" y1="418" x2="476" y2="418" stroke="#30363d" stroke-width="1"/>
+  <text x="178" y="410" class="grp-title">Veri</text>
+
+  <!-- Storage Cylinder -->
+  <path d="M 206 438 C 206 429 434 429 434 438 L 434 480 C 434 489 206 489 206 480 Z" fill="#0d1117" stroke="#22c55e" stroke-width="1.5"/>
+  <ellipse cx="320" cy="438" rx="114" ry="8" fill="#0d1117" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="320" y="460" text-anchor="middle" class="node-title">Depolama</text>
+  <text x="320" y="477" text-anchor="middle" class="node-sub">PostgreSQL 16 + MinIO S3</text>
+
+  <!-- Edges -->
+  <!-- FE <-> API -->
+  <line x1="320" y1="100" x2="320" y2="185" stroke="#4f8ff7" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect x="252" y="120" width="136" height="20" rx="4" fill="#161b22"/>
+  <text x="320" y="134" text-anchor="middle" class="edge-lbl">JWT + HttpOnly Çerez</text>
+
+  <!-- API -> AI -->
+  <line x1="320" y1="236" x2="320" y2="287" stroke="#4f8ff7" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="330" y="266" class="edge-lbl">İç HTTP</text>
+
+  <!-- AI -> API (left orthogonal return) -->
+  <path d="M 190 314 L 146 314 Q 138 314 138 306 L 138 220 Q 138 212 146 212 L 211 212" stroke="#4f8ff7" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <rect x="74" y="253" width="124" height="20" rx="4" fill="#1f242d"/>
+  <text x="136" y="267" text-anchor="middle" class="edge-lbl">Varlıklar ve Kutular</text>
+
+  <!-- API <-> DB (right orthogonal route) -->
+  <path d="M 429 212 L 486 212 Q 496 212 496 222 L 496 452 Q 496 462 486 462 L 437 462" stroke="#4f8ff7" stroke-width="1.6" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect x="462" y="366" width="68" height="20" rx="4" fill="#161b22"/>
+  <text x="496" y="380" text-anchor="middle" class="edge-lbl">SQL / S3</text>
+</svg>
