@@ -90,6 +90,7 @@
         <a href="#about" class="site-nav__link" data-i18n="nav_about">About</a>
         <a href="#overview" class="site-nav__link" data-i18n="nav_overview">Overview</a>
         <a href="#architecture" class="site-nav__link" data-i18n="nav_architecture">Architecture</a>
+        <a href="#hero-engine" class="site-nav__link" data-i18n="nav_hero">Benchmarks</a>
         <a href="#news" class="site-nav__link" data-i18n="nav_news">News</a>
         <a href="#developers" class="site-nav__link" data-i18n="nav_team">Developers</a>
       </nav>
@@ -459,6 +460,67 @@
     </section>
 
     <!-- ====================================================================
+         HERO AI ENGINE — Competing With Big Players (Swipeable 3-Slide Strip)
+         ==================================================================== -->
+    <section class="section section--canvas" id="hero-engine">
+      <div class="container">
+        <div class="compete-shell" data-reveal>
+          <div class="compete-top">
+            <h2 class="section-title" data-i18n="compete_title">Competing with big players</h2>
+
+            <div class="compete-controls" aria-label="Benchmark highlights navigation">
+              <button type="button" class="triad-arrow-btn" id="competePrevBtn" aria-label="Previous highlight">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </button>
+              <button type="button" class="triad-arrow-btn" id="competeNextBtn" aria-label="Next highlight">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="compete-slider" id="competeSlider" tabindex="0" role="region" aria-roledescription="carousel" aria-label="HERO AI Engine highlights">
+            <article class="compete-slide">
+              <div class="compete-slide__num">3.6&times;</div>
+              <div class="compete-slide__body">
+                <h3 class="compete-slide__label" data-i18n="compete_s1_title">Faster than DeepSeek-OCR 3B</h3>
+              </div>
+            </article>
+
+            <article class="compete-slide">
+              <div class="compete-slide__num">97.2%</div>
+              <div class="compete-slide__body">
+                <h3 class="compete-slide__label" data-i18n="compete_s2_title">Calculations &amp; metrics accuracy</h3>
+              </div>
+            </article>
+
+            <article class="compete-slide">
+              <div class="compete-slide__num">29&times;</div>
+              <div class="compete-slide__body">
+                <h3 class="compete-slide__label" data-i18n="compete_s3_title">Smaller than local AI models</h3>
+              </div>
+            </article>
+          </div>
+
+          <div class="compete-footer">
+            <div class="compete-dots" id="competeDots" role="tablist" aria-label="Select highlight">
+              <button type="button" class="compete-dot is-active" data-slide="0" role="tab" aria-selected="true" aria-label="Slide 1"></button>
+              <button type="button" class="compete-dot" data-slide="1" role="tab" aria-selected="false" aria-label="Slide 2"></button>
+              <button type="button" class="compete-dot" data-slide="2" role="tab" aria-selected="false" aria-label="Slide 3"></button>
+            </div>
+
+            <a href="hero.html" class="btn btn--primary" data-i18n="compete_cta">See benchmarks</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
          NEWS — Project Updates & Blog Posts
          ==================================================================== -->
     <section class="section section--tint" id="news">
@@ -738,6 +800,7 @@
             <li><a href="#about" data-i18n="nav_about">About</a></li>
             <li><a href="#overview" data-i18n="nav_overview">Overview</a></li>
             <li><a href="#architecture" data-i18n="nav_architecture">Architecture</a></li>
+            <li><a href="hero.html" data-i18n="nav_hero">Benchmarks</a></li>
             <li><a href="#news" data-i18n="nav_news">News</a></li>
           </ul>
         </div>

@@ -12,6 +12,7 @@
       nav_overview: 'Overview',
       nav_pipeline: 'Pipeline',
       nav_architecture: 'Architecture',
+      nav_hero: 'Benchmarks',
       nav_team: 'Developers',
       nav_legal: 'Data & Privacy',
       nav_cta: 'Meet the Team',
@@ -36,6 +37,7 @@
       nav_overview: 'Genel Bakış',
       nav_pipeline: 'İşlem Adımları',
       nav_architecture: 'Mimari',
+      nav_hero: 'Kıyaslamalar',
       nav_team: 'Geliştiriciler',
       nav_legal: 'Veri & Gizlilik',
       nav_cta: 'Ekibi Tanı',
@@ -155,6 +157,10 @@
     currentLang = lang === 'tr' ? 'tr' : 'en';
     document.documentElement.lang = currentLang;
 
+    try {
+      sessionStorage.setItem('fis_lang', currentLang);
+    } catch (_) {}
+
     document.querySelectorAll('.lang-toggle__btn').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.lang === currentLang);
     });
@@ -164,6 +170,14 @@
       const key = el.dataset.i18n;
       if (dict[key]) el.innerHTML = dict[key];
     });
+
+    try {
+      const savedLang = sessionStorage.getItem('fis_lang');
+      if (savedLang === 'tr') {
+        setLanguage('tr');
+        return;
+      }
+    } catch (_) {}
 
     renderNewsGrid();
     renderArticle();
@@ -188,6 +202,14 @@
         });
       });
     }
+
+    try {
+      const savedLang = sessionStorage.getItem('fis_lang');
+      if (savedLang === 'tr') {
+        setLanguage('tr');
+        return;
+      }
+    } catch (_) {}
 
     renderNewsGrid();
     renderArticle();

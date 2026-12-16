@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HERO AI Engine — Benchmark Results | FişAnalytics</title>
+  <meta name="description" content="Explore HERO, FişAnalytics' 236 MB CPU-only ONNX INT8 spatial multimodal engine: held-out Turkish receipt benchmark results (n = 107) against DeepSeek-OCR 3B and Gemini 4 Hydrogen.">
+  <meta property="og:title" content="HERO AI Engine — Benchmark Results | FişAnalytics">
+  <meta property="og:description" content="Local 236 MB ONNX INT8 receipt extraction engine: 3.6x faster than DeepSeek-OCR 3B, 97.2% calculation accuracy, and 29x smaller on 107 unseen Turkish receipts.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dm-page">
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand-link" aria-label="FişAnalytics Home">
+        <img src="assets/logo.svg" alt="FişAnalytics" class="brand-logo" width="168" height="52">
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary Navigation">
+        <a href="index.html#about" class="site-nav__link" data-i18n="nav_about">About</a>
+        <a href="index.html#overview" class="site-nav__link" data-i18n="nav_overview">Overview</a>
+        <a href="index.html#architecture" class="site-nav__link" data-i18n="nav_architecture">Architecture</a>
+        <a href="hero.html" class="site-nav__link is-active" data-i18n="nav_hero">Benchmarks</a>
+        <a href="index.html#news" class="site-nav__link" data-i18n="nav_news">News</a>
+        <a href="index.html#developers" class="site-nav__link" data-i18n="nav_team">Developers</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-toggle__btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-toggle__btn" data-lang="tr">TR</button>
+        </div>
+
+        <a href="mailto:mohamedgabdoucontact@gmail.com" class="btn btn--primary btn--sm" data-i18n="nav_contact">Contact Us</a>
+
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ====================================================================
+         HERO AI ENGINE — Benchmark Table
+         ==================================================================== -->
+    <section class="section section--white dm-section" id="benchmarks">
+      <div class="container">
+        <a href="index.html#hero-engine" class="article-back">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span data-i18n="dm_back">Back to FişAnalytics</span>
+        </a>
+
+        <h1 class="dm-intro-title" data-i18n="dm_headline">
+          Say Hello to <span>HERO</span>
+        </h1>
+
+        <p class="dm-intro-copy" data-i18n="dm_intro_p1">
+          In a new milestone, our development team successfully built an initial version of the HERO (Hybrid Extraction &amp; Receipt Organizer) engine. We competed head-to-head with major cloud AI models and outperformed our main local competitor with noticeable results.
+        </p>
+        <p class="dm-intro-sub" data-i18n="dm_intro_p2">
+          Check the benchmark results in the table below:
+        </p>
+
+        <div class="dm-table-block" data-reveal>
+          <div class="dm-hero-callout" id="dmHeroCallout" aria-hidden="true">
+            <svg class="dm-hero-callout__arrow" viewBox="0 0 64 46" width="56" height="40" fill="none">
+              <path d="M56 6 C38 8, 22 18, 12 38" stroke="#168a43" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M9 28 L11.5 39.5 L22 34.5" stroke="#168a43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="dm-hero-callout__text" data-i18n="dm_callout">That is our AI engine</span>
+          </div>
+
+          <div class="dm-table-scroll">
+            <table class="dm-table dm-table--matrix">
+              <thead>
+                <tr>
+                  <th class="dm-th-cat" data-i18n="col_category">Category</th>
+                  <th class="dm-th-bench" data-i18n="col_benchmark">Benchmark</th>
+                  <th class="dm-th-hero">HERO</th>
+                  <th>DeepSeek-OCR 3B</th>
+                  <th>Gemini 4 Hydrogen</th>
+                </tr>
+              </thead>
+              <tbody id="dmScorecardBody"></tbody>
+            </table>
+          </div>
+
+          <p class="dm-footnote" data-i18n="dm_footnote">
+            *Results based on our lab experiments. Overall comparisons may vary.<br>
+            *HERO is still under development; results may be updated in the final release.<br>
+            *API calling has been used for Gemini 4 Hydrogen.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Origami Receipt Birds Boundary Line (Static 2D Side-Profile) -->
+  <div class="receipt-boundary" aria-hidden="true">
+    <svg class="receipt-sprite" focusable="false" aria-hidden="true">
+      <defs>
+        <linearGradient id="birdPaperHi" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="72%" stop-color="#f7fbf8"/>
+          <stop offset="100%" stop-color="#eaf3ed"/>
+        </linearGradient>
+        <linearGradient id="birdPaperMid" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f1f7f3"/>
+          <stop offset="100%" stop-color="#dcebe2"/>
+        </linearGradient>
+        <linearGradient id="birdPaperSh" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#d5e6dc"/>
+          <stop offset="100%" stop-color="#bdd5c7"/>
+        </linearGradient>
+
+        <symbol id="bird-1" viewBox="0 0 124 72">
+          <polygon points="56,36 65,9 79,25 70,35" fill="url(#birdPaperSh)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="65,9 79,25 67,29" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.24" stroke-width="0.8" stroke-linejoin="round"/>
+          <polygon points="52,40 14,29 16.5,32.5 12.5,35 15.5,38.5 12,41.5 15.5,44.5 54,47" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <g stroke="#0c2340" stroke-opacity="0.68" stroke-width="1" stroke-linecap="round">
+            <line x1="19.6" y1="34.6" x2="18.2" y2="39.6"/>
+            <line x1="21.5" y1="35.2" x2="20.1" y2="40.2"/>
+            <line x1="23.2" y1="35.8" x2="21.8" y2="40.8"/>
+            <line x1="25.1" y1="36.4" x2="23.7" y2="41.4"/>
+            <line x1="26.8" y1="36.9" x2="25.4" y2="41.9"/>
+          </g>
+          <polygon points="43,45.5 69,50 92,33 66,37" fill="url(#birdPaperSh)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="43,40 74,32 98,17 104,19 92,33 66,42" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="74,32 98,17 92,33" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.22" stroke-width="0.8" stroke-linejoin="round"/>
+          <polygon points="98,17 107,18.5 102.5,24 95.5,24" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="106.5,18.5 118,22 103,24" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="44,41 24,3 52,32 65,39" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="47,41 24,3 50,18 71,38" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.48" stroke-width="1.1" stroke-linejoin="round"/>
+          <g stroke-linecap="round">
+            <line x1="34" y1="15.5" x2="43.5" y2="19.2" stroke="#3b4f64" stroke-opacity="0.62" stroke-width="1.15"/>
+            <line x1="46.5" y1="20.4" x2="50.5" y2="22" stroke="#3b4f64" stroke-opacity="0.62" stroke-width="1.15"/>
+            <line x1="38" y1="21.5" x2="48.5" y2="25.5" stroke="#3b4f64" stroke-opacity="0.56" stroke-width="1.15"/>
+            <line x1="51.5" y1="26.8" x2="56" y2="28.5" stroke="#3b4f64" stroke-opacity="0.56" stroke-width="1.15"/>
+            <line x1="42.5" y1="27.5" x2="53" y2="31.5" stroke="#168a43" stroke-width="1.85"/>
+            <line x1="56" y1="32.7" x2="61" y2="34.7" stroke="#168a43" stroke-width="1.85"/>
+            <line x1="46" y1="33" x2="62" y2="39" stroke="#627588" stroke-opacity="0.62" stroke-width="1" stroke-dasharray="1.6 2"/>
+          </g>
+        </symbol>
+
+        <symbol id="bird-2" viewBox="0 0 124 72">
+          <polygon points="54,34 42,10 76,28" fill="url(#birdPaperSh)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="52,36 10,32 13,35 9.5,37.8 13,40.5 10,43.5 52,44" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <g stroke="#0c2340" stroke-opacity="0.68" stroke-width="1" stroke-linecap="round">
+            <line x1="17" y1="35.5" x2="16.4" y2="41"/>
+            <line x1="19.8" y1="35.5" x2="19.2" y2="41"/>
+            <line x1="22.2" y1="35.5" x2="21.6" y2="41"/>
+            <line x1="25" y1="35.5" x2="24.4" y2="41"/>
+            <line x1="27.5" y1="35.5" x2="26.9" y2="41"/>
+          </g>
+          <polygon points="42,43 72,47 96,34 68,36" fill="url(#birdPaperSh)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="42,36 76,30 102,25 96,34 68,39" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="101,25 118,28.5 97.5,32.5" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="95,26.5 103,25 99,31.5" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="44,39 20,9 56,36" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="20,9 47,22 76,35 56,36" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.48" stroke-width="1.1" stroke-linejoin="round"/>
+          <g stroke-linecap="round">
+            <line x1="34" y1="19" x2="45" y2="23.2" stroke="#3b4f64" stroke-opacity="0.62" stroke-width="1.15"/>
+            <line x1="48" y1="24.4" x2="53" y2="26.2" stroke="#3b4f64" stroke-opacity="0.62" stroke-width="1.15"/>
+            <line x1="42" y1="25.2" x2="53.5" y2="29.5" stroke="#168a43" stroke-width="1.85"/>
+            <line x1="56.5" y1="30.6" x2="62.5" y2="32.6" stroke="#168a43" stroke-width="1.85"/>
+            <line x1="49" y1="31" x2="66" y2="35.6" stroke="#627588" stroke-opacity="0.62" stroke-width="1" stroke-dasharray="1.6 2"/>
+          </g>
+        </symbol>
+
+        <symbol id="bird-3" viewBox="0 0 124 72">
+          <polygon points="54,32 38,10 70,27" fill="url(#birdPaperSh)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="50,34 11,25 14,28.2 10.5,31 13.8,34 10.5,37 49,41" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <g stroke="#0c2340" stroke-opacity="0.68" stroke-width="1" stroke-linecap="round">
+            <line x1="18" y1="29.8" x2="17" y2="35.2"/>
+            <line x1="20.8" y1="29.8" x2="19.8" y2="35.2"/>
+            <line x1="23.2" y1="29.8" x2="22.2" y2="35.2"/>
+            <line x1="26" y1="29.8" x2="25" y2="35.2"/>
+            <line x1="28.4" y1="29.8" x2="27.4" y2="35.2"/>
+          </g>
+          <polygon points="41,34 78,29 100,20 92,33 66,39" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="66,39 92,33 75,41" fill="url(#birdPaperSh)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="99,20 116,24 96,28.5" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="94,22 100,20 96,28.5" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="46,35 56,34.5 44,65 37,55" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="56,34.5 78,33 44,65" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.48" stroke-width="1.1" stroke-linejoin="round"/>
+          <g stroke-linecap="round">
+            <line x1="50" y1="39.5" x2="59" y2="38.8" stroke="#3b4f64" stroke-opacity="0.62" stroke-width="1.15"/>
+            <line x1="62" y1="38.5" x2="67" y2="38.1" stroke="#3b4f64" stroke-opacity="0.62" stroke-width="1.15"/>
+            <line x1="48.5" y1="45" x2="56.5" y2="44.3" stroke="#168a43" stroke-width="1.85"/>
+            <line x1="59.5" y1="44" x2="63.5" y2="43.7" stroke="#168a43" stroke-width="1.85"/>
+            <line x1="47" y1="50.5" x2="53.5" y2="49.9" stroke="#3b4f64" stroke-opacity="0.56" stroke-width="1.15"/>
+            <line x1="56" y1="49.7" x2="59" y2="49.4" stroke="#3b4f64" stroke-opacity="0.56" stroke-width="1.15"/>
+            <line x1="46" y1="55" x2="54.5" y2="54.2" stroke="#627588" stroke-opacity="0.62" stroke-width="1" stroke-dasharray="1.6 2"/>
+          </g>
+        </symbol>
+
+        <symbol id="bird-4" viewBox="0 0 124 72">
+          <polygon points="52,37 59,10 76,26 67,37" fill="url(#birdPaperSh)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="52,41 12,43 15.5,45.8 12,48.8 15.5,51.2 12.5,54.2 54,48" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <g stroke="#0c2340" stroke-opacity="0.68" stroke-width="1" stroke-linecap="round">
+            <line x1="20" y1="45.2" x2="20.8" y2="50.6"/>
+            <line x1="22.8" y1="45.2" x2="23.6" y2="50.6"/>
+            <line x1="25.2" y1="45.2" x2="26" y2="50.6"/>
+            <line x1="28" y1="45.2" x2="28.8" y2="50.6"/>
+            <line x1="30.5" y1="45.2" x2="31.3" y2="50.6"/>
+          </g>
+          <polygon points="43,47.5 72,46 92,29 66,38" fill="url(#birdPaperSh)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="43,41 72,30 96,12 92,29 66,41" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="95,12 114,14.5 94.5,20.5" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="90,15.5 96,12 94.5,20.5" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="45,42 19,9 55,37" fill="url(#birdPaperMid)" stroke="#0c2340" stroke-opacity="0.46" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="19,9 47,22 72,36 55,37" fill="url(#birdPaperHi)" stroke="#0c2340" stroke-opacity="0.48" stroke-width="1.1" stroke-linejoin="round"/>
+          <g stroke-linecap="round">
+            <line x1="33" y1="18.5" x2="43" y2="22.8" stroke="#3b4f64" stroke-opacity="0.62" stroke-width="1.15"/>
+            <line x1="46" y1="24" x2="50.5" y2="25.8" stroke="#3b4f64" stroke-opacity="0.62" stroke-width="1.15"/>
+            <line x1="40" y1="25" x2="50.5" y2="29.2" stroke="#168a43" stroke-width="1.85"/>
+            <line x1="53.5" y1="30.4" x2="58.5" y2="32.2" stroke="#168a43" stroke-width="1.85"/>
+            <line x1="47" y1="31" x2="62" y2="36" stroke="#627588" stroke-opacity="0.62" stroke-width="1" stroke-dasharray="1.6 2"/>
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="receipt-boundary__horizon"></div>
+
+    <div class="receipt-boundary__row">
+      <span class="flying-receipt flying-receipt--1"><svg viewBox="0 0 124 72"><use href="#bird-1"/></svg></span>
+      <span class="flying-receipt flying-receipt--2"><svg viewBox="0 0 124 72"><use href="#bird-2"/></svg></span>
+      <span class="flying-receipt flying-receipt--3"><svg viewBox="0 0 124 72"><use href="#bird-3"/></svg></span>
+      <span class="flying-receipt flying-receipt--4"><svg viewBox="0 0 124 72"><use href="#bird-4"/></svg></span>
+      <span class="flying-receipt flying-receipt--1"><svg viewBox="0 0 124 72"><use href="#bird-1"/></svg></span>
+      <span class="flying-receipt flying-receipt--2"><svg viewBox="0 0 124 72"><use href="#bird-2"/></svg></span>
+      <span class="flying-receipt flying-receipt--3"><svg viewBox="0 0 124 72"><use href="#bird-3"/></svg></span>
+      <span class="flying-receipt flying-receipt--4"><svg viewBox="0 0 124 72"><use href="#bird-4"/></svg></span>
+      <span class="flying-receipt flying-receipt--1"><svg viewBox="0 0 124 72"><use href="#bird-1"/></svg></span>
+      <span class="flying-receipt flying-receipt--2"><svg viewBox="0 0 124 72"><use href="#bird-2"/></svg></span>
+      <span class="flying-receipt flying-receipt--3"><svg viewBox="0 0 124 72"><use href="#bird-3"/></svg></span>
+      <span class="flying-receipt flying-receipt--4"><svg viewBox="0 0 124 72"><use href="#bird-4"/></svg></span>
+      <span class="flying-receipt flying-receipt--1"><svg viewBox="0 0 124 72"><use href="#bird-1"/></svg></span>
+      <span class="flying-receipt flying-receipt--2"><svg viewBox="0 0 124 72"><use href="#bird-2"/></svg></span>
+      <span class="flying-receipt flying-receipt--3"><svg viewBox="0 0 124 72"><use href="#bird-3"/></svg></span>
+      <span class="flying-receipt flying-receipt--4"><svg viewBox="0 0 124 72"><use href="#bird-4"/></svg></span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo-chip" aria-label="FişAnalytics">
+            <img src="assets/logo-light.svg" alt="FişAnalytics" width="154" height="48">
+          </a>
+        </div>
+
+        <div class="footer-motto" lang="la" title="We are risen from the ashes">
+          <span class="footer-motto__lead">Nos sumus</span>
+          <span class="footer-motto__main">orti in cinere</span>
+          <svg class="footer-motto__swoosh" viewBox="0 0 180 14" aria-hidden="true">
+            <path d="M 6,10 Q 74,2 172,7" fill="none" stroke="#24b45c" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M 28,12 Q 96,7 154,10" fill="none" stroke="#7ee2a3" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+          </svg>
+        </div>
+
+        <div class="footer-nav">
+          <h4 class="footer-col__title" data-i18n="footer_col_nav">Sections</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#about" data-i18n="nav_about">About</a></li>
+            <li><a href="index.html#overview" data-i18n="nav_overview">Overview</a></li>
+            <li><a href="index.html#architecture" data-i18n="nav_architecture">Architecture</a></li>
+            <li><a href="hero.html" data-i18n="nav_hero">Benchmarks</a></li>
+            <li><a href="index.html#news" data-i18n="nav_news">News</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer_copy">© 2026 FişAnalytics</span>
+        <a href="mailto:mohamedgabdoucontact@gmail.com" class="footer-contact-mail" data-i18n="nav_contact">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/hero-engine.js"></script>
+</body>
+</html>

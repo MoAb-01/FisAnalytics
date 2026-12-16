@@ -16,6 +16,7 @@
       nav_overview: 'Overview',
       nav_pipeline: 'Pipeline',
       nav_architecture: 'Architecture',
+      nav_hero: 'Benchmarks',
       nav_team: 'Developers',
       nav_legal: 'Data & Privacy',
       nav_cta: 'Meet the Team',
@@ -103,6 +104,13 @@
       node_gateway: 'Gateway',
       node_ai: 'AI',
       node_db: 'Database',
+      compete_eyebrow: 'HERO AI ENGINE · EARLY PILOT',
+      compete_title: 'Competing with big players',
+      compete_lead: 'Our local AI engine <strong>HERO</strong> goes head-to-head with rival big AI models on real Turkish receipts — delivering proven lab speed and precision on a standard CPU while keeping your data strictly private.',
+      compete_s1_title: 'Faster than DeepSeek-OCR 3B',
+      compete_s2_title: 'Calculations & metrics accuracy',
+      compete_s3_title: 'Smaller than local AI models',
+      compete_cta: 'See benchmarks',
       topo_title: 'Docker Compose Service Isolation & CORS Boundary (DR-1.1 — DR-1.5)',
       schema_heading: 'PostgreSQL 16 Schema Specification',
 
@@ -135,6 +143,7 @@
       nav_overview: 'Genel Bakış',
       nav_pipeline: 'İşlem Adımları',
       nav_architecture: 'Mimari',
+      nav_hero: 'Kıyaslamalar',
       nav_team: 'Geliştiriciler',
       nav_legal: 'Veri & Gizlilik',
       nav_cta: 'Ekibi Tanı',
@@ -222,6 +231,13 @@
       node_gateway: 'Ağ Geçidi',
       node_ai: 'Yapay Zeka',
       node_db: 'Veritabanı',
+      compete_eyebrow: 'HERO YAPAY ZEKA MOTORU · ERKEN PİLOT',
+      compete_title: 'Büyük oyuncularla rekabet ediyoruz',
+      compete_lead: 'Yerel yapay zeka motorumuz <strong>HERO</strong>, gerçek Türkçe fişlerde büyük rakip yapay zeka modelleriyle başa baş yarışır — verilerinizi tamamen gizli tutarken standart bir CPU üzerinde kanıtlanmış hız ve hassasiyet sunar.',
+      compete_s1_title: 'DeepSeek-OCR 3B’den daha hızlı',
+      compete_s2_title: 'Hesaplama ve metrik doğruluğu',
+      compete_s3_title: 'Yerel yapay zeka modellerinden daha küçük',
+      compete_cta: 'Kıyaslamaları gör',
       topo_title: 'Docker Compose Servis İzolasyonu ve CORS Sınırı (DR-1.1 — DR-1.5)',
       schema_heading: 'PostgreSQL 16 Veritabanı Şeması',
 
@@ -1496,6 +1512,10 @@
     currentLang = lang === 'tr' ? 'tr' : 'en';
     document.documentElement.lang = currentLang;
 
+    try {
+      sessionStorage.setItem('fis_lang', currentLang);
+    } catch (_) {}
+
     document.querySelectorAll('.lang-toggle__btn').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.lang === currentLang);
     });
@@ -1600,6 +1620,12 @@
         setTimeout(() => {
           loader.classList.add('is-done');
           document.body.classList.remove('is-loading');
+          if (window.location.hash && window.location.hash.length > 1) {
+            const hashTarget = document.querySelector(window.location.hash);
+            if (hashTarget) {
+              hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
+            }
+          }
         }, 120);
       });
     };
@@ -1703,8 +1729,16 @@
     }
 
     // Initialize modules
+    try {
+      const savedLang = sessionStorage.getItem('fis_lang');
+      if (savedLang === 'tr') {
+        setLanguage('tr');
+      }
+    } catch (_) {}
+
     renderAudienceSplit(false);
     renderNewsCards();
+    initCompeteSlider();
     initStrataLayers();
     initDeveloperTriad();
     renderPipelineSteps();
@@ -1712,4 +1746,154 @@
     renderLegalContent();
     initNavigationAndReveal();
   });
+
+  /* ------------------------------------------------------------------------
+     16. Competing With Big Players — Touch/Mouse Swipeable 3-Slide Strip
+     ------------------------------------------------------------------------ */
+  function initCompeteSlider() {
+    const slider = document.getElementById('competeSlider');
+    const prevBtn = document.getElementById('competePrevBtn');
+    const nextBtn = document.getElementById('competeNextBtn');
+    const dots = Array.from(document.querySelectorAll('#competeDots .compete-dot'));
+    if (!slider) return;
+
+    const total = dots.length || 3;
+    let current = 0;
+    let autoTimer = null;
+    let isPaused = false;
+    const prefersReducedMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function syncUI(idx) {
+      current = Math.max(0, Math.min(total - 1, idx));
+      dots.forEach((d, i) => {
+        const active = i === current;
+        d.classList.toggle('is-active', active);
+        d.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    function goTo(idx) {
+      const wrapped = ((idx % total) + total) % total;
+      slider.scrollTo({ left: wrapped * slider.clientWidth, behavior: 'smooth' });
+      syncUI(wrapped);
+    }
+
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    function startAuto() {
+      stopAuto();
+      if (prefersReducedMotion || isPaused || document.hidden) return;
+      autoTimer = setInterval(() => {
+        goTo(current + 1);
+      }, 1900);
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        goTo(current - 1);
+        startAuto();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        goTo(current + 1);
+        startAuto();
+      });
+    }
+    dots.forEach((dot, i) =>
+      dot.addEventListener('click', () => {
+        goTo(i);
+        startAuto();
+      })
+    );
+
+    const shell = slider.closest('.compete-shell') || slider;
+    shell.addEventListener('mouseenter', () => {
+      isPaused = true;
+      stopAuto();
+    });
+    shell.addEventListener('mouseleave', () => {
+      isPaused = false;
+      startAuto();
+    });
+    slider.addEventListener(
+      'touchstart',
+      () => {
+        isPaused = true;
+        stopAuto();
+      },
+      { passive: true }
+    );
+    slider.addEventListener(
+      'touchend',
+      () => {
+        isPaused = false;
+        startAuto();
+      },
+      { passive: true }
+    );
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAuto();
+      else startAuto();
+    });
+
+    startAuto();
+
+    // Sync active dot & counter on native touch/trackpad swipe
+    let scrollTimer = null;
+    slider.addEventListener(
+      'scroll',
+      () => {
+        if (scrollTimer) clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          const w = slider.clientWidth || 1;
+          syncUI(Math.round(slider.scrollLeft / w));
+        }, 60);
+      },
+      { passive: true }
+    );
+
+    // Mouse drag-to-swipe support for desktop
+    let dragging = false;
+    let startX = 0;
+    let startScroll = 0;
+    slider.addEventListener('mousedown', (e) => {
+      dragging = true;
+      startX = e.pageX;
+      startScroll = slider.scrollLeft;
+      slider.style.scrollBehavior = 'auto';
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!dragging) return;
+      slider.scrollLeft = startScroll - (e.pageX - startX);
+    });
+    window.addEventListener('mouseup', (e) => {
+      if (!dragging) return;
+      dragging = false;
+      slider.style.scrollBehavior = 'smooth';
+      const delta = e.pageX - startX;
+      if (Math.abs(delta) > 45) {
+        goTo(delta < 0 ? current + 1 : current - 1);
+      } else {
+        goTo(current);
+      }
+    });
+
+    // Keyboard left/right when focused
+    slider.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goTo(current + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goTo(current - 1);
+      }
+    });
+  }
 })();
