@@ -73,7 +73,7 @@
         },
         {
           bench: { en: 'Date Exact', tr: 'Tarih İsabeti' },
-          vals: ['93.3%', '97.1%', '99.0%'],
+          vals: ['95.2%', '97.1%', '99.0%'],
           heroHighlight: false
         },
         {
@@ -93,7 +93,7 @@
         },
         {
           bench: { en: 'Median Latency', tr: 'Medyan Gecikme' },
-          vals: ['3.13 s', '16.42 s', '6.41 s'],
+          vals: ['3.23 s', '16.42 s', '6.41 s'],
           heroHighlight: true
         }
       ]
