@@ -25,3 +25,6 @@ ai-engine/.cache/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local docs/reports (kept locally, excluded from GitHub)
+Docs/
