@@ -56,24 +56,24 @@
   };
 
   /* Verified Held-Out Dataset (n = 107 Unseen Real Turkish Retail Receipts, seed = 42)
-     Columns: [HERO v2 (236 MB CPU), DeepSeek-OCR 3B (6.8 GB T4 GPU, fair-audited), Gemini 4 Hydrogen (Cloud)] */
+     Columns: [HERO v2 + Constraint Solver (236 MB CPU), DeepSeek-OCR 3B (6.8 GB T4 GPU, fair-audited), Gemini 4 Hydrogen (Cloud)] */
   const SCORECARD_MATRIX = [
     {
       category: { en: 'Extraction Accuracy', tr: 'Çıkarım Doğruluğu' },
       rows: [
         {
           bench: { en: 'Total Exact', tr: 'Toplam İsabeti' },
-          vals: ['92.5%', '76.6%', '100%'],
+          vals: ['98.1%', '76.6%', '100%'],
           heroHighlight: false
         },
         {
           bench: { en: 'Calculations & Metrics', tr: 'Hesaplamalar ve Metrikler' },
-          vals: ['97.2%', '72.0%', '100%'],
+          vals: ['98.1%', '72.0%', '100%'],
           heroHighlight: false
         },
         {
           bench: { en: 'Date Exact', tr: 'Tarih İsabeti' },
-          vals: ['92.3%', '88.5%', '99.0%'],
+          vals: ['93.3%', '88.5%', '99.0%'],
           heroHighlight: false
         },
         {
@@ -93,7 +93,7 @@
         },
         {
           bench: { en: 'Median Latency', tr: 'Medyan Gecikme' },
-          vals: ['3.23 s', '11.56 s', '6.41 s'],
+          vals: ['3.13 s', '11.56 s', '6.41 s'],
           heroHighlight: true
         }
       ]
