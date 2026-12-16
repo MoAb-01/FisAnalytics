@@ -56,29 +56,29 @@
   };
 
   /* Verified Held-Out Dataset (n = 107 Unseen Real Turkish Retail Receipts, seed = 42)
-     Columns: [HERO v2 + Constraint Solver (236 MB CPU), DeepSeek-OCR 3B (6.8 GB T4 GPU, fair-audited), Gemini 4 Hydrogen (Cloud)] */
+     Columns: [HERO v2 + Constraint Solver (236 MB CPU), DeepSeek-OCR 2 (6.8 GB T4 GPU, 1024/768 crop), Gemini 4 Hydrogen (Cloud)] */
   const SCORECARD_MATRIX = [
     {
       category: { en: 'Extraction Accuracy', tr: 'Çıkarım Doğruluğu' },
       rows: [
         {
           bench: { en: 'Total Exact', tr: 'Toplam İsabeti' },
-          vals: ['98.1%', '76.6%', '100%'],
+          vals: ['98.1%', '80.4%', '100%'],
           heroHighlight: false
         },
         {
           bench: { en: 'Calculations & Metrics', tr: 'Hesaplamalar ve Metrikler' },
-          vals: ['98.1%', '72.0%', '100%'],
+          vals: ['98.1%', '75.7%', '100%'],
           heroHighlight: false
         },
         {
           bench: { en: 'Date Exact', tr: 'Tarih İsabeti' },
-          vals: ['93.3%', '88.5%', '99.0%'],
+          vals: ['93.3%', '97.1%', '99.0%'],
           heroHighlight: false
         },
         {
           bench: { en: 'Merchant Match', tr: 'Satıcı Eşleşmesi' },
-          vals: ['96.2%', '93.4%', '99.1%'],
+          vals: ['96.2%', '91.5%', '99.1%'],
           heroHighlight: false
         }
       ]
@@ -88,12 +88,12 @@
       rows: [
         {
           bench: { en: 'Hallucination Rate', tr: 'Halüsinasyon Oranı' },
-          vals: ['0.0%', '6.5%', '0.0%'],
+          vals: ['0.0%', '7.5%', '0.0%'],
           heroHighlight: true
         },
         {
           bench: { en: 'Median Latency', tr: 'Medyan Gecikme' },
-          vals: ['3.13 s', '11.56 s', '6.41 s'],
+          vals: ['3.13 s', '16.42 s', '6.41 s'],
           heroHighlight: true
         }
       ]
