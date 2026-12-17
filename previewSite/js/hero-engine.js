@@ -61,11 +61,8 @@
       mc_lim_v:
         'While it showed a 0.0% hallucination rate, HERO may exhibit confusion on unclear pictures, resulting in lower confidence scores that leave some areas unhighlighted.',
       mc_acc_k: 'Acceptable Usage',
-      mc_acc_intro:
-        'Built for lawful bookkeeping and expense analytics; must be paired with human review before official tax filing. Additionally, this model shall not be integrated into other systems unrelated to FişAnalytics. Any attempt to work around controls or use the platform for the following is a clear violation of our policy and is prohibited:',
-      mc_acc_li1: 'Stealing or farming data without authorization, or otherwise violating applicable laws or regulations.',
-      mc_acc_li2: 'Compromising the privacy of others when submitting data to our system.',
-      mc_acc_li3: 'Working around controls to store sexually explicit, violent, hateful, or harmful content inside the platform.',
+      mc_acc_v:
+        'Built for lawful bookkeeping and expense analytics; must be paired with human review before official tax filing. Additionally, this model shall not be integrated into other systems that are not related to FişAnalytics. Any attempt to work around controls or extract for, and not limited to: (1) steal or farm data without authorization, or otherwise violate applicable laws or regulations, (2) compromise the privacy of others while owning data that is yours and giving it to our system, (3) work around controls to store sexually explicit, violent, hateful, or harmful activities inside the platform, will be a clear violation of our policy and is prohibited.',
 
       dm_callout: 'That is our AI engine',
       col_category: 'Category',
@@ -130,11 +127,8 @@
       mc_lim_v:
         '%0,0 halüsinasyon oranı göstermesine rağmen HERO, net olmayan görüntülerde karışıklık yaşayabilir; bu da düşük güven skoruna yol açarak bazı alanların vurgulanmadan kalmasına neden olabilir.',
       mc_acc_k: 'Kabul Edilebilir Kullanım',
-      mc_acc_intro:
-        'Yasal muhasebe ve gider analitiği için geliştirilmiştir; resmi vergi beyanı öncesinde insan incelemesiyle birlikte kullanılmalıdır. Ayrıca bu model FişAnalytics ile ilgisiz başka sistemlere entegre edilemez. Kontrolleri aşmaya veya platformu aşağıdaki amaçlarla kullanmaya yönelik her türlü girişim politikamızın açık ihlalidir ve yasaktır:',
-      mc_acc_li1: 'İzinsiz veri çalmak veya toplamak ya da yürürlükteki yasa ve düzenlemeleri ihlal etmek.',
-      mc_acc_li2: 'Sistemimize veri yüklerken başkalarının gizliliğini ihlal etmek.',
-      mc_acc_li3: 'Kontrolleri aşarak platformda müstehcen, şiddet içeren, nefret söylemi barındıran veya zararlı içerik depolamak.',
+      mc_acc_v:
+        'Yasal muhasebe ve gider analitiği için geliştirilmiştir; resmi vergi beyanı öncesinde insan incelemesiyle birlikte kullanılmalıdır. Ayrıca bu model FişAnalytics ile ilgisiz başka sistemlere entegre edilemez. Kontrolleri aşmaya veya bunlarla sınırlı olmamak üzere (1) izinsiz veri çalmak veya toplamak ya da yürürlükteki yasa ve düzenlemeleri ihlal etmek, (2) size ait verileri sistemimize verirken başkalarının gizliliğini ihlal etmek, (3) kontrolleri aşarak platformda müstehcen, şiddet içeren, nefret söylemi barındıran veya zararlı faaliyetler depolamak için yapılan her türlü girişim politikamızın açık bir ihlalidir ve yasaktır.',
 
       dm_callout: 'İşte yapay zeka motorumuz',
       col_category: 'Kategori',
