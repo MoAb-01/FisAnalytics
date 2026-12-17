@@ -63,8 +63,11 @@
       mc_lim_v:
         'While exhibiting a 0.0% verified hallucination rate, HERO may show lower confidence on severely faded or blurry images, leaving low-confidence fields unverified or unhighlighted for human review.',
       mc_acc_k: 'Acceptable Usage',
-      mc_acc_v:
-        'Built for lawful bookkeeping and expense analytics; must be paired with human review before official tax filing. This model must not be integrated into unauthorized third-party systems outside FişAnalytics. Any attempt to bypass controls or use the platform to (1) harvest or scrape data without authorization or violate applicable laws, (2) compromise the privacy of others, or (3) store sexually explicit, violent, hateful, or harmful content is strictly prohibited.',
+      mc_acc_intro:
+        'Built for lawful bookkeeping and expense analytics; must be paired with human review before official tax filing. This model must not be integrated into unauthorized third-party systems outside FişAnalytics. Any attempt to bypass controls or misuse the platform is strictly prohibited, including:',
+      mc_acc_li1: 'Harvesting or scraping data without authorization, or violating applicable laws and regulations.',
+      mc_acc_li2: 'Compromising the privacy of others through unauthorized third-party data submission.',
+      mc_acc_li3: 'Storing sexually explicit, violent, hateful, or harmful content on the platform.',
 
       dm_callout: 'That is our AI engine',
       col_category: 'Category',
@@ -131,8 +134,11 @@
       mc_lim_v:
         'Doğrulanmış %0,0 halüsinasyon oranına sahip olmasına rağmen, aşırı silik veya bulanık görsellerde güven skoru düşebilir ve düşük güvenli alanlar insan incelemesi için vurgulanmadan bırakılabilir.',
       mc_acc_k: 'Kabul Edilebilir Kullanım',
-      mc_acc_v:
-        'Yasal muhasebe ve gider analitiği için geliştirilmiştir; resmi vergi beyanı öncesinde insan incelemesiyle birlikte kullanılmalıdır. Bu model FişAnalytics dışındaki yetkisiz üçüncü taraf sistemlere entegre edilemez. Kontrolleri aşmaya veya platformu (1) izinsiz veri toplamak ya da yasaları ihlal etmek, (2) başkalarının gizliliğini ihlal etmek veya (3) müstehcen, şiddet içeren, nefret söylemi barındıran ya da zararlı içerik depolamak için kullanmaya yönelik her türlü girişim kesinlikle yasaktır.',
+      mc_acc_intro:
+        'Yasal muhasebe ve gider analitiği için geliştirilmiştir; resmi vergi beyanı öncesinde insan incelemesiyle birlikte kullanılmalıdır. Bu model FişAnalytics dışındaki yetkisiz üçüncü taraf sistemlere entegre edilemez. Kontrolleri aşmaya veya platformu kötüye kullanmaya yönelik her türlü girişim kesinlikle yasaktır:',
+      mc_acc_li1: 'İzinsiz veri toplamak, kazımak veya yürürlükteki yasa ve düzenlemeleri ihlal etmek.',
+      mc_acc_li2: 'Yetkisiz üçüncü taraf verileri yükleyerek başkalarının gizliliğini ihlal etmek.',
+      mc_acc_li3: 'Platformda müstehcen, şiddet içeren, nefret söylemi barındıran veya zararlı içerik depolamak.',
 
       dm_callout: 'İşte yapay zeka motorumuz',
       col_category: 'Kategori',

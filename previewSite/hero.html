@@ -74,93 +74,145 @@
           In a new milestone, our development team successfully built an initial version of the HERO (Hybrid Extraction &amp; Receipt Organizer) engine. We competed head-to-head with major cloud AI models and outperformed our main local competitor with noticeable results.
         </p>
 
+        <nav class="dm-toc" aria-label="Model Card Sections">
+          <a href="#mc-info" class="dm-toc__link" data-i18n="mc_info_title">Model Information</a>
+          <a href="#mc-data" class="dm-toc__link" data-i18n="mc_data_title">Model Data</a>
+          <a href="#mc-impl" class="dm-toc__link" data-i18n="mc_impl_title">Implementation &amp; Efficiency</a>
+          <a href="#mc-eval" class="dm-toc__link is-accent" data-i18n="mc_eval_title">Evaluation</a>
+          <a href="#mc-use" class="dm-toc__link" data-i18n="mc_use_title">Intended Usage &amp; Limitations</a>
+        </nav>
+
         <div class="dm-doc">
-          <section class="dm-doc__section">
-            <h2 class="dm-doc__h2" data-i18n="mc_info_title">Model Information</h2>
-
-            <h3 class="dm-doc__h3" data-i18n="mc_desc_k">Description</h3>
-            <p class="dm-doc__p" data-i18n="mc_desc_v">HERO is a multimodal receipt and digital invoice extraction engine designed primarily for Turkish retailers and individuals to track their expenses and payments.</p>
-
-            <h3 class="dm-doc__h3" data-i18n="mc_in_k">Inputs</h3>
-            <p class="dm-doc__p" data-i18n="mc_in_v">Payment documents (receipts and e-Fatura/e-Arşiv invoices) in <code>.jpg</code>, <code>.png</code>, and multi-page <code>.pdf</code> formats (up to 512 subword tokens per page).</p>
-
-            <h3 class="dm-doc__h3" data-i18n="mc_out_k">Outputs</h3>
-            <p class="dm-doc__p" data-i18n="mc_out_v">Structured JSON entities (<code>merchant_name</code>, <code>receipt_date</code>, <code>subtotal</code>, <code>vat_total</code>, <code>grand_total</code>, and <code>line_items</code> with KDV rates).</p>
-
-            <h3 class="dm-doc__h3" data-i18n="mc_arch_k">Architecture</h3>
-            <p class="dm-doc__p" data-i18n="mc_arch_v">HERO is a 4-stage hybrid pipeline combining OpenCV preprocessing, Spatial OCR (RapidOCR PP-OCRv5 Latin), a quantized <code>236.18 MB</code> ONNX INT8 LayoutLMv3 encoder, and a deterministic Turkish fiscal constraint solver.</p>
-          </section>
-
-          <section class="dm-doc__section">
-            <h2 class="dm-doc__h2" data-i18n="mc_data_title">Model Data</h2>
-
-            <h3 class="dm-doc__h3" data-i18n="mc_ds_k">Training Dataset</h3>
-            <p class="dm-doc__p" data-i18n="mc_ds_v">HERO was trained via domain-adaptive transfer learning and supervised sequence labeling over a diverse collection of Turkish retail receipts and e-Fatura/e-Arşiv layouts, combining publicly available MIT-licensed datasets, prepared annotated invoice data, and anonymized data from users who voluntarily joined the project in accordance with FişAnalytics’ Terms of Service, Privacy Policy, and user consent controls.</p>
-
-            <h3 class="dm-doc__h3" data-i18n="mc_proc_k">Training Data Processing</h3>
-            <p class="dm-doc__p" data-i18n="mc_proc_v">Production-matched RapidOCR word tokenization aligned to YOLO ground-truth bounding boxes.</p>
-          </section>
-
-          <section class="dm-doc__section">
-            <h2 class="dm-doc__h2" data-i18n="mc_impl_title">Implementation &amp; Efficiency</h2>
-
-            <h3 class="dm-doc__h3" data-i18n="mc_hw_k">Hardware</h3>
-            <p class="dm-doc__p" data-i18n="mc_hw_v">HERO was trained on a single NVIDIA T4 GPU and is deployed strictly on consumer CPUs with no GPU requirement.</p>
-
-            <h3 class="dm-doc__h3" data-i18n="mc_sw_k">Software</h3>
-            <p class="dm-doc__p" data-i18n="mc_sw_v">Training was performed using PyTorch and Hugging Face Transformers; production inference runs on ONNX Runtime (INT8).</p>
-          </section>
-
-          <section class="dm-doc__section">
-            <h2 class="dm-doc__h2" data-i18n="mc_eval_title">Evaluation</h2>
-
-            <h3 class="dm-doc__h3" data-i18n="mc_eval_app_k">Approach</h3>
-            <p class="dm-doc__p" data-i18n="mc_eval_app_v">We evaluated HERO across a strictly held-out benchmark of 107 real Turkish retail receipts covering total amount accuracy, KDV tax calculations, transaction dates, merchant matching, hallucination rate, and local CPU latency.</p>
-
-            <h3 class="dm-doc__h3" data-i18n="mc_eval_res_k">Benchmark Results</h3>
-            <div class="dm-table-block" data-reveal>
-              <div class="dm-hero-callout" id="dmHeroCallout" aria-hidden="true">
-                <svg class="dm-hero-callout__arrow" viewBox="0 0 64 46" width="56" height="40" fill="none">
-                  <path d="M56 6 C38 8, 22 18, 12 38" stroke="#168a43" stroke-width="1.8" stroke-linecap="round"/>
-                  <path d="M9 28 L11.5 39.5 L22 34.5" stroke="#168a43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span class="dm-hero-callout__text" data-i18n="dm_callout">That is our AI engine</span>
+          <section class="dm-doc__section" id="mc-info">
+            <div class="dm-doc__rail">
+              <span class="dm-doc__num">01</span>
+              <h2 class="dm-doc__h2" data-i18n="mc_info_title">Model Information</h2>
+            </div>
+            <div class="dm-doc__body">
+              <div class="dm-spec-item">
+                <h3 class="dm-doc__h3" data-i18n="mc_desc_k">Description</h3>
+                <p class="dm-doc__p" data-i18n="mc_desc_v">HERO is a multimodal receipt and digital invoice extraction engine designed primarily for Turkish retailers and individuals to track their expenses and payments.</p>
               </div>
-
-              <div class="dm-table-scroll">
-                <table class="dm-table dm-table--matrix">
-                  <thead>
-                    <tr>
-                      <th class="dm-th-cat" data-i18n="col_category">Category</th>
-                      <th class="dm-th-bench" data-i18n="col_benchmark">Benchmark</th>
-                      <th class="dm-th-hero">HERO</th>
-                      <th>DeepSeek-OCR 2</th>
-                      <th>Gemini 4 Hydrogen</th>
-                    </tr>
-                  </thead>
-                  <tbody id="dmScorecardBody"></tbody>
-                </table>
+              <div class="dm-spec-item">
+                <h3 class="dm-doc__h3" data-i18n="mc_in_k">Inputs</h3>
+                <p class="dm-doc__p" data-i18n="mc_in_v">Payment documents (receipts and e-Fatura/e-Arşiv invoices) in <code>.jpg</code>, <code>.png</code>, and multi-page <code>.pdf</code> formats (up to 512 subword tokens per page).</p>
               </div>
-
-              <p class="dm-footnote" data-i18n="dm_footnote">
-                *Results based on our lab experiments. Overall comparisons may vary.<br>
-                *HERO is still under development; results may be updated in the final release.<br>
-                *API calling has been used for Gemini 4 Hydrogen.
-              </p>
+              <div class="dm-spec-item">
+                <h3 class="dm-doc__h3" data-i18n="mc_out_k">Outputs</h3>
+                <p class="dm-doc__p" data-i18n="mc_out_v">Structured JSON entities (<code>merchant_name</code>, <code>receipt_date</code>, <code>subtotal</code>, <code>vat_total</code>, <code>grand_total</code>, and <code>line_items</code> with KDV rates).</p>
+              </div>
+              <div class="dm-spec-item">
+                <h3 class="dm-doc__h3" data-i18n="mc_arch_k">Architecture</h3>
+                <p class="dm-doc__p" data-i18n="mc_arch_v">HERO is a 4-stage hybrid pipeline combining OpenCV preprocessing, Spatial OCR (RapidOCR PP-OCRv5 Latin), a quantized <code>236.18 MB</code> ONNX INT8 LayoutLMv3 encoder, and a deterministic Turkish fiscal constraint solver.</p>
+              </div>
             </div>
           </section>
 
-          <section class="dm-doc__section">
-            <h2 class="dm-doc__h2" data-i18n="mc_use_title">Intended Usage &amp; Limitations</h2>
+          <section class="dm-doc__section" id="mc-data">
+            <div class="dm-doc__rail">
+              <span class="dm-doc__num">02</span>
+              <h2 class="dm-doc__h2" data-i18n="mc_data_title">Model Data</h2>
+            </div>
+            <div class="dm-doc__body">
+              <div class="dm-spec-item">
+                <h3 class="dm-doc__h3" data-i18n="mc_ds_k">Training Dataset</h3>
+                <p class="dm-doc__p" data-i18n="mc_ds_v">HERO was trained via domain-adaptive transfer learning and supervised sequence labeling over a diverse collection of Turkish retail receipts and e-Fatura/e-Arşiv layouts, combining publicly available MIT-licensed datasets, prepared annotated invoice data, and anonymized data from users who voluntarily joined the project in accordance with FişAnalytics’ Terms of Service, Privacy Policy, and user consent controls.</p>
+              </div>
+              <div class="dm-spec-item">
+                <h3 class="dm-doc__h3" data-i18n="mc_proc_k">Training Data Processing</h3>
+                <p class="dm-doc__p" data-i18n="mc_proc_v">Production-matched RapidOCR word tokenization aligned to YOLO ground-truth bounding boxes.</p>
+              </div>
+            </div>
+          </section>
 
-            <h3 class="dm-doc__h3" data-i18n="mc_ben_k">Benefit &amp; Intended Usage</h3>
-            <p class="dm-doc__p" data-i18n="mc_ben_v">HERO is our latest hybrid extraction model, excelling in structured data extraction across retail, shopping, industrial, healthcare, and institutional payment receipts. Combining spatial OCR with domain-specific training and deterministic fiscal checks, HERO automates expense documentation, KDV (1% / 8% / 10% / 18% / 20%) ledger auditing, human-in-the-loop verification, and offline/privacy-sensitive deployments for individuals and SMEs.</p>
+          <section class="dm-doc__section" id="mc-impl">
+            <div class="dm-doc__rail">
+              <span class="dm-doc__num">03</span>
+              <h2 class="dm-doc__h2" data-i18n="mc_impl_title">Implementation &amp; Efficiency</h2>
+            </div>
+            <div class="dm-doc__body">
+              <div class="dm-spec-item">
+                <h3 class="dm-doc__h3" data-i18n="mc_hw_k">Hardware</h3>
+                <p class="dm-doc__p" data-i18n="mc_hw_v">HERO was trained on a single NVIDIA T4 GPU and is deployed strictly on consumer CPUs with no GPU requirement.</p>
+              </div>
+              <div class="dm-spec-item">
+                <h3 class="dm-doc__h3" data-i18n="mc_sw_k">Software</h3>
+                <p class="dm-doc__p" data-i18n="mc_sw_v">Training was performed using PyTorch and Hugging Face Transformers; production inference runs on ONNX Runtime (INT8).</p>
+              </div>
+            </div>
+          </section>
 
-            <h3 class="dm-doc__h3" data-i18n="mc_lim_k">Known Limitations</h3>
-            <p class="dm-doc__p" data-i18n="mc_lim_v">While exhibiting a 0.0% verified hallucination rate, HERO may show lower confidence on severely faded or blurry images, leaving low-confidence fields unverified or unhighlighted for human review.</p>
+          <section class="dm-doc__section dm-doc__section--eval" id="mc-eval">
+            <div class="dm-doc__rail">
+              <span class="dm-doc__num">04</span>
+              <h2 class="dm-doc__h2" data-i18n="mc_eval_title">Evaluation</h2>
+            </div>
+            <div class="dm-doc__body">
+              <div class="dm-spec-item">
+                <h3 class="dm-doc__h3" data-i18n="mc_eval_app_k">Approach</h3>
+                <p class="dm-doc__p" data-i18n="mc_eval_app_v">We evaluated HERO across a strictly held-out benchmark of 107 real Turkish retail receipts covering total amount accuracy, KDV tax calculations, transaction dates, merchant matching, hallucination rate, and local CPU latency.</p>
+              </div>
+            </div>
 
-            <h3 class="dm-doc__h3" data-i18n="mc_acc_k">Acceptable Usage</h3>
-            <p class="dm-doc__p" data-i18n="mc_acc_v">Built for lawful bookkeeping and expense analytics; must be paired with human review before official tax filing. This model must not be integrated into unauthorized third-party systems outside FişAnalytics. Any attempt to bypass controls or use the platform to (1) harvest or scrape data without authorization or violate applicable laws, (2) compromise the privacy of others, or (3) store sexually explicit, violent, hateful, or harmful content is strictly prohibited.</p>
+            <div class="dm-eval-matrix">
+              <h3 class="dm-doc__h3 dm-eval-matrix__title" data-i18n="mc_eval_res_k">Benchmark Results</h3>
+              <div class="dm-table-block" data-reveal>
+                <div class="dm-hero-callout" id="dmHeroCallout" aria-hidden="true">
+                  <svg class="dm-hero-callout__arrow" viewBox="0 0 64 46" width="56" height="40" fill="none">
+                    <path d="M56 6 C38 8, 22 18, 12 38" stroke="#168a43" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M9 28 L11.5 39.5 L22 34.5" stroke="#168a43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="dm-hero-callout__text" data-i18n="dm_callout">That is our AI engine</span>
+                </div>
+
+                <div class="dm-table-scroll">
+                  <table class="dm-table dm-table--matrix">
+                    <thead>
+                      <tr>
+                        <th class="dm-th-cat" data-i18n="col_category">Category</th>
+                        <th class="dm-th-bench" data-i18n="col_benchmark">Benchmark</th>
+                        <th class="dm-th-hero">HERO</th>
+                        <th>DeepSeek-OCR 2</th>
+                        <th>Gemini 4 Hydrogen</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dmScorecardBody"></tbody>
+                  </table>
+                </div>
+
+                <p class="dm-footnote" data-i18n="dm_footnote">
+                  *Results based on our lab experiments. Overall comparisons may vary.<br>
+                  *HERO is still under development; results may be updated in the final release.<br>
+                  *API calling has been used for Gemini 4 Hydrogen.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="dm-doc__section" id="mc-use">
+            <div class="dm-doc__rail">
+              <span class="dm-doc__num">05</span>
+              <h2 class="dm-doc__h2" data-i18n="mc_use_title">Intended Usage &amp; Limitations</h2>
+            </div>
+            <div class="dm-doc__body">
+              <div class="dm-spec-item">
+                <h3 class="dm-doc__h3" data-i18n="mc_ben_k">Benefit &amp; Intended Usage</h3>
+                <p class="dm-doc__p" data-i18n="mc_ben_v">HERO is our latest hybrid extraction model, excelling in structured data extraction across retail, shopping, industrial, healthcare, and institutional payment receipts. Combining spatial OCR with domain-specific training and deterministic fiscal checks, HERO automates expense documentation, KDV (1% / 8% / 10% / 18% / 20%) ledger auditing, human-in-the-loop verification, and offline/privacy-sensitive deployments for individuals and SMEs.</p>
+              </div>
+              <div class="dm-spec-item">
+                <h3 class="dm-doc__h3" data-i18n="mc_lim_k">Known Limitations</h3>
+                <p class="dm-doc__p" data-i18n="mc_lim_v">While exhibiting a 0.0% verified hallucination rate, HERO may show lower confidence on severely faded or blurry images, leaving low-confidence fields unverified or unhighlighted for human review.</p>
+              </div>
+              <div class="dm-spec-item">
+                <h3 class="dm-doc__h3" data-i18n="mc_acc_k">Acceptable Usage</h3>
+                <p class="dm-doc__p" data-i18n="mc_acc_intro">Built for lawful bookkeeping and expense analytics; must be paired with human review before official tax filing. This model must not be integrated into unauthorized third-party systems outside FişAnalytics. Any attempt to bypass controls or misuse the platform is strictly prohibited, including:</p>
+                <ul class="dm-doc__list">
+                  <li data-i18n="mc_acc_li1">Harvesting or scraping data without authorization, or violating applicable laws and regulations.</li>
+                  <li data-i18n="mc_acc_li2">Compromising the privacy of others through unauthorized third-party data submission.</li>
+                  <li data-i18n="mc_acc_li3">Storing sexually explicit, violent, hateful, or harmful content on the platform.</li>
+                </ul>
+              </div>
+            </div>
           </section>
         </div>
       </div>
