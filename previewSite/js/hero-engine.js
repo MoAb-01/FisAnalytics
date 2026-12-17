@@ -45,7 +45,7 @@
       mc_proc_k: 'Training Data Processing',
       mc_proc_v: 'Production-matched RapidOCR word tokenization aligned to YOLO ground-truth boxes.',
 
-      mc_impl_title: 'Implementation &amp; Efficiency',
+      mc_impl_title: 'Implementation',
       mc_hw_k: 'Hardware',
       mc_hw_v: 'HERO was trained on a single NVIDIA T4 GPU and deployed strictly on consumer <strong>CPUs</strong> with no GPU requirement.',
       mc_sw_k: 'Software',
@@ -111,7 +111,7 @@
       mc_proc_k: 'Eğitim Verisi İşleme',
       mc_proc_v: 'YOLO referans kutularıyla hizalanmış, üretimle eşleşen RapidOCR kelime belirteçlemesi.',
 
-      mc_impl_title: 'Uygulama ve Verimlilik',
+      mc_impl_title: 'Uygulama',
       mc_hw_k: 'Donanım',
       mc_hw_v: 'HERO tek bir NVIDIA T4 GPU üzerinde eğitilmiştir ve yalnızca standart <strong>CPU</strong>’lar üzerinde GPU gerektirmeden çalışır.',
       mc_sw_k: 'Yazılım',
