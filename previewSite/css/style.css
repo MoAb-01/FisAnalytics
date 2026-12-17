@@ -2663,7 +2663,7 @@ button {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 32px;
   padding-bottom: 34px;
