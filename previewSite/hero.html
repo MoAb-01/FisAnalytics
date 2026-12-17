@@ -91,19 +91,19 @@
             <div class="dm-doc__body">
               <div class="dm-spec-item">
                 <h3 class="dm-doc__h3" data-i18n="mc_desc_k">Description</h3>
-                <p class="dm-doc__p" data-i18n="mc_desc_v">HERO is a multimodal receipt and digital invoice extraction engine designed primarily for Turkish retailers and individuals to track their expenses and payments.</p>
+                <p class="dm-doc__p" data-i18n="mc_desc_v">HERO is a multimodal receipt &amp; digital extraction engine designed primarily for Turkish retailers and individuals to track their payments.</p>
               </div>
               <div class="dm-spec-item">
                 <h3 class="dm-doc__h3" data-i18n="mc_in_k">Inputs</h3>
-                <p class="dm-doc__p" data-i18n="mc_in_v">Payment documents (receipts and e-Fatura/e-Arşiv invoices) in <code>.jpg</code>, <code>.png</code>, and multi-page <code>.pdf</code> formats (up to 512 subword tokens per page).</p>
+                <p class="dm-doc__p" data-i18n="mc_in_v">Payments (e.g., receipt and invoice images) in multiple formats (<code>.jpg</code>, <code>.png</code>, <code>.pdf</code>, up to 512 subword tokens).</p>
               </div>
               <div class="dm-spec-item">
                 <h3 class="dm-doc__h3" data-i18n="mc_out_k">Outputs</h3>
-                <p class="dm-doc__p" data-i18n="mc_out_v">Structured JSON entities (<code>merchant_name</code>, <code>receipt_date</code>, <code>subtotal</code>, <code>vat_total</code>, <code>grand_total</code>, and <code>line_items</code> with KDV rates).</p>
+                <p class="dm-doc__p" data-i18n="mc_out_v">Structured JSON entities (<code>merchant_name</code>, <code>receipt_date</code>, <code>subtotal</code>, <code>vat_total</code>, <code>grand_total</code>, <code>line_items</code> with KDV rates).</p>
               </div>
               <div class="dm-spec-item">
                 <h3 class="dm-doc__h3" data-i18n="mc_arch_k">Architecture</h3>
-                <p class="dm-doc__p" data-i18n="mc_arch_v">HERO is a 4-stage hybrid pipeline combining OpenCV preprocessing, Spatial OCR (RapidOCR PP-OCRv5 Latin), a quantized <code>236.18 MB</code> ONNX INT8 LayoutLMv3 encoder, and a deterministic Turkish fiscal constraint solver.</p>
+                <p class="dm-doc__p" data-i18n="mc_arch_v">HERO is a 4-stage hybrid pipeline processed via OpenCV, Spatial OCR, and a quantized <code>236.18 MB</code> ONNX INT8 LayoutLMv3 encoder.</p>
               </div>
             </div>
           </section>
@@ -116,11 +116,12 @@
             <div class="dm-doc__body">
               <div class="dm-spec-item">
                 <h3 class="dm-doc__h3" data-i18n="mc_ds_k">Training Dataset</h3>
-                <p class="dm-doc__p" data-i18n="mc_ds_v">HERO was trained via domain-adaptive transfer learning and supervised sequence labeling over a diverse collection of Turkish retail receipts and e-Fatura/e-Arşiv layouts, combining publicly available MIT-licensed datasets, prepared annotated invoice data, and anonymized data from users who voluntarily joined the project in accordance with FişAnalytics’ Terms of Service, Privacy Policy, and user consent controls.</p>
+                <p class="dm-doc__p" data-i18n="mc_ds_v1">The pre-training dataset was a large-scale, diverse collection of data encompassing a wide range of receipts, e-Fatura, and digital payments, including publicly available web documents, PDF files, and images. HERO was adapted using domain-adaptive transfer learning techniques.</p>
+                <p class="dm-doc__p dm-doc__p--mt" data-i18n="mc_ds_v2">The training dataset also includes publicly available downloadable datasets, prepared annotated datasets, and user data collected from users who voluntarily joined the project in accordance with FişAnalytics’ relevant Terms of Service, Privacy Policy, service-specific policies, and user controls.</p>
               </div>
               <div class="dm-spec-item">
                 <h3 class="dm-doc__h3" data-i18n="mc_proc_k">Training Data Processing</h3>
-                <p class="dm-doc__p" data-i18n="mc_proc_v">Production-matched RapidOCR word tokenization aligned to YOLO ground-truth bounding boxes.</p>
+                <p class="dm-doc__p" data-i18n="mc_proc_v">Production-matched RapidOCR word tokenization aligned to YOLO ground-truth boxes.</p>
               </div>
             </div>
           </section>
@@ -133,11 +134,11 @@
             <div class="dm-doc__body">
               <div class="dm-spec-item">
                 <h3 class="dm-doc__h3" data-i18n="mc_hw_k">Hardware</h3>
-                <p class="dm-doc__p" data-i18n="mc_hw_v">HERO was trained on a single NVIDIA T4 GPU and is deployed strictly on consumer CPUs with no GPU requirement.</p>
+                <p class="dm-doc__p" data-i18n="mc_hw_v">HERO was trained on a single NVIDIA T4 GPU and deployed strictly on consumer <strong>CPUs</strong> with no GPU requirement.</p>
               </div>
               <div class="dm-spec-item">
                 <h3 class="dm-doc__h3" data-i18n="mc_sw_k">Software</h3>
-                <p class="dm-doc__p" data-i18n="mc_sw_v">Training was performed using PyTorch and Hugging Face Transformers; production inference runs on ONNX Runtime (INT8).</p>
+                <p class="dm-doc__p" data-i18n="mc_sw_v">Training was done using PyTorch &amp; Hugging Face.</p>
               </div>
             </div>
           </section>
@@ -147,15 +148,7 @@
               <span class="dm-doc__num">04</span>
               <h2 class="dm-doc__h2" data-i18n="mc_eval_title">Evaluation</h2>
             </div>
-            <div class="dm-doc__body">
-              <div class="dm-spec-item">
-                <h3 class="dm-doc__h3" data-i18n="mc_eval_app_k">Approach</h3>
-                <p class="dm-doc__p" data-i18n="mc_eval_app_v">We evaluated HERO across a strictly held-out benchmark of 107 real Turkish retail receipts covering total amount accuracy, KDV tax calculations, transaction dates, merchant matching, hallucination rate, and local CPU latency.</p>
-              </div>
-            </div>
-
             <div class="dm-eval-matrix">
-              <h3 class="dm-doc__h3 dm-eval-matrix__title" data-i18n="mc_eval_res_k">Benchmark Results</h3>
               <div class="dm-table-block" data-reveal>
                 <div class="dm-hero-callout" id="dmHeroCallout" aria-hidden="true">
                   <svg class="dm-hero-callout__arrow" viewBox="0 0 64 46" width="56" height="40" fill="none">
@@ -197,19 +190,20 @@
             <div class="dm-doc__body">
               <div class="dm-spec-item">
                 <h3 class="dm-doc__h3" data-i18n="mc_ben_k">Benefit &amp; Intended Usage</h3>
-                <p class="dm-doc__p" data-i18n="mc_ben_v">HERO is our latest hybrid extraction model, excelling in structured data extraction across retail, shopping, industrial, healthcare, and institutional payment receipts. Combining spatial OCR with domain-specific training and deterministic fiscal checks, HERO automates expense documentation, KDV (1% / 8% / 10% / 18% / 20%) ledger auditing, human-in-the-loop verification, and offline/privacy-sensitive deployments for individuals and SMEs.</p>
+                <p class="dm-doc__p" data-i18n="mc_ben_v1">HERO is our latest hybrid model, excelling in data extraction of receipt papers with high accuracy across shopping, industrial, hospital, and defense-related payment receipts. HERO combines specialized OCR tools with domain training techniques to automate documenting and analyzing expenses.</p>
+                <p class="dm-doc__p dm-doc__p--mt" data-i18n="mc_ben_v2">Personal and SME expense tracking, KDV (1% / 8% / 10% / 18% / 20%) ledger auditing, human-in-the-loop receipt verification, and offline/privacy-sensitive deployments.</p>
               </div>
               <div class="dm-spec-item">
                 <h3 class="dm-doc__h3" data-i18n="mc_lim_k">Known Limitations</h3>
-                <p class="dm-doc__p" data-i18n="mc_lim_v">While exhibiting a 0.0% verified hallucination rate, HERO may show lower confidence on severely faded or blurry images, leaving low-confidence fields unverified or unhighlighted for human review.</p>
+                <p class="dm-doc__p" data-i18n="mc_lim_v">While it showed a 0.0% hallucination rate, HERO may exhibit confusion on unclear pictures, resulting in lower confidence scores that leave some areas unhighlighted.</p>
               </div>
               <div class="dm-spec-item">
                 <h3 class="dm-doc__h3" data-i18n="mc_acc_k">Acceptable Usage</h3>
-                <p class="dm-doc__p" data-i18n="mc_acc_intro">Built for lawful bookkeeping and expense analytics; must be paired with human review before official tax filing. This model must not be integrated into unauthorized third-party systems outside FişAnalytics. Any attempt to bypass controls or misuse the platform is strictly prohibited, including:</p>
+                <p class="dm-doc__p" data-i18n="mc_acc_intro">Built for lawful bookkeeping and expense analytics; must be paired with human review before official tax filing. Additionally, this model shall not be integrated into other systems unrelated to FişAnalytics. Any attempt to work around controls or use the platform for the following is a clear violation of our policy and is prohibited:</p>
                 <ul class="dm-doc__list">
-                  <li data-i18n="mc_acc_li1">Harvesting or scraping data without authorization, or violating applicable laws and regulations.</li>
-                  <li data-i18n="mc_acc_li2">Compromising the privacy of others through unauthorized third-party data submission.</li>
-                  <li data-i18n="mc_acc_li3">Storing sexually explicit, violent, hateful, or harmful content on the platform.</li>
+                  <li data-i18n="mc_acc_li1">Stealing or farming data without authorization, or otherwise violating applicable laws or regulations.</li>
+                  <li data-i18n="mc_acc_li2">Compromising the privacy of others when submitting data to our system.</li>
+                  <li data-i18n="mc_acc_li3">Working around controls to store sexually explicit, violent, hateful, or harmful content inside the platform.</li>
                 </ul>
               </div>
             </div>
