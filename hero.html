@@ -73,6 +73,79 @@
         <p class="dm-intro-copy" data-i18n="dm_intro_p1">
           In a new milestone, our development team successfully built an initial version of the HERO (Hybrid Extraction &amp; Receipt Organizer) engine. We competed head-to-head with major cloud AI models and outperformed our main local competitor with noticeable results.
         </p>
+
+        <section class="dm-model-card" aria-label="HERO Model Card">
+          <div class="dm-card-grid">
+            <article class="dm-card-group">
+              <h2 class="dm-card-group__title" data-i18n="mc_info_title">1. Model Information</h2>
+              <dl class="dm-card-list">
+                <div class="dm-card-row">
+                  <dt data-i18n="mc_desc_k">Description</dt>
+                  <dd data-i18n="mc_desc_v">HERO is a multimodal receipt and digital invoice extraction engine designed primarily for Turkish retailers and individuals to track their expenses and payments.</dd>
+                </div>
+                <div class="dm-card-row">
+                  <dt data-i18n="mc_in_k">Inputs</dt>
+                  <dd data-i18n="mc_in_v">Payment documents (receipts and e-Fatura/e-Arşiv invoices) in <code>.jpg</code>, <code>.png</code>, and multi-page <code>.pdf</code> formats (up to 512 subword tokens per page).</dd>
+                </div>
+                <div class="dm-card-row">
+                  <dt data-i18n="mc_out_k">Outputs</dt>
+                  <dd data-i18n="mc_out_v">Structured JSON entities (<code>merchant_name</code>, <code>receipt_date</code>, <code>subtotal</code>, <code>vat_total</code>, <code>grand_total</code>, and <code>line_items</code> with KDV rates).</dd>
+                </div>
+                <div class="dm-card-row">
+                  <dt data-i18n="mc_arch_k">Architecture</dt>
+                  <dd data-i18n="mc_arch_v">HERO is a 4-stage hybrid pipeline combining OpenCV preprocessing, Spatial OCR (RapidOCR PP-OCRv5 Latin), a quantized <code>236.18 MB</code> ONNX INT8 LayoutLMv3 encoder, and a deterministic Turkish fiscal constraint solver.</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="dm-card-group">
+              <h2 class="dm-card-group__title" data-i18n="mc_data_title">2. Model Data</h2>
+              <dl class="dm-card-list">
+                <div class="dm-card-row">
+                  <dt data-i18n="mc_ds_k">Training Dataset</dt>
+                  <dd data-i18n="mc_ds_v">HERO was trained via domain-adaptive transfer learning and supervised sequence labeling over a diverse collection of Turkish retail receipts and e-Fatura/e-Arşiv layouts, combining publicly available MIT-licensed datasets, prepared annotated invoice data, and anonymized data from users who voluntarily joined the project in accordance with FişAnalytics’ Terms of Service, Privacy Policy, and user consent controls.</dd>
+                </div>
+                <div class="dm-card-row">
+                  <dt data-i18n="mc_proc_k">Training Data Processing</dt>
+                  <dd data-i18n="mc_proc_v">Production-matched RapidOCR word tokenization aligned to YOLO ground-truth bounding boxes.</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="dm-card-group">
+              <h2 class="dm-card-group__title" data-i18n="mc_impl_title">3. Implementation &amp; Efficiency</h2>
+              <dl class="dm-card-list">
+                <div class="dm-card-row">
+                  <dt data-i18n="mc_hw_k">Hardware</dt>
+                  <dd data-i18n="mc_hw_v">HERO was trained on a single NVIDIA T4 GPU and is deployed strictly on consumer CPUs with no GPU requirement.</dd>
+                </div>
+                <div class="dm-card-row">
+                  <dt data-i18n="mc_sw_k">Software</dt>
+                  <dd data-i18n="mc_sw_v">Training was performed using PyTorch and Hugging Face Transformers; production inference runs on ONNX Runtime (INT8).</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="dm-card-group">
+              <h2 class="dm-card-group__title" data-i18n="mc_use_title">4. Intended Usage &amp; Limitations</h2>
+              <dl class="dm-card-list">
+                <div class="dm-card-row">
+                  <dt data-i18n="mc_ben_k">Benefit &amp; Intended Usage</dt>
+                  <dd data-i18n="mc_ben_v">HERO is our latest hybrid extraction model, excelling in structured data extraction across retail, shopping, industrial, healthcare, and institutional payment receipts. Combining spatial OCR with domain-specific training and deterministic fiscal checks, HERO automates expense documentation, KDV (1% / 8% / 10% / 18% / 20%) ledger auditing, human-in-the-loop verification, and offline/privacy-sensitive deployments for individuals and SMEs.</dd>
+                </div>
+                <div class="dm-card-row">
+                  <dt data-i18n="mc_lim_k">Known Limitations</dt>
+                  <dd data-i18n="mc_lim_v">While exhibiting a 0.0% verified hallucination rate, HERO may show lower confidence on severely faded or blurry images, leaving low-confidence fields unverified or unhighlighted for human review.</dd>
+                </div>
+                <div class="dm-card-row">
+                  <dt data-i18n="mc_acc_k">Acceptable Usage</dt>
+                  <dd data-i18n="mc_acc_v">Built for lawful bookkeeping and expense analytics; must be paired with human review before official tax filing. This model must not be integrated into unauthorized third-party systems outside FişAnalytics. Any attempt to bypass controls or use the platform to (1) harvest or scrape data without authorization or violate applicable laws, (2) compromise the privacy of others, or (3) store sexually explicit, violent, hateful, or harmful content is strictly prohibited.</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </section>
+
         <p class="dm-intro-sub" data-i18n="dm_intro_p2">
           Check the benchmark results in the table below:
         </p>

@@ -4544,6 +4544,83 @@ body:not(.is-loading) .hero-bg__video {
   color: var(--ink-primary);
 }
 
+/* HERO Model Card */
+.dm-model-card {
+  margin: 24px 0 30px;
+}
+
+.dm-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dm-card-group {
+  background: #f9fbfa;
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--green-600);
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+
+.dm-card-group__title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: -0.015em;
+}
+
+.dm-card-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dm-card-row {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 10px;
+}
+
+.dm-card-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.dm-card-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--green-700);
+  margin-bottom: 4px;
+}
+
+.dm-card-row dd {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.dm-card-row dd code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: rgba(22, 138, 67, 0.08);
+  color: var(--ink-primary);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+@media (max-width: 860px) {
+  .dm-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* 4-Column Architectural Spec Strip */
 .dm-meta-rail {
   position: relative;
