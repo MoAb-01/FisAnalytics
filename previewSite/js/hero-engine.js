@@ -57,8 +57,6 @@
       mc_ben_k: 'Benefit &amp; Intended Usage',
       mc_ben_v1:
         'HERO is our latest hybrid model, excelling in data extraction of receipt papers with high accuracy across shopping, industrial, hospital, and defense-related payment receipts. HERO combines specialized OCR tools with domain training techniques to automate documenting and analyzing expenses.',
-      mc_ben_v2:
-        'Personal and SME expense tracking, KDV (1% / 8% / 10% / 18% / 20%) ledger auditing, human-in-the-loop receipt verification, and offline/privacy-sensitive deployments.',
       mc_lim_k: 'Known Limitations',
       mc_lim_v:
         'While it showed a 0.0% hallucination rate, HERO may exhibit confusion on unclear pictures, resulting in lower confidence scores that leave some areas unhighlighted.',
@@ -128,8 +126,6 @@
       mc_ben_k: 'Fayda ve Amaçlanan Kullanım',
       mc_ben_v1:
         'HERO; alışveriş, sanayi, hastane ve savunma alanındaki ödeme fişlerinde yüksek doğrulukla veri çıkarımı yapan en güncel hibrit modelimizdir. Harcamaları belgeleme ve analiz etme sürecini otomatikleştirmek için özel OCR araçlarını alana özgü eğitim teknikleriyle birleştirir.',
-      mc_ben_v2:
-        'Bireysel ve KOBİ gider takibi, KDV (%1 / %8 / %10 / %18 / %20) defter denetimi, insan onaylı fiş doğrulama ve çevrimdışı/gizlilik odaklı kurulumlar.',
       mc_lim_k: 'Bilinen Sınırlamalar',
       mc_lim_v:
         '%0,0 halüsinasyon oranı göstermesine rağmen HERO, net olmayan görüntülerde karışıklık yaşayabilir; bu da düşük güven skoruna yol açarak bazı alanların vurgulanmadan kalmasına neden olabilir.',
