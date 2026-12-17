@@ -4567,15 +4567,9 @@ body:not(.is-loading) .hero-bg__video {
 }
 
 .dm-toc__link:hover {
-  border-color: var(--green-600);
-  color: var(--green-700);
-  background: rgba(22, 138, 67, 0.05);
-}
-
-.dm-toc__link.is-accent {
-  border-color: rgba(22, 138, 67, 0.35);
-  background: rgba(22, 138, 67, 0.08);
-  color: var(--green-700);
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+  background: var(--bg-canvas);
 }
 
 .dm-doc {
@@ -4657,8 +4651,8 @@ body:not(.is-loading) .hero-bg__video {
 .dm-doc__p code {
   font-family: var(--font-mono);
   font-size: 0.84em;
-  background: rgba(22, 138, 67, 0.08);
-  border: 1px solid rgba(22, 138, 67, 0.16);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
   color: var(--ink-primary);
   padding: 1px 6px;
   border-radius: 5px;
