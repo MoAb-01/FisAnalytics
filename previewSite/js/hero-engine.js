@@ -25,49 +25,49 @@
       mc_info_title: 'Model Information',
       mc_desc_k: 'Description',
       mc_desc_v:
-        'HERO is a multimodal receipt and digital invoice extraction engine designed primarily for Turkish retailers and individuals to track their expenses and payments.',
+        'HERO is a multimodal receipt &amp; digital extraction engine designed primarily for Turkish retailers and individuals to track their payments.',
       mc_in_k: 'Inputs',
       mc_in_v:
-        'Payment documents (receipts and e-Fatura/e-Arşiv invoices) in <code>.jpg</code>, <code>.png</code>, and multi-page <code>.pdf</code> formats (up to 512 subword tokens per page).',
+        'Payments (e.g., receipt and invoice images) in multiple formats (<code>.jpg</code>, <code>.png</code>, <code>.pdf</code>, up to 512 subword tokens).',
       mc_out_k: 'Outputs',
       mc_out_v:
-        'Structured JSON entities (<code>merchant_name</code>, <code>receipt_date</code>, <code>subtotal</code>, <code>vat_total</code>, <code>grand_total</code>, and <code>line_items</code> with KDV rates).',
+        'Structured JSON entities (<code>merchant_name</code>, <code>receipt_date</code>, <code>subtotal</code>, <code>vat_total</code>, <code>grand_total</code>, <code>line_items</code> with KDV rates).',
       mc_arch_k: 'Architecture',
       mc_arch_v:
-        'HERO is a 4-stage hybrid pipeline combining OpenCV preprocessing, Spatial OCR (RapidOCR PP-OCRv5 Latin), a quantized <code>236.18 MB</code> ONNX INT8 LayoutLMv3 encoder, and a deterministic Turkish fiscal constraint solver.',
+        'HERO is a 4-stage hybrid pipeline processed via OpenCV, Spatial OCR, and a quantized <code>236.18 MB</code> ONNX INT8 LayoutLMv3 encoder.',
 
       mc_data_title: 'Model Data',
       mc_ds_k: 'Training Dataset',
-      mc_ds_v:
-        'HERO was trained via domain-adaptive transfer learning and supervised sequence labeling over a diverse collection of Turkish retail receipts and e-Fatura/e-Arşiv layouts, combining publicly available MIT-licensed datasets, prepared annotated invoice data, and anonymized data from users who voluntarily joined the project in accordance with FişAnalytics’ Terms of Service, Privacy Policy, and user consent controls.',
+      mc_ds_v1:
+        'The pre-training dataset was a large-scale, diverse collection of data encompassing a wide range of receipts, e-Fatura, and digital payments, including publicly available web documents, PDF files, and images. HERO was adapted using domain-adaptive transfer learning techniques.',
+      mc_ds_v2:
+        'The training dataset also includes publicly available downloadable datasets, prepared annotated datasets, and user data collected from users who voluntarily joined the project in accordance with FişAnalytics’ relevant Terms of Service, Privacy Policy, service-specific policies, and user controls.',
       mc_proc_k: 'Training Data Processing',
-      mc_proc_v: 'Production-matched RapidOCR word tokenization aligned to YOLO ground-truth bounding boxes.',
+      mc_proc_v: 'Production-matched RapidOCR word tokenization aligned to YOLO ground-truth boxes.',
 
       mc_impl_title: 'Implementation &amp; Efficiency',
       mc_hw_k: 'Hardware',
-      mc_hw_v: 'HERO was trained on a single NVIDIA T4 GPU and is deployed strictly on consumer CPUs with no GPU requirement.',
+      mc_hw_v: 'HERO was trained on a single NVIDIA T4 GPU and deployed strictly on consumer <strong>CPUs</strong> with no GPU requirement.',
       mc_sw_k: 'Software',
-      mc_sw_v: 'Training was performed using PyTorch and Hugging Face Transformers; production inference runs on ONNX Runtime (INT8).',
+      mc_sw_v: 'Training was done using PyTorch &amp; Hugging Face.',
 
       mc_eval_title: 'Evaluation',
-      mc_eval_app_k: 'Approach',
-      mc_eval_app_v:
-        'We evaluated HERO across a strictly held-out benchmark of 107 real Turkish retail receipts covering total amount accuracy, KDV tax calculations, transaction dates, merchant matching, hallucination rate, and local CPU latency.',
-      mc_eval_res_k: 'Benchmark Results',
 
       mc_use_title: 'Intended Usage &amp; Limitations',
       mc_ben_k: 'Benefit &amp; Intended Usage',
-      mc_ben_v:
-        'HERO is our latest hybrid extraction model, excelling in structured data extraction across retail, shopping, industrial, healthcare, and institutional payment receipts. Combining spatial OCR with domain-specific training and deterministic fiscal checks, HERO automates expense documentation, KDV (1% / 8% / 10% / 18% / 20%) ledger auditing, human-in-the-loop verification, and offline/privacy-sensitive deployments for individuals and SMEs.',
+      mc_ben_v1:
+        'HERO is our latest hybrid model, excelling in data extraction of receipt papers with high accuracy across shopping, industrial, hospital, and defense-related payment receipts. HERO combines specialized OCR tools with domain training techniques to automate documenting and analyzing expenses.',
+      mc_ben_v2:
+        'Personal and SME expense tracking, KDV (1% / 8% / 10% / 18% / 20%) ledger auditing, human-in-the-loop receipt verification, and offline/privacy-sensitive deployments.',
       mc_lim_k: 'Known Limitations',
       mc_lim_v:
-        'While exhibiting a 0.0% verified hallucination rate, HERO may show lower confidence on severely faded or blurry images, leaving low-confidence fields unverified or unhighlighted for human review.',
+        'While it showed a 0.0% hallucination rate, HERO may exhibit confusion on unclear pictures, resulting in lower confidence scores that leave some areas unhighlighted.',
       mc_acc_k: 'Acceptable Usage',
       mc_acc_intro:
-        'Built for lawful bookkeeping and expense analytics; must be paired with human review before official tax filing. This model must not be integrated into unauthorized third-party systems outside FişAnalytics. Any attempt to bypass controls or misuse the platform is strictly prohibited, including:',
-      mc_acc_li1: 'Harvesting or scraping data without authorization, or violating applicable laws and regulations.',
-      mc_acc_li2: 'Compromising the privacy of others through unauthorized third-party data submission.',
-      mc_acc_li3: 'Storing sexually explicit, violent, hateful, or harmful content on the platform.',
+        'Built for lawful bookkeeping and expense analytics; must be paired with human review before official tax filing. Additionally, this model shall not be integrated into other systems unrelated to FişAnalytics. Any attempt to work around controls or use the platform for the following is a clear violation of our policy and is prohibited:',
+      mc_acc_li1: 'Stealing or farming data without authorization, or otherwise violating applicable laws or regulations.',
+      mc_acc_li2: 'Compromising the privacy of others when submitting data to our system.',
+      mc_acc_li3: 'Working around controls to store sexually explicit, violent, hateful, or harmful content inside the platform.',
 
       dm_callout: 'That is our AI engine',
       col_category: 'Category',
@@ -96,49 +96,49 @@
       mc_info_title: 'Model Bilgileri',
       mc_desc_k: 'Açıklama',
       mc_desc_v:
-        'HERO, başta Türkiye’deki perakendeciler ve bireysel kullanıcıların harcama ve ödemelerini takip etmesi için tasarlanmış çok modlu bir fiş ve dijital fatura çıkarım motorudur.',
+        'HERO, başta Türkiye’deki perakendeciler ve bireysel kullanıcıların ödemelerini takip etmesi için tasarlanmış çok modlu bir fiş ve dijital belge çıkarım motorudur.',
       mc_in_k: 'Girdiler',
       mc_in_v:
-        '<code>.jpg</code>, <code>.png</code> ve çok sayfalı <code>.pdf</code> formatlarındaki ödeme belgeleri (sayfa başına en fazla 512 alt kelime belirteci).',
+        'Birden fazla formatta (<code>.jpg</code>, <code>.png</code>, <code>.pdf</code>, en fazla 512 alt kelime belirteci) ödeme belgeleri (ör. fiş ve fatura görüntüleri).',
       mc_out_k: 'Çıktılar',
       mc_out_v:
         'Yapılandırılmış JSON varlıkları (<code>merchant_name</code>, <code>receipt_date</code>, <code>subtotal</code>, <code>vat_total</code>, <code>grand_total</code> ve KDV oranlı <code>line_items</code>).',
       mc_arch_k: 'Mimari',
       mc_arch_v:
-        'HERO; OpenCV ön işleme, Uzamsal OCR (RapidOCR PP-OCRv5 Latin), nicemlenmiş <code>236.18 MB</code> ONNX INT8 LayoutLMv3 kodlayıcı ve deterministik Türkçe mali kısıt çözücüyü birleştiren 4 aşamalı hibrit bir hattır.',
+        'HERO; OpenCV, Uzamsal OCR ve nicemlenmiş <code>236.18 MB</code> ONNX INT8 LayoutLMv3 kodlayıcı üzerinden işlenen 4 aşamalı hibrit bir hattır.',
 
       mc_data_title: 'Model Verileri',
       mc_ds_k: 'Eğitim Veri Seti',
-      mc_ds_v:
-        'HERO; kamuya açık MIT lisanslı veri setlerini, hazırlanmış etiketli fatura verilerini ve FişAnalytics Hizmet Şartları, Gizlilik Politikası ile kullanıcı onay kontrolleri kapsamında projeye gönüllü katılan kullanıcılardan elde edilen anonimleştirilmiş verileri bir araya getirerek alana uyarlanmış transfer öğrenmesi ve denetimli dizi etiketleme teknikleriyle eğitilmiştir.',
+      mc_ds_v1:
+        'Ön eğitim veri seti; kamuya açık web belgeleri, PDF dosyaları ve görseller dahil olmak üzere geniş bir fiş, e-Fatura ve dijital ödeme yelpazesini kapsayan çeşitli bir veri koleksiyonundan oluşur. HERO, alana uyarlanmış transfer öğrenmesi teknikleriyle uyarlanmıştır.',
+      mc_ds_v2:
+        'Eğitim veri seti ayrıca kamuya açık indirilebilir veri setlerini, hazırlanmış etiketli veri setlerini ve FişAnalytics’in ilgili Hizmet Şartları, Gizlilik Politikası, hizmete özel politikaları ve kullanıcı kontrolleri doğrultusunda projeye gönüllü katılan kullanıcılardan toplanan verileri içerir.',
       mc_proc_k: 'Eğitim Verisi İşleme',
-      mc_proc_v: 'YOLO gerçek referans kutularıyla hizalanmış, üretim ortamıyla birebir eşleşen RapidOCR kelime belirteçlemesi.',
+      mc_proc_v: 'YOLO referans kutularıyla hizalanmış, üretimle eşleşen RapidOCR kelime belirteçlemesi.',
 
       mc_impl_title: 'Uygulama ve Verimlilik',
       mc_hw_k: 'Donanım',
-      mc_hw_v: 'HERO tek bir NVIDIA T4 GPU üzerinde eğitilmiştir ve yalnızca standart CPU’lar üzerinde GPU gerektirmeden çalışır.',
+      mc_hw_v: 'HERO tek bir NVIDIA T4 GPU üzerinde eğitilmiştir ve yalnızca standart <strong>CPU</strong>’lar üzerinde GPU gerektirmeden çalışır.',
       mc_sw_k: 'Yazılım',
-      mc_sw_v: 'Eğitim PyTorch ve Hugging Face Transformers ile gerçekleştirilmiş; üretim çıkarımı ONNX Runtime (INT8) üzerinde çalıştırılmıştır.',
+      mc_sw_v: 'Eğitim PyTorch ve Hugging Face kullanılarak gerçekleştirilmiştir.',
 
       mc_eval_title: 'Değerlendirme',
-      mc_eval_app_k: 'Yaklaşım',
-      mc_eval_app_v:
-        'HERO’yu; toplam tutar doğruluğu, KDV hesaplamaları, işlem tarihleri, satıcı eşleşmesi, halüsinasyon oranı ve yerel CPU gecikmesini kapsayan 107 gerçek Türkçe perakende fişinden oluşan ayrılmış test seti üzerinde değerlendirdik.',
-      mc_eval_res_k: 'Kıyaslama Sonuçları',
 
       mc_use_title: 'Kullanım Amacı ve Sınırlamalar',
       mc_ben_k: 'Fayda ve Amaçlanan Kullanım',
-      mc_ben_v:
-        'HERO; alışveriş, sanayi, sağlık ve kurumsal ödeme fişlerinde yüksek doğrulukla veri çıkarımı yapan en güncel hibrit modelimizdir. Uzamsal OCR’ı alana özgü eğitim ve deterministik mali kontrollerle birleştirerek bireyler ve KOBİ’ler için gider belgelemeyi, KDV (%1 / %8 / %10 / %18 / %20) denetimini, insan onaylı doğrulamayı ve çevrimdışı/gizlilik odaklı kurulumları otomatikleştirir.',
+      mc_ben_v1:
+        'HERO; alışveriş, sanayi, hastane ve savunma alanındaki ödeme fişlerinde yüksek doğrulukla veri çıkarımı yapan en güncel hibrit modelimizdir. Harcamaları belgeleme ve analiz etme sürecini otomatikleştirmek için özel OCR araçlarını alana özgü eğitim teknikleriyle birleştirir.',
+      mc_ben_v2:
+        'Bireysel ve KOBİ gider takibi, KDV (%1 / %8 / %10 / %18 / %20) defter denetimi, insan onaylı fiş doğrulama ve çevrimdışı/gizlilik odaklı kurulumlar.',
       mc_lim_k: 'Bilinen Sınırlamalar',
       mc_lim_v:
-        'Doğrulanmış %0,0 halüsinasyon oranına sahip olmasına rağmen, aşırı silik veya bulanık görsellerde güven skoru düşebilir ve düşük güvenli alanlar insan incelemesi için vurgulanmadan bırakılabilir.',
+        '%0,0 halüsinasyon oranı göstermesine rağmen HERO, net olmayan görüntülerde karışıklık yaşayabilir; bu da düşük güven skoruna yol açarak bazı alanların vurgulanmadan kalmasına neden olabilir.',
       mc_acc_k: 'Kabul Edilebilir Kullanım',
       mc_acc_intro:
-        'Yasal muhasebe ve gider analitiği için geliştirilmiştir; resmi vergi beyanı öncesinde insan incelemesiyle birlikte kullanılmalıdır. Bu model FişAnalytics dışındaki yetkisiz üçüncü taraf sistemlere entegre edilemez. Kontrolleri aşmaya veya platformu kötüye kullanmaya yönelik her türlü girişim kesinlikle yasaktır:',
-      mc_acc_li1: 'İzinsiz veri toplamak, kazımak veya yürürlükteki yasa ve düzenlemeleri ihlal etmek.',
-      mc_acc_li2: 'Yetkisiz üçüncü taraf verileri yükleyerek başkalarının gizliliğini ihlal etmek.',
-      mc_acc_li3: 'Platformda müstehcen, şiddet içeren, nefret söylemi barındıran veya zararlı içerik depolamak.',
+        'Yasal muhasebe ve gider analitiği için geliştirilmiştir; resmi vergi beyanı öncesinde insan incelemesiyle birlikte kullanılmalıdır. Ayrıca bu model FişAnalytics ile ilgisiz başka sistemlere entegre edilemez. Kontrolleri aşmaya veya platformu aşağıdaki amaçlarla kullanmaya yönelik her türlü girişim politikamızın açık ihlalidir ve yasaktır:',
+      mc_acc_li1: 'İzinsiz veri çalmak veya toplamak ya da yürürlükteki yasa ve düzenlemeleri ihlal etmek.',
+      mc_acc_li2: 'Sistemimize veri yüklerken başkalarının gizliliğini ihlal etmek.',
+      mc_acc_li3: 'Kontrolleri aşarak platformda müstehcen, şiddet içeren, nefret söylemi barındıran veya zararlı içerik depolamak.',
 
       dm_callout: 'İşte yapay zeka motorumuz',
       col_category: 'Kategori',
