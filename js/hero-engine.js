@@ -28,13 +28,13 @@
         'HERO is a multimodal receipt &amp; digital extraction engine designed primarily for Turkish retailers and individuals to track their payments.',
       mc_in_k: 'Inputs',
       mc_in_v:
-        'Payments (e.g., receipt and invoice images) in multiple formats (<code>.jpg</code>, <code>.png</code>, <code>.pdf</code>, up to 512 subword tokens).',
+        'Payments (e.g., receipt and invoice images) in multiple formats (.jpg, .png, .pdf, up to 512 subword tokens).',
       mc_out_k: 'Outputs',
       mc_out_v:
-        'Structured JSON entities (<code>merchant_name</code>, <code>receipt_date</code>, <code>subtotal</code>, <code>vat_total</code>, <code>grand_total</code>, <code>line_items</code> with KDV rates).',
+        'Structured JSON entities (merchant_name, receipt_date, subtotal, vat_total, grand_total, line_items with KDV rates).',
       mc_arch_k: 'Architecture',
       mc_arch_v:
-        'HERO is a 4-stage hybrid pipeline processed via OpenCV, Spatial OCR, and a quantized <code>236.18 MB</code> ONNX INT8 LayoutLMv3 encoder.',
+        'HERO is a 4-stage hybrid pipeline processed via OpenCV, Spatial OCR, and a quantized 236.18 MB ONNX INT8 LayoutLMv3 encoder.',
 
       mc_data_title: 'Model Data',
       mc_ds_k: 'Training Dataset',
@@ -94,13 +94,13 @@
         'HERO, başta Türkiye’deki perakendeciler ve bireysel kullanıcıların ödemelerini takip etmesi için tasarlanmış çok modlu bir fiş ve dijital belge çıkarım motorudur.',
       mc_in_k: 'Girdiler',
       mc_in_v:
-        'Birden fazla formatta (<code>.jpg</code>, <code>.png</code>, <code>.pdf</code>, en fazla 512 alt kelime belirteci) ödeme belgeleri (ör. fiş ve fatura görüntüleri).',
+        'Birden fazla formatta (.jpg, .png, .pdf, en fazla 512 alt kelime belirteci) ödeme belgeleri (ör. fiş ve fatura görüntüleri).',
       mc_out_k: 'Çıktılar',
       mc_out_v:
-        'Yapılandırılmış JSON varlıkları (<code>merchant_name</code>, <code>receipt_date</code>, <code>subtotal</code>, <code>vat_total</code>, <code>grand_total</code> ve KDV oranlı <code>line_items</code>).',
+        'Yapılandırılmış JSON varlıkları (merchant_name, receipt_date, subtotal, vat_total, grand_total ve KDV oranlı line_items).',
       mc_arch_k: 'Mimari',
       mc_arch_v:
-        'HERO; OpenCV, Uzamsal OCR ve nicemlenmiş <code>236.18 MB</code> ONNX INT8 LayoutLMv3 kodlayıcı üzerinden işlenen 4 aşamalı hibrit bir hattır.',
+        'HERO; OpenCV, Uzamsal OCR ve nicemlenmiş 236.18 MB ONNX INT8 LayoutLMv3 kodlayıcı üzerinden işlenen 4 aşamalı hibrit bir hattır.',
 
       mc_data_title: 'Model Verileri',
       mc_ds_k: 'Eğitim Veri Seti',
