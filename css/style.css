@@ -4578,8 +4578,8 @@ body:not(.is-loading) .hero-bg__video {
 
 .dm-doc__section {
   display: grid;
-  grid-template-columns: minmax(210px, 270px) minmax(0, 1fr);
-  gap: 24px clamp(32px, 5vw, 68px);
+  grid-template-columns: 1fr;
+  gap: 18px;
   align-items: start;
   padding: clamp(32px, 4vw, 48px) 0;
   border-top: 1px solid var(--border-subtle);
@@ -4587,8 +4587,7 @@ body:not(.is-loading) .hero-bg__video {
 }
 
 .dm-doc__rail {
-  position: sticky;
-  top: 96px;
+  position: static;
 }
 
 .dm-doc__num {
