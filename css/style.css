@@ -4681,15 +4681,13 @@ body:not(.is-loading) .hero-bg__video {
   color: var(--green-600);
 }
 
-.dm-eval-matrix {
-  grid-column: 1 / -1;
-  margin-top: 16px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border-subtle);
+.dm-doc__p--mt {
+  margin-top: 12px;
 }
 
-.dm-eval-matrix__title {
-  margin-bottom: 14px;
+.dm-eval-matrix {
+  grid-column: 1 / -1;
+  margin-top: 8px;
 }
 
 @media (max-width: 860px) {
