@@ -23,7 +23,7 @@
       nav_contact: 'Contact Us',
 
       hero_eyebrow: '01 / FINANCIAL DOCUMENT INTELLIGENCE — PROJECT PREVIEW',
-      hero_title_1: 'From documents to data.',
+      hero_title_1: 'From papers to data.',
       hero_title_2: 'Instantly.',
       hero_lead: 'Gather all your data about payments from receipts and gain valuable insights from them.',
       hero_scroll: 'Scroll',
@@ -133,6 +133,7 @@
 
       footer_note: 'Project introduction showcase for FişAnalytics — transforming retail payment receipts into verified KDV and spending analytics.',
       footer_col_nav: 'Sections',
+      footer_paper: 'Research Paper (PDF)',
       footer_col_team: 'Developers (FR-1.8)',
       footer_test_404: 'Verify 404 Error Page',
       footer_copy: '© 2026 FişAnalytics'
@@ -150,7 +151,7 @@
       nav_contact: 'İletişim',
 
       hero_eyebrow: '01 / FİNANSAL BELGE ZEKA SİSTEMİ — PROJE ÖNİZLEMESİ',
-      hero_title_1: 'Belgelerden veriye.',
+      hero_title_1: 'Kağıtlardan veriye.',
       hero_title_2: 'Anında.',
       hero_lead: 'Fişlerinizdeki tüm ödeme verilerini bir araya getirin ve bunlardan değerli ekonomik içgörüler elde edin.',
       hero_scroll: 'Aşağı Kaydır',
@@ -260,6 +261,7 @@
 
       footer_note: 'FişAnalytics proje tanıtım önizlemesi — perakende ödeme fişlerini doğrulanmış KDV ve harcama analizlerine dönüştürür.',
       footer_col_nav: 'Bölümler',
+      footer_paper: 'Teknik Makale (PDF)',
       footer_col_team: 'Geliştiriciler (FR-1.8)',
       footer_test_404: '404 Hata Sayfasını Test Et',
       footer_copy: '© 2026 FişAnalytics'

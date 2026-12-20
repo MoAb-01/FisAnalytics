@@ -30,8 +30,8 @@ window.FIS_TEAM = [
       tr: 'Sistem Mühendisi'
     },
     bio: {
-      en: 'A senior in Software and Electrical-Electronics Engineering who wants to leave a positive touch in the world. He is interested in building end-to-end systems and adding AI automation effectively to make lives easier.',
-      tr: 'Dünyada olumlu bir iz bırakmak isteyen Yazılım ve Elektrik-Elektronik Mühendisliği son sınıf öğrencisi. Yaşamları kolaylaştırmak için uçtan uca sistemler kurmaya ve yapay zeka otomasyonunu etkili şekilde entegre etmeye odaklanır.'
+      en: 'A senior in Computer Engineering interested in building end-to-end backend systems and adding AI automation effectively to systems.',
+      tr: 'Uçtan uca arka uç sistemleri geliştirmeye ve yapay zekâ otomasyonunu sistemlere etkili şekilde entegre etmeye odaklanan Bilgisayar Mühendisliği son sınıf öğrencisi.'
     },
     contribution: {
       en: 'Led the team, rolled out the AI engine, and handled system interfacing.',
@@ -60,16 +60,16 @@ window.FIS_TEAM = [
       grid: 'rgba(134, 239, 172, 0.14)'
     },
     role: {
-      en: 'Vision Engineer',
-      tr: 'Görü Mühendisi'
+      en: 'AI Engineer',
+      tr: 'Yapay Zekâ Mühendisi'
     },
     bio: {
-      en: 'Senior Computer Engineer',
-      tr: 'Bilgisayar Mühendisliği Son Sınıf Öğrencisi'
+      en: 'A senior in Computer Engineering who wants to adapt technology to real-world problems. He focuses on producing efficient and measurable solutions by developing natural language processing, RAG architectures, and multi-agent AI systems end to end.',
+      tr: 'Teknolojiyi gerçek dünya problemlerine uyarlamak isteyen Bilgisayar Mühendisliği son sınıf öğrencisi. Doğal dil işleme, RAG mimarileri ve çok ajanlı yapay zekâ sistemlerini uçtan uca geliştirerek verimli ve ölçülebilir çözümler üretmeye odaklanır.'
     },
     contribution: {
-      en: 'Builds the computer vision and multimodal classification pipeline.',
-      tr: 'Bilgisayarlı görü ve çok modlu sınıflandırma hattını geliştirir.'
+      en: 'Contributed to the development and refinement of the AI engine, and took an active role in system testing and integration.',
+      tr: 'Yapay zekâ motorunun geliştirilmesine ve iyileştirilmesine katkıda bulundu; sistem testleri ve entegrasyon süreçlerinde aktif rol aldı.'
     },
     stats: [
       { label: { en: 'Computer Vision (OpenCV)', tr: 'Bilgisayarlı Görü (OpenCV)' }, value: 95 },

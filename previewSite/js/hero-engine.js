@@ -71,6 +71,7 @@
         '*Results based on our lab experiments. Overall comparisons may vary.<br>*HERO is still under development; results may be updated in the final release.<br>*API calling has been used for Gemini 4 Hydrogen.',
 
       footer_col_nav: 'Sections',
+      footer_paper: 'Research Paper (PDF)',
       footer_copy: '© 2026 FişAnalytics'
     },
     tr: {
@@ -137,6 +138,7 @@
         '*Sonuçlar laboratuvar deneylerimize dayanmaktadır. Genel karşılaştırmalar farklılık gösterebilir.<br>*HERO hâlâ geliştirme aşamasındadır; sonuçlar nihai sürümde güncellenebilir.<br>*Gemini 4 Hydrogen için API çağrısı kullanılmıştır.',
 
       footer_col_nav: 'Bölümler',
+      footer_paper: 'Teknik Makale (PDF)',
       footer_copy: '© 2026 FişAnalytics'
     }
   };

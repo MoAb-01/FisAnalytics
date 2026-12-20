@@ -169,6 +169,8 @@ FisAnalytics/
 │       ├── verifier.py             # Sihirli bayt, SHA-256 dedup, KDV aritmetiği ve güven yönlendirmesi
 │       └── routers/                # auth.py, organization.py, receipts.py, analytics.py
 ├── db/init/01_schema.sql           # PostgreSQL 16 şeması, indeksler ve analitik SQL görünümleri
+├── Docs/                           # Teknik dokümantasyon, kıyaslama grafikleri ve akademik makale
+│   └── FisAnalytics_Paper.pdf      # FişAnalytics teknik makalesi (PDF)
 ├── frontend/                       # Katman 1 : Operasyonel Türkçe Analitik ve Belge İnceleme SPA'sı
 │   ├── index.html                  # Ana çalışma alanı (+ Dual-Token giriş ekranı)
 │   ├── login-backup.html           # Eski giriş / inceleme ekranı yedeği

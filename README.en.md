@@ -133,11 +133,11 @@ Ensure `.env` points Docker API at the native AI engine:
 AI_ENGINE_URL=http://host.docker.internal:8001
 ```
 
-### 2. Launch Full Stack (One Click)
-Run [`start-fisanalytics.cmd`](start-fisanalytics.cmd) from `E:\FisAnalytics`:
+### 2. Launch Full Stack
+Run [`start-fisanalytics.cmd`](start-fisanalytics.cmd):
 1. Verifies Docker Desktop is running
-2. Launches the Native Windows AI Engine (`ai-engine/start-ai-engine.cmd`) on `http://127.0.0.1:8001`
-3. Starts Docker `postgres`, `minio`, and `api` on `http://localhost:8000`
+2. Launches the Native Windows AI Engine (`ai-engine/start-ai-engine.cmd`) 
+3. Starts Docker `postgres`, `minio`, and `api`
 4. Serves the Layer 1 Frontend at `http://localhost:8080` and opens it in your browser
 
 To run the AI Engine inside Docker Linux instead (all-in-Docker), set `AI_ENGINE_URL=http://ai-engine:8001` in `.env` and run `docker compose up -d --build`.
@@ -169,6 +169,8 @@ FisAnalytics/
 │       ├── verifier.py             # Magic bytes, SHA-256 dedup, KDV arithmetic & confidence routing
 │       └── routers/                # auth.py, organization.py, receipts.py, analytics.py
 ├── db/init/01_schema.sql           # PostgreSQL 16 schema, indexes & analytical SQL views
+├── Docs/                           # Technical documentation, benchmark charts & research paper
+│   └── FisAnalytics_Paper.pdf      # FişAnalytics technical paper (PDF)
 ├── frontend/                       # Layer 1 : Operational Turkish Analytics & Inspector SPA
 │   ├── index.html                  # Wired Analytics workspace (+ Dual-Token gate)
 │   ├── login-backup.html           # Backup of legacy login/inspector screen
