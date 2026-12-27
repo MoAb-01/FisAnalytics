@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="previewSite/assets/logo.svg" alt="FişAnalytics" width="240" />
+<img src="frontend/assets/logo.svg" alt="FişAnalytics" width="240" />
 
 **A full stack analytical payments extraction platform**
 
@@ -176,7 +176,6 @@ FisAnalytics/
 │   ├── login-backup.html           # Backup of legacy login/inspector screen
 │   ├── js/analytics-app.js         # Charts, inspection modal, BBox overlay & CRUD wiring
 │   └── js/auth-client.js           # In-memory Access Token + silent 401 refresh handler
-├── previewSite/                    # Public product showcase & benchmark microsite
 └── scripts/                        # Reproducible dataset prep, Colab notebooks, error audits & benchmarks
 ```
 

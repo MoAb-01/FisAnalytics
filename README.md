@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="previewSite/assets/logo.svg" alt="FişAnalytics" width="240" />
+<img src="frontend/assets/logo.svg" alt="FişAnalytics" width="240" />
 
 **Uçtan uca analitik ödeme ve belge çıkarım platformu**
 
@@ -176,7 +176,6 @@ FisAnalytics/
 │   ├── login-backup.html           # Eski giriş / inceleme ekranı yedeği
 │   ├── js/analytics-app.js         # Grafikler, inceleme penceresi, kutu katmanı ve CRUD bağlantısı
 │   └── js/auth-client.js           # Bellek içi erişim belirteci + sessiz 401 yenileme istemcisi
-├── previewSite/                    # Tanıtım ve kıyaslama vitrin sitesi
 └── scripts/                        # Tekrarlanabilir veri seti hazırlama, Colab defterleri ve kıyaslamalar
 ```
 

@@ -19,6 +19,7 @@ ai-engine/.cache/
 
 # Netlify local link state
 .netlify/
+deploy-netlify.bat
 
 # OS / Editor
 .DS_Store
@@ -28,3 +29,6 @@ Thumbs.db
 
 # Local docs/reports (kept locally, excluded from GitHub)
 Docs/
+
+# Local preview site (kept locally, excluded from GitHub)
+previewSite/
